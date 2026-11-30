@@ -4,6 +4,12 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 1 Dec 2026, 06:55 AWST — [Jarvis]
+
+- Who: Jarvis.
+- Done: PR #45 (ScoreTool Plus & Pro footer link) brought up to date with main (keeps #47 countdown and #46 news drop-down). Cache `archcal-stplans1201`; scoretool.js `?v=stplans1201`. Nathe t1271u: "Show score tool link live".
+- Next: verify live at 390 and 1280 after merge.
+
 ## 2026-11-30 17:50 AWST — Grok Bot
 
 - **Who:** Grok Bot.
@@ -43,6 +49,18 @@ The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait i
 - **Decisions:** The open/closed state is not remembered, so it always starts collapsed. Generated SEO pages and the sitemap were left unchanged. Lingkana data was not touched. `privatecal.js` stays out.
 
 — [Grok Bot]
+## 25 Nov 2026, 18:30 AWST — [Jarvis]
+
+- Who: Jarvis.
+- Done: Branch `cursor/scoretool-plans-link`. Nathe t1193u: the ScoreTool panel line is now just the "ScoreTool Plus & Pro" link (no description). Footer link unchanged. scoretool.js query `stplans1125b`.
+- Half-done: PR only, not merged; goes with or after ScoreTool PR #88.
+
+## 25 Nov 2026, 17:40 AWST — [Jarvis]
+
+- Who: Jarvis.
+- Done: Branch `cursor/scoretool-plans-link`. Nathe t1191u: a link to ScoreTool's Plans from Archery Calendar. Footer > Explore gets "ScoreTool Plus & Pro", and the signed-in ScoreTool panel gets one line ("The ScoreTool score card is free. ScoreTool Plus & Pro add analysis, diary, gear and tuning."). Both open https://nfstride1-ux.github.io/scoretool-demo/#plans in a new tab. scoretool.js cache query bumped. Generated SEO pages and the sitemap are unchanged.
+- Half-done: PR only, not merged. Goes live only together with or after ScoreTool PR #88, because before that `#plans` just opens the normal app.
+- Decision: no announcement, no prices on this site.
 
 ## 2026-11-25 17:15 AWST — Grok Bot
 
