@@ -34,8 +34,8 @@ chk('gold / yellow accent kept', 'border-left:6px solid var(--gold)' in css and 
 chunk = css[css.find('28 Nov 2026'):css.find('28 Nov 2026')+2500] if '28 Nov 2026' in css else ''
 chk('no purple in new drop-down CSS', not re.search(r'(?<!-)purple|#7c3aed|#6d28d9|#8b5cf6|#a855f7|#7e22ce', chunk, re.I))
 
-chk('cache bumped in sw', "const C='archcal-newsdrop1128b'" in sw)
-chk('index cache tags', 'app.js?v=newsdrop1128b' in idx and 'styles.css?v=newsdrop1128b' in idx)
+chk('cache bumped in sw', "const C='archcal-newsdrop1130'" in sw)
+chk('index cache tags', 'app.js?v=newsdrop1130' in idx and 'styles.css?v=newsdrop1130' in idx)
 chk('links do not use a tight max-height', 'news-drop-link' in css and 'max-height' not in css[css.find('.news-drop-link{'):css.find('.news-drop-link{')+400])
 chk('links do not shrink in a capped flex list', 'flex:none' in css[css.find('.news-drop-link{'):css.find('.news-drop-link{')+400] and 'list.style.maxHeight' not in app)
 chk('privatecal stays out', not os.path.isfile(os.path.join(ROOT, 'privatecal.js')))
