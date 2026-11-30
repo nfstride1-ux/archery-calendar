@@ -4,6 +4,18 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 1 Dec 2026, 07:10 AWST — [Jarvis]
+
+- Who: Jarvis.
+- Done: PR #48, branch `cursor/scoretool-link-rename`. Nathe t1274u ("Home Screen. To start."): the "ScoreTool" footer link (#footStPlans) and the ScoreTool panel line (#stlPlans) now open the ScoreTool home screen (https://nfstride1-ux.github.io/scoretool-demo/), not Plans (#plans). Cache `archcal-sthome1201`; scoretool.js `?v=sthome1201`.
+- Half-done: PR only, not merged. Needs Nathe's go.
+
+## 1 Dec 2026, 07:05 AWST — [Jarvis]
+
+- Who: Jarvis.
+- Done: Branch `cursor/scoretool-link-rename`. Nathe t1273u ("Just score tool. No need for plus and pro written"): the footer Explore link (#footStPlans) and the ScoreTool panel line (#stlPlans) now read "ScoreTool" instead of "ScoreTool Plus & Pro". Same href (the ScoreTool Plans page). No generated or SEO page carried the old text. Cache `archcal-strename1201`; scoretool.js `?v=strename1201`.
+- Half-done: PR only, not merged. Needs Nathe's go.
+
 ## 1 Dec 2026, 06:55 AWST — [Jarvis]
 
 - Who: Jarvis.
