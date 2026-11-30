@@ -4,6 +4,26 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-11-30 17:50 AWST — Grok Bot
+
+- **Who:** Grok Bot.
+- **Done:** Nathe said "go 46". Merged latest `main` (including the live countdown fix from PR #47, merge 8b8ae6317, and the Archery WA Matchplay 8:30 start times) into this branch with no force-push. The mobile Latest news drop-down is kept. Countdown code and the AWA flyer times were not overwritten. Cache bumped to `archcal-newsdrop1130`. Lingkana data was not touched. `privatecal.js` stays out.
+- **Half done:** Smoke and preview must go green on this commit, then the pull request can be merged and checked on the live site.
+- **Next:** Wait for checks, merge, then verify archerycalendars.com at 390×844 and 1280×800, including the countdown on an event page.
+- **Decisions:** Latest main event data is used for everything except keeping PR #47's countdown behaviour and the curated AWA 8:30 start.
+
+— [Grok Bot]
+
+## 2026-11-28 19:50 AWST — Grok Bot
+
+- **Who:** Grok Bot.
+- **Done:** Pull request only, not merged. The event-page countdown no longer treats a missing shooting time as midnight. It now prefers a published start or shooting time, falls back to practice, muster, or another clock time if that is all there is, and uses the event's own timezone. If no time is known, the badge says "Starts tomorrow" or "Starts in N days" (or "On today" on the day) instead of ticking hours and minutes down to midnight. The Archery WA Non-Elimination Teams Matchplay + AGM (29 Nov 2026) times were wrong in the data: the TIMES card said "Practice starts at 8:00 AM" and the countdown ran to midnight. The official flyer (`flyers/awa-teams-matchplay-2026.jpg`) says "Shooting commences at 8:30 AM" (already in `notes` and `flyer_extract`). `start_times` is now that flyer wording, and the SEO page Times line matches. Cache `archcal-cdfix1128`. `scripts/countdown_tz_test.js` covers this event, the no-time case, and an eastern-states event viewed from Perth. Lingkana data was not touched. `privatecal.js` stays out. PR #46 was not changed.
+- **Half done:** Nothing in the change itself. It does not go live until Nathe says so.
+- **Next:** Nathe reviews the pull request and the preview. Merge only on his explicit OK.
+- **Decisions:** The flyer does not list an 8:00 am practice; the 30-minute team practice is after the ranking round. I did not invent an 8:00 practice time. Events that only publish a practice time now count down to that practice time rather than midnight. Daily refresh will keep the curated 8:30 start because it does not overwrite a filled `start_times` field.
+
+— [Grok Bot]
+
 ## 2026-11-28 07:37 AWST — Grok Bot
 
 - **Who:** Grok Bot.
@@ -17,7 +37,7 @@ The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait i
 ## 2026-11-28 07:30 AWST — Grok Bot
 
 - **Who:** Grok Bot.
-- **Done:** Pull request only, not merged. On phones (768px and under), the stacked Latest news cards on the Home page (Australian and country homes) are now one collapsed drop-down: "Latest news (N)", the newest headline on one line, and a chevron. Tap the row to open compact one- to two-line links to the same articles. It uses a `details`/`summary` element and starts closed. The desktop layout is unchanged (stacked cards below 1280px, side newsletter columns at 1280px and up). Cache `archcal-newsdrop1128`. Screenshots (collapsed and expanded at 390, plus desktop at 1280) go in `/workspace/ac-news-dropdown-shots/` on the box, not in the repo.
+- **Done:** Pull request only, not merged. On phones (768px and under), the stacked Latest news cards on the Home page (Australian and country homes) are now one collapsed drop-down: "Latest news (N)", the newest headline on one line, and a chevron. Tap the row to open compact one- or two-line links to the same articles. It uses a `details`/`summary` element and starts closed. The desktop layout is unchanged (stacked cards below 1280px, side newsletter columns at 1280px and up). Cache `archcal-newsdrop1128`. Screenshots (collapsed and expanded at 390, plus desktop at 1280) go in `/workspace/ac-news-dropdown-shots/` on the box, not in the repo.
 - **Half done:** Nothing in the change itself. It does not go live until Nathe says so.
 - **Next:** Nathe reviews the pull request, the preview, and the screenshots. Merge only on his explicit OK.
 - **Decisions:** The open/closed state is not remembered, so it always starts collapsed. Generated SEO pages and the sitemap were left unchanged. Lingkana data was not touched. `privatecal.js` stays out.
