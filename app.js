@@ -696,6 +696,9 @@ function appVideoBox(){
 // Latest news: one-line cards linking to newsletter issues (static pages under /newsletter/), newest first. Update NEWS when a new issue goes up.
 // where: which home pages show the card (AUS = Australian home, otherwise the country's home page by code).
 const NEWS = [
+  {url: 'newsletter/rio-indoor-250-2026/', date: 'Tue 1 Dec 2026', title: 'Rio Indoor 250: the Indoor World Series heads to Barra Olympic Park this weekend', where: ['AUS', 'BRA', 'USA', 'DEN', 'COL', 'GBR', 'MEX']},
+  {url: 'newsletter/dubai-para-series-2026/', date: 'Tue 1 Dec 2026', title: 'Dubai Para Series: the Fazza world ranking event starts Saturday', where: ['AUS', 'UAE', 'IND', 'BEL', 'BRA', 'FRA', 'HKG', 'IRQ', 'KOR']},
+  {url: 'newsletter/gt-open-strassen-2026/', date: 'Tue 1 Dec 2026', title: 'GT Open: Mexico takes three of four senior titles in Strassen', where: ['AUS', 'LUX', 'MEX', 'USA', 'NED', 'DEN', 'NOR', 'ITA']},
   {url: 'newsletter/asia-cup-stage-3-hangzhou-2026/', date: 'Sun 22 Nov 2026', title: "What is the Archery Asia Cup? Bailey Wildman's double gold headlines Stage 3 in Hangzhou", where: ['AUS', 'IND', 'CHN']},
   {url: 'newsletter/jvd-open-2026/', date: 'Sat 21 Nov 2026', title: 'What is the JVD Open? Nicholas D\'Amour among the top qualifiers in Eindhoven', where: ['USA', 'NED']},
   {url: 'newsletter/dakar-2026-results/', date: 'Wed 11 Nov 2026', title: 'Dakar 2026: Australia\'s results and the medal winners', where: ['AUS']},

@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-01 11:12 AWST — Grok Bot
+
+- **Who:** Grok Bot.
+- **Done:** Pull request for three newsletters Nathe approved for publishing, dated 1 December 2026. Rio Indoor 250 (`/newsletter/rio-indoor-250-2026/`), Dubai Para Series (`/newsletter/dubai-para-series-2026/`) and GT Open Strassen (`/newsletter/gt-open-strassen-2026/`). Header photos are the file photos named in the drafts, resized to 1600px wide and kept under 400 KB, with the same captions, credits and licence links. They are on the Newsletter list and at the top of Latest news (Rio, then Dubai, then GT Open) on the Australian home and on the home pages of the countries named in each article. Sitemap, llms.txt (and the generator in `scripts/build_seo.py`, so the daily refresh keeps the lines), photo credits, and What's new are updated. Cache `archcal-news1201`; `app.js` and `whatsnew.js` `?v=news1201`. Article wording is unchanged apart from the image paths and sizes. Lingkana data was not touched. `privatecal.js` stays out.
+- **Half done:** It does not go live until this pull request is merged. Nathe approved publishing these three.
+- **Next:** Merge after `smoke` is green, then check the three live URLs, the Newsletter list, and Latest news on the home page.
+- **Decisions:** The three share the date 1 December 2026 and are ordered Rio, Dubai, GT Open, as requested. Each card includes Australia so it shows on the main home, plus the host and the countries named in the article that already have a home page. The desktop side columns stay on the JVD Open and the Asia Cup. The Newsletter list thumbnails stay the shared Galston Gorge photo, the same as the other issues. The article pages use their own header photos.
+
+— [Grok Bot]
+
 ## 2026-12-01 10:26 AWST — Grok Bot
 
 - **Who:** Grok Bot.
