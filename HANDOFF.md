@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-01 10:26 AWST — Grok Bot
+
+- **Who:** Grok Bot.
+- **Done:** Pull request only, not merged. Added the 2027 Canadian 3D Indoor Championships (`ac-cdn-indoor-3d-2027`) to `data/intl.json`, in the same shape as the other Archery Canada championships. Archery Canada's page, checked 1 Dec 2026, says 19–21 March 2027 in Regina, Saskatchewan, hosted by Frontier Bowmen Archery Club, under ASA rules. Entry is the 2mev series link printed on that page. The Directions pin is the City of Regina Fieldhouse at 1717 Elphinstone Street (the city's own address; the map point is the centre of that building). It is a Canada event. Search for regina, canadian 3d, and saskatchewan finds it. Canada pages and the sitemap were rebuilt. `privatecal.js` stays out. Lingkana data was not touched. No test file was edited.
+- **Half done:** Nothing in the change itself. It does not go live until Nathe says so.
+- **Next:** Nathe reviews the pull request. Merge only on his explicit OK.
+- **Decisions:** Dates are 19–21 March, from Archery Canada's page. The host club page still says 18–21, and that range was not used. The entry link is `https://2mev.com/#!/series/2027-canadian-3d-indoor-championships`, the address on the official page. The Fieldhouse street is 1717 Elphinstone Street, from the City of Regina. A separate map point at 1700 Elphinstone sits by the Brandt Centre, so it was not used. The draft schedule on the official page is stored as `start_times`.
+
+— [Grok Bot]
+
 ## 1 Dec 2026, 07:10 AWST — [Jarvis]
 
 - Who: Jarvis.

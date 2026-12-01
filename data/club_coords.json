@@ -1,5 +1,5 @@
 {
-"generated":"2026-10-31",
+"generated":"2026-12-01",
 "note":"Coordinates for clubs and event venues, geocoded only from addresses and place names already in the calendar data (OpenStreetMap Nominatim, (c) OpenStreetMap contributors, ODbL). p: v = a venue or street, t = only a suburb, town or city. null = no reliable location, never guessed.",
 "clubs":{
 "canberra-archery-club":{
@@ -3420,6 +3420,11 @@
 "lat":46.30796,
 "lng":16.33782,
 "p":"t"
+},
+"City of Regina Fieldhouse, 1717 Elphinstone Street, Regina, Saskatchewan":{
+"lat":50.4508,
+"lng":-104.63019,
+"p":"v"
 }
 }
 }
