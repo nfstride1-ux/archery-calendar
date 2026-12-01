@@ -99,7 +99,7 @@
     <image:image><image:loc>https://archerycalendars.com/img/newsletter-archery-range-galston-gorge-2022.jpg</image:loc></image:image>
   </url>
   <url><loc>https://archerycalendars.com/australia/</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq></url>
-  <url><loc>https://archerycalendars.com/australia/3d/</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/australia/3d/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/australia/australian-capital-territory/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/australia/australian-capital-territory/target/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://archerycalendars.com/australia/field/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
@@ -127,6 +127,7 @@
   <url><loc>https://archerycalendars.com/australia/victoria/indoor/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://archerycalendars.com/australia/victoria/target/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://archerycalendars.com/australia/western-australia/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/australia/western-australia/3d/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://archerycalendars.com/australia/western-australia/field/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://archerycalendars.com/australia/western-australia/indoor/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://archerycalendars.com/australia/western-australia/target/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq></url>
@@ -320,9 +321,19 @@
   <url><loc>https://archerycalendars.com/events/aba-2026-110/</loc><lastmod>2026-11-03</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/events/aba-2026-ifaa-nationals/</loc><lastmod>2026-10-09</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/events/aba-2026-shellharbour-club-invitational/</loc><lastmod>2026-10-20</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://archerycalendars.com/events/aba-2027-national-safari/</loc><lastmod>2026-11-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-2027-national-safari/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/events/aba-j-2026-peel-interclub-feb/</loc><lastmod>2026-10-09</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/events/aba-j-2026-wafbc-stickbow/</loc><lastmod>2026-10-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-j-2027-greenough-interclub/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-j-2027-greenough-open/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-j-2027-peel-3d-sat/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-j-2027-peel-aba-state/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-j-2027-peel-ifaa-state/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-j-2027-peel-interclub/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-j-2027-wafbc-3d-sat/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-j-2027-wafbc-interclub/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-j-2027-wafbc-stickbow/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/events/aba-j-2027-wpa-3d-state/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/events/ac-cdn-indoor-3d-2027/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/events/ac-cdn-outdoor-2027-3d/</loc><lastmod>2026-10-13</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/events/ac-cdn-outdoor-2027-field/</loc><lastmod>2026-10-13</lastmod><changefreq>weekly</changefreq></url>
@@ -2583,7 +2594,7 @@
   <url><loc>https://archerycalendars.com/events/yaa-2027-06-06-yaa-annual-senior-junior-county-championships-2027/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/events/yaa-2027-07-03-yaa-double-wa70m-wa60m-wa50m-2027/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/events/yaa-2027-07-04-yaa-wa900-and-variants-2027/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://archerycalendars.com/organisers/aba/</loc><lastmod>2026-11-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://archerycalendars.com/organisers/aba/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/organisers/archery-australia/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/organisers/archery-wa/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://archerycalendars.com/organisers/taa/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq></url>

@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-01 19:39 AWST — Grok Bot
+
+- **Who:** Grok Bot.
+- **Done:** Pull request only, not merged. Added the ABA Branch J (WA) 2027 shoot calendar (10 new events in `data/events.json`, pages rebuilt). Source is Nathe's photo of the Branch J 2027 calendar. Interclub and 3D Saturday events include the calendar's Saturday and Sunday sign-in, muster and start times in notes and `start_times`. Club pins come from the existing club records (Peel Archers has a street address in `clubs.json`; Greenough Field Archery, Western Plains Archers and WA Field & Bowhunters Club stay as the club name only). The Branch J calendar page still shows the 2026 source photo, with a line that 2027 dates are from the 2027 calendar. Cache `archcal-abaj1201`; `app.js` `?v=abaj1201`. Lingkana data was not touched. `privatecal.js` stays out.
+- **Half done:** It does not go live until Nathe says so. The 2027 calendar photo is not in `sources/` (the 2026 photo is).
+- **Next:** Nathe reviews the pull request and the preview. Merge only on his explicit OK.
+- **Decisions:** The National Safari (26–29 Mar 2027, Mount Clay Archers) was already on the site as a national event in Victoria (`aba-2027-national-safari`). It was not added again. A line was added to its notes that it is also on the Branch J 2027 calendar. 3D Saturday and Interclub Sunday are listed as separate events, as on the 2027 calendar. The Greenough Interclub on 6 June falls during the Greenough Open (5–7 June) at the same club; both are listed, with a note on each.
+
+— [Grok Bot]
+
 ## 2026-12-01 11:12 AWST — Grok Bot
 
 - **Who:** Grok Bot.
