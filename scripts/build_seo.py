@@ -548,6 +548,9 @@ def llms():
         for c in ('USA', 'DEN', 'NZL', 'CAN', 'GBR'):
             if c in COUNTRY_SET: L.append(f'- [Archery events in {("the " if CTRY[c]["name"] in ("United States", "United Arab Emirates", "Netherlands") else "") + CTRY[c]["name"]}]({SITE}/countries/{slug(CTRY[c]["name"])}/)')
     L += [f'- [Newsletter]({SITE}/newsletter/): event news and results round-ups',
+          f'- [Rio Indoor 250: the Indoor World Series heads to Barra Olympic Park this weekend]({SITE}/newsletter/rio-indoor-250-2026/): preview of the Rio Indoor 250, 4 to 6 December 2026, at Barra Olympic Park',
+          f'- [Dubai Para Series: the Fazza world ranking event starts Saturday]({SITE}/newsletter/dubai-para-series-2026/): the 9th Fazza Dubai 2026 World Archery Para Series, 5 to 10 December',
+          f'- [GT Open: Mexico takes three of four senior titles in Strassen]({SITE}/newsletter/gt-open-strassen-2026/): results from the GT Open Indoor World Series stop in Strassen, Luxembourg',
           f'- [Dakar 2026: Australia\'s results and the medal winners]({SITE}/newsletter/dakar-2026-results/): final results from the Dakar 2026 Youth Olympic Games, including Australia and the medal winners',
           f'- [Dakar 2026: Brock Penna sixth and Ellen Martini seventh for Australia]({SITE}/newsletter/dakar-2026-yog/): Australia\'s results at the Dakar 2026 Youth Olympic Games',
           f'- [Weekly round-up, Australia and USA, 3 November 2026]({SITE}/newsletter/au-us-weekly-2026-11-03/): Archery WA QREs, Hobart nationals and Para Pan Am results, NAST shoots, USA Archery Indoor Nationals and Dakar 2026',
