@@ -10,7 +10,7 @@ The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait i
 - **Done:** Pull request only, not merged. Hoosier 690 Pro/Am (`nfaa-hoosier-690-pro-am-2026`): discipline stays Indoor (research shows it is an indoor event: NFAA 5-spot 360 Saturday, Vegas 330 Sunday, at an indoor venue; "Field" is only in the NFAA/IFAA names); Indiana Field Archery Association logo is now the banner on the `#/shoot/` page (new optional `banner_image` / `banner_alt` fields); line times block above How to register (name search first, full list closed by default, day tabs, bale column only shows once bales exist, credit line); data in `data/line-times/`. Generated event pages rebuilt: the header nav no longer marks Australia as current on non-Australian event pages (Countries is marked instead).
 - **Half done:** Organiser upload is NOT built (Nathe has not picked how Justin Waldrip's access works).
 - **Next:** Nathe reviews the preview. Merge only on his explicit OK.
-- **Decisions:** `styles.css?v=` left at `newsdrop1130` so the other ~1,600 generated pages did not need rewriting. Service worker cache `archcal-ltimes1202`.
+- **Decisions:** `styles.css?v=` left at `newsdrop1130` so the other ~1,600 generated pages did not need rewriting. Service worker cache `archcal-ltimes1202b`.
 
 — [Grok Bot]
 

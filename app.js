@@ -1275,7 +1275,7 @@ function bindShoot(id){
   const sb = $('#saveBtn'); if (sb) sb.onclick = () => toggleSave(id);
   bindToggles($('#view'));
   const lt = $('#lineTimes');
-  if (lt && window.ACLineTimes) ACLineTimes.mount(lt, {eventId: id});
+  if (lt && window.ACLineTimes) ACLineTimes.mountInfo(lt, {eventId: id});
   const f = $('#entryForm'); if (f) {
     const keep = () => { const e = S.entries[id]; if (!e) return;
       const amt = $('#f_amt').value.trim().replace(/^\$/, ''); if (amt && isNaN(parseFloat(amt))) { toast('Amount should be a number, e.g. 85'); return false; }

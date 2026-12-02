@@ -289,7 +289,74 @@
     }).catch(function () { return false; });
   }
 
+
+  /* ---------- About tab (data/event-about/<id>.json), shown with the line times on the shoot view ---------- */
+  function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
+  function aboutHtml(a) {
+    var out = '<section class="panel lt-block lt-about" id="aboutPanel"><h2 class="sec">' + esc(a.title || 'About this event') + '</h2>';
+    (a.sections || []).forEach(function (s) {
+      out += '<h3 class="lt-h3">' + esc(s.h) + '</h3>';
+      (s.p || []).forEach(function (t) { out += '<p>' + esc(t) + '</p>'; });
+      if (s.ul && s.ul.length) out += '<ul class="lt-ul">' + s.ul.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+    });
+    var links = (a.links || []).filter(function (k) { return safeUrl(k.url); });
+    if (links.length) out += '<p class="lt-links">' + links.map(function (k) {
+      return '<a class="btn alt" href="' + esc(safeUrl(k.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(k.label) + '</a>';
+    }).join(' ') + '</p>';
+    var src = a.source && safeUrl(a.source.url), cf = a.confirmed_with && safeUrl(a.confirmed_with.url);
+    if (src) out += '<p class="lt-credit">Summarised in plain words from the <a href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">' + esc(a.source.label || 'organiser page') + '</a>' +
+      (cf ? ', checked against the <a href="' + esc(cf) + '" target="_blank" rel="noopener noreferrer">' + esc(a.confirmed_with.label || 'listing') + '</a>' : '') +
+      (a.checked ? ' on ' + esc(a.checked) : '') + '. Always confirm details with the organisers.</p>';
+    return out + '</section>';
+  }
+
+  function getJson(url) {
+    return fetch(url + '?t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).catch(function () { return null; });
+  }
+
+  /* Mounts line times and/or About into one box. With both, a Line times / About tab strip sits above them. */
+  function mountInfo(el, opts) {
+    if (!el) return Promise.resolve(null);
+    var options = opts || {};
+    var base = options.assetBase != null ? options.assetBase : assetBaseFrom(el);
+    var id = options.eventId || el.getAttribute('data-lt-id');
+    if (!id) return Promise.resolve(null);
+    return Promise.all([
+      getJson(base + 'data/line-times/index.json'), getJson(base + 'data/event-about/index.json')
+    ]).then(function (ix) {
+      var hasLt = Array.isArray(ix[0]) && ix[0].indexOf(id) !== -1, hasAb = Array.isArray(ix[1]) && ix[1].indexOf(id) !== -1;
+      if (!hasLt && !hasAb) return null;
+      return (hasAb ? getJson(base + 'data/event-about/' + encodeURIComponent(id) + '.json') : Promise.resolve(null)).then(function (about) {
+        if (!hasLt && !about) return null;
+        el.setAttribute('data-lt-ready', '1');
+        if (!about) return mount(el, options);
+        if (!hasLt) { el.innerHTML = aboutHtml(about); return about; }
+        el.innerHTML = '<div class="lt-tabs lt-top" role="tablist" aria-label="Event information">' +
+          '<button type="button" class="lt-tab" role="tab" id="evTabLt" aria-selected="true" data-ev-tab="lt">Line times</button>' +
+          '<button type="button" class="lt-tab" role="tab" id="evTabAb" aria-selected="false" tabindex="-1" data-ev-tab="ab">About</button></div>' +
+          '<div id="evPaneLt" role="tabpanel" aria-labelledby="evTabLt"></div>' +
+          '<div id="evPaneAb" role="tabpanel" aria-labelledby="evTabAb" hidden>' + aboutHtml(about) + '</div>';
+        var pl = el.querySelector('#evPaneLt'), pa = el.querySelector('#evPaneAb');
+        var o2 = {}; for (var k in options) o2[k] = options[k]; o2.assetBase = base;
+        mount(pl, o2);
+        el.querySelector('.lt-top').addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('[data-ev-tab]'); if (!b) return;
+          var ab = b.getAttribute('data-ev-tab') === 'ab';
+          pl.hidden = ab; pa.hidden = !ab;
+          [].forEach.call(el.querySelectorAll('[data-ev-tab]'), function (t) {
+            var on = t === b; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.setAttribute('tabindex', on ? '0' : '-1');
+          });
+        });
+        return about;
+      });
+    });
+  }
+
   var api = {
+    mountInfo: mountInfo,
+    aboutHtml: aboutHtml,
     pickDefaultDay: pickDefaultDay,
     dayLabel: dayLabel,
     ymdInZone: ymdInZone,

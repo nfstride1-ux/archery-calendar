@@ -1,5 +1,5 @@
-const lt = require('/workspace/ac-hoosier-linetimes/line-times.js');
-const data = require('/workspace/ac-hoosier-linetimes/data/line-times/nfaa-hoosier-690-pro-am-2026.json');
+const lt = require(require('path').join(__dirname,'..','line-times.js'));
+const data = require(require('path').join(__dirname,'..','data/line-times/nfaa-hoosier-690-pro-am-2026.json'));
 const days = data.days;
 const tz = data.timezone;
 function assert(n, c, i) { console.log((c ? 'JS_PASS ' : 'JS_FAIL ') + n + (c || !i ? '' : ' — ' + i)); }

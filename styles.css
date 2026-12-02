@@ -1721,3 +1721,10 @@ a.st-b{text-decoration:none}
   .lt-event-img{max-width:160px}
   .lt-row{flex-direction:column}
 }
+
+.lt-top{margin:0 0 10px}
+.lt-about p{margin:0 0 10px;line-height:1.5}
+.lt-h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px;letter-spacing:.02em;color:#0d1b2a;margin:16px 0 6px;text-transform:uppercase}
+.lt-ul{margin:0 0 10px;padding-left:20px;line-height:1.5}
+.lt-ul li{margin:0 0 6px}
+.lt-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
