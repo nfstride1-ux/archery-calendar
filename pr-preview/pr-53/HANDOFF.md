@@ -4,6 +4,15 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-02 14:45 AWST — Grok Bot
+
+- **Who:** Grok Bot (for Jarvis / Nathe).
+- **Done:** Pull request only, not merged. Hoosier 690 shoot-page banner caption is now "Hosted by IFAA · Sanctioned by NFAA" for this event only (`banner_credit` on the record). Cache `archcal-ltimes1202c`.
+- **Half done:** Still not live until Nathe says so. Organiser upload is not built.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+
+— [Grok Bot]
+
 ## 2026-12-02 14:30 AWST — Grok Bot
 
 - **Who:** Grok Bot (for Jarvis / Nathe).

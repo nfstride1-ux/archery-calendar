@@ -1728,3 +1728,5 @@ a.st-b{text-decoration:none}
 .lt-ul{margin:0 0 10px;padding-left:20px;line-height:1.5}
 .lt-ul li{margin:0 0 6px}
 .lt-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+
+.host-fig-wide{max-width:250px}
