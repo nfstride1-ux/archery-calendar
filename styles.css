@@ -1728,5 +1728,14 @@ a.st-b{text-decoration:none}
 .lt-ul{margin:0 0 10px;padding-left:20px;line-height:1.5}
 .lt-ul li{margin:0 0 6px}
 .lt-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.lt-about details.ev-rules,.seo-event details.ev-rules{border:2px solid #0d1b2a;border-radius:12px;margin:0 0 10px;background:#fff;padding:0 14px 8px}
+.lt-about details.ev-rules>summary,.seo-event details.ev-rules>summary{cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px;letter-spacing:.02em;text-transform:uppercase;color:#0d1b2a;list-style:none;padding:12px 0;line-height:1.2}
+.lt-about details.ev-rules>summary::-webkit-details-marker,.seo-event details.ev-rules>summary::-webkit-details-marker{display:none}
+.lt-about details.ev-rules>summary::before,.seo-event details.ev-rules>summary::before{content:"▸ ";font-size:18px;color:#0d1b2a}
+.lt-about details.ev-rules[open]>summary::before,.seo-event details.ev-rules[open]>summary::before{content:"▾ "}
+.seo-event.ev-rules-box p,.seo-event details.ev-rules p{margin:0 0 10px;line-height:1.5}
+.seo-event.ev-rules-box ul,.seo-event details.ev-rules ul{margin:0 0 10px;padding-left:20px;line-height:1.5}
+.seo-event.ev-rules-box li{margin:0 0 6px}
+
 
 .host-fig-wide{max-width:250px}
