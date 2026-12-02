@@ -4,6 +4,25 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-02 14:45 AWST — Grok Bot
+
+- **Who:** Grok Bot (for Jarvis / Nathe).
+- **Done:** Pull request only, not merged. Hoosier 690 shoot-page banner caption is now "Hosted by IFAA · Sanctioned by NFAA" for this event only (`banner_credit` on the record). Cache `archcal-ltimes1202c`.
+- **Half done:** Still not live until Nathe says so. Organiser upload is not built.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+
+— [Grok Bot]
+
+## 2026-12-02 14:30 AWST — Grok Bot
+
+- **Who:** Grok Bot (for Jarvis / Nathe).
+- **Done:** Pull request only, not merged. Hoosier 690 Pro/Am (`nfaa-hoosier-690-pro-am-2026`): discipline stays Indoor (research shows it is an indoor event: NFAA 5-spot 360 Saturday, Vegas 330 Sunday, at an indoor venue; "Field" is only in the NFAA/IFAA names); Indiana Field Archery Association logo is now the banner on the `#/shoot/` page (new optional `banner_image` / `banner_alt` fields); line times block above How to register (name search first, full list closed by default, day tabs, bale column only shows once bales exist, credit line); data in `data/line-times/`. Generated event pages rebuilt: the header nav no longer marks Australia as current on non-Australian event pages (Countries is marked instead).
+- **Half done:** Organiser upload is NOT built (Nathe has not picked how Justin Waldrip's access works).
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+- **Decisions:** `styles.css?v=` left at `newsdrop1130` so the other ~1,600 generated pages did not need rewriting. Service worker cache `archcal-ltimes1202b`.
+
+— [Grok Bot]
+
 ## 2026-12-01 19:39 AWST — Grok Bot
 
 - **Who:** Grok Bot.

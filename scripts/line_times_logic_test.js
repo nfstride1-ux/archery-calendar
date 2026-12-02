@@ -1,0 +1,22 @@
+const lt = require(require('path').join(__dirname,'..','line-times.js'));
+const data = require(require('path').join(__dirname,'..','data/line-times/nfaa-hoosier-690-pro-am-2026.json'));
+const days = data.days;
+const tz = data.timezone;
+function assert(n, c, i) { console.log((c ? 'JS_PASS ' : 'JS_FAIL ') + n + (c || !i ? '' : ' — ' + i)); }
+const fri = '2026-12-04', sat = '2026-12-05', sun = '2026-12-06';
+assert('before event -> Friday', lt.pickDefaultDay(days, tz, new Date('2026-12-02T18:00:00+08:00')) === fri);
+assert('Indiana Wednesday still before -> Friday', lt.pickDefaultDay(days, tz, new Date('2026-12-02T22:00:00-05:00')) === fri);
+assert('Friday local -> Friday', lt.pickDefaultDay(days, tz, new Date('2026-12-04T09:00:00-05:00')) === fri);
+assert('Saturday local -> Saturday', lt.pickDefaultDay(days, tz, new Date('2026-12-05T00:30:00-05:00')) === sat);
+assert('Sunday local -> Sunday', lt.pickDefaultDay(days, tz, new Date('2026-12-06T23:00:00-05:00')) === sun);
+assert('after event -> Sunday', lt.pickDefaultDay(days, tz, new Date('2026-12-07T10:00:00-05:00')) === sun);
+const archers = days[1].archers;
+assert('filter eskins lowercase', lt.filterArchers(archers, 'eskins').length === 1 && lt.filterArchers(archers, 'eskins')[0].name === 'eskins eskins');
+assert('filter ESKINS case', lt.filterArchers(archers, 'ESKINS').length === 1);
+assert('filter jimmy gore', lt.filterArchers(archers, 'jimmy gore')[0].name === 'jimmy gore');
+assert('filter sadie Hoffman mixed case', lt.filterArchers(archers, 'sadie hoffman')[0].name === 'sadie Hoffman');
+assert('sessions order from data not hardcoded', JSON.stringify(lt.sessionTimes(archers)) === JSON.stringify(['7:30 AM','11:30 AM','3:30 PM']));
+assert('pill classes follow session order', lt.pillClass('7:30 AM', lt.sessionTimes(archers)) === 'lt-pill-a' && lt.pillClass('11:30 AM', lt.sessionTimes(archers)) === 'lt-pill-b' && lt.pillClass('3:30 PM', lt.sessionTimes(archers)) === 'lt-pill-c');
+const withBale = archers.map((a,i) => i === 0 ? Object.assign({}, a, {bale:'12'}) : a);
+assert('optional bale does not change count', withBale.length === 386 && withBale[0].bale === '12' && !withBale[1].bale);
+console.log('JS_DONE');

@@ -1175,6 +1175,10 @@ const REGION_PHOTOS = {
   'wa-22777': 'region_tottori',               // Tottori Prefectural Gymnasium (indoor)
   'wa-27792': 'region_cheongju',              // Kim Soo-Nyung Archery Field, Cheongju
 };
+function lineTimesBox(x){
+  if (!x || !x.id) return '';
+  return `<div id="lineTimes" data-lt-id="${esc(x.id)}"></div>`;
+}
 function vShoot(id){
   if (typeof pcIsPrivateId === 'function' && pcIsPrivateId(id)) {
     const p = typeof pcById === 'function' ? pcById(id) : null;
@@ -1213,7 +1217,7 @@ function vShoot(id){
     <a class="crumb" href="${back}" id="backLink">← ${I ? esc(back === '#/intl/WORLD' ? 'World' : iName(back.split('/')[2])) + ' events' : 'All events'}</a>
     <div class="tags">${I ? `<span class="tag ctry">${flag(x.iso2)} ${esc(x.country_name || 'International')}</span>` : ''}${catTag(x)}${isShoot(x) ? tagHtml(t) : ''}${x.level ? `<span class="tag lvl">${esc(x.level)}</span>` : ''}</div>
     <h1>${esc(x.name)}</h1><p class="sub">${esc(range(x))}${tzTxt ? ` <small>(local: ${esc(tzTxt)})</small>` : ''}${I ? (where ? ' · ' + esc(where) : '') : x.location ? ' · ' + esc(x.location) : ''}</p>${I ? `<div class="badges">${cdBadge(x, true)}${iStatus(x)}${x.world_level ? '<span class="b world">🌐 World event</span>' : ''}</div>` : badges(x)}
-  </div>${(() => { const fig = `<figure class="host-fig">${I ? iMark(x).replace('class="hm ', 'class="hm big ') : hostMark(x, true)}<figcaption>${I ? 'Organised by' : hostOf(x).org ? 'Listed by' : 'Hosted by'}<br><b>${esc(I ? iHost(x).name : hostOf(x).name)}</b></figcaption></figure>`, cid = !I && CLUB[x.club_id] ? x.club_id : '';
+  </div>${(() => { const bnr = I && x.banner_image && /^img\/[\w\/.-]+$/.test(x.banner_image) ? `<span class="hm hm-logo big hm-banner" style="background:#fff"><img src="${esc(x.banner_image)}" alt="${esc(x.banner_alt || (iHost(x).name + ' logo'))}" decoding="async"></span>` : '', cap = x.banner_credit ? esc(x.banner_credit) : `${I ? 'Organised by' : hostOf(x).org ? 'Listed by' : 'Hosted by'}<br><b>${esc(I ? iHost(x).name : hostOf(x).name)}</b>`, fig = `<figure class="host-fig${x.banner_credit ? " host-fig-wide" : ""}">${bnr || (I ? iMark(x).replace('class="hm ', 'class="hm big ') : hostMark(x, true))}<figcaption>${cap}</figcaption></figure>`, cid = !I && CLUB[x.club_id] ? x.club_id : '';
     if (!cid) return fig; const n = EV.filter(e => e.club_id === cid && e.id !== x.id && !isPast(e)).length, href = '#/club/' + encodeURIComponent(cid);
     return `<div class="host-col"><a class="host-link" href="${href}" aria-label="More events from ${esc(CLUB[cid].name)}">${fig}</a><a class="btn alt host-more" href="${href}">More from this club${n ? ` (${n})` : ''} →</a></div>`; })()}</div></section>
   <div class="wrap detail">
@@ -1225,6 +1229,7 @@ function vShoot(id){
     ${resultsBox(x)}
     ${typeof selfBox === 'function' ? selfBox(x) : ''}
     ${flyerCard(x)}
+    ${lineTimesBox(x)}
     ${regSection(x)}
     ${payBox(x)}
     <section class="panel"><h2 class="sec">Event details</h2><dl class="kv">
@@ -1269,6 +1274,8 @@ function bindShoot(id){
   if (/[?&]r=1/.test(location.hash)) setTimeout(() => { const r = $('#results'); if (r) r.scrollIntoView({block: 'start'}); }, 30);
   const sb = $('#saveBtn'); if (sb) sb.onclick = () => toggleSave(id);
   bindToggles($('#view'));
+  const lt = $('#lineTimes');
+  if (lt && window.ACLineTimes) ACLineTimes.mountInfo(lt, {eventId: id});
   const f = $('#entryForm'); if (f) {
     const keep = () => { const e = S.entries[id]; if (!e) return;
       const amt = $('#f_amt').value.trim().replace(/^\$/, ''); if (amt && isNaN(parseFloat(amt))) { toast('Amount should be a number, e.g. 85'); return false; }

@@ -274,7 +274,7 @@ def foot_links():
 <div><h3>Explore</h3><a href="{CTRY_INDEX()}">Events by country</a><a href="/organisers/aba/">ABA shoots</a><a href="/organisers/archery-wa/">Archery WA calendar</a><a href="/#/browse">Find events (app)</a><a href="/newsletter/">Newsletter</a><a href="/#/submit">Submit an event</a><a href="/#/privacy">Privacy &amp; disclaimer</a></div>
 </div><div class="wrap foot-small"><b>Dates come from organisers&rsquo; public calendars; always check with the organiser.</b> Visits are counted anonymously, and we use Microsoft Clarity to see how the site is used; typed details are hidden (<a href="/#/privacy">privacy</a>).</div></footer>'''
 NAMECOUNT = collections.Counter([x['name'] for x in EVS] + [(x['name'], x.get('start_date')) for x in EVS])
-def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='website'):
+def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='website', nav_on=None):
     can = SITE + path
     ldt = ''.join(jsonld_tag(o) for o in ld if o)
     rb = f'<meta name="robots" content="{robots}">' if robots else ''
@@ -312,7 +312,7 @@ def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='w
 <a class="skip" href="#view">Skip to content</a>
 <header class="site-head"><div class="wrap head-row">
 <a class="logo" href="/" aria-label="Archery Calendars home"><span class="logo-mark" aria-hidden="true"></span><span>Archery<b>Calendars</b></span></a>
-<nav class="nav" aria-label="Main"><a href="/#/home">Home</a><a href="/#/browse">Find events</a><a href="/australia/"{' class="on"' if path.startswith('/australia') or path.startswith('/events') else ''}>Australia</a><a href="{CTRY_INDEX()}"{' class="on"' if path.startswith('/countries') else ''}>Countries</a><a href="/#/near">Near me</a><a href="/newsletter/">Newsletter</a></nav>
+<nav class="nav" aria-label="Main"><a href="/#/home">Home</a><a href="/#/browse">Find events</a><a href="/australia/"{' class="on"' if (nav_on or ('australia' if path.startswith('/australia') else 'countries' if path.startswith('/countries') else '')) == 'australia' else ''}>Australia</a><a href="{CTRY_INDEX()}"{' class="on"' if (nav_on or ('countries' if path.startswith('/countries') else '')) == 'countries' else ''}>Countries</a><a href="/#/near">Near me</a><a href="/newsletter/">Newsletter</a></nav>
 </div></header>
 <main id="view" tabindex="-1">
 <section class="seo-hero"><div class="wrap"><p class="kicker">{esc(kicker)}</p><h1>{esc(h1)}</h1></div></section>
@@ -376,6 +376,26 @@ def list_page(kind, key, title_core, h1, scope, evs, crumbs, links_html='', extr
     return key, shell(title, desc, key, h1, body, ld, kicker=scope.title() if len(scope) < 40 else 'Archery events'), lm, len(up)
 
 # ---------- event page ----------
+def about_panel(x):
+    """Plain-words About section for events that have data/event-about/<id>.json (same file the app's About tab reads)."""
+    p = os.path.join(ROOT, 'data', 'event-about', f'{x["id"]}.json')
+    if not os.path.exists(p): return ''
+    a = json.load(open(p, encoding='utf-8'))
+    ok = lambda u: bool(re.match(r'https?://', u or ''))
+    out = f'<section class="panel seo-event"><h2 class="sec-h">{esc(a.get("title") or "About this event")}</h2>'
+    for sec in a.get('sections', []):
+        out += f'<h3>{esc(sec["h"])}</h3>' + ''.join(f'<p>{esc(t)}</p>' for t in sec.get('p', []))
+        if sec.get('ul'): out += '<ul>' + ''.join(f'<li>{esc(t)}</li>' for t in sec['ul']) + '</ul>'
+    ls = [k for k in a.get('links', []) if ok(k.get('url'))]
+    if ls: out += '<p class="seo-actions">' + ' '.join(f'<a class="btn alt" href="{esc(k["url"])}" rel="noopener" target="_blank">{esc(k["label"])}</a>' for k in ls) + '</p>'
+    src = a.get('source') or {}; cf = a.get('confirmed_with') or {}
+    if ok(src.get('url')):
+        out += f'<p class="seo-note">Summarised in plain words from the <a href="{esc(src["url"])}" rel="noopener" target="_blank">{esc(src.get("label") or "organiser page")}</a>'
+        if ok(cf.get('url')): out += f', checked against the <a href="{esc(cf["url"])}" rel="noopener" target="_blank">{esc(cf.get("label") or "listing")}</a>'
+        out += (f' on {esc(a["checked"])}' if a.get('checked') else '') + '. Always confirm details with the organisers.</p>'
+    return out + '</section>'
+
+
 def event_page(x, rel):
     v = venue_text(x); n, loc = venue(x)
     reg = region_of(x); cn = ctry_name(x)
@@ -426,11 +446,13 @@ def event_page(x, rel):
     body = crumbs_html(cs)
     body += f'<article class="panel seo-event"><p class="lead-d">{esc(describe(x))}</p>{dl}<p class="seo-actions">{links}</p>'
     body += '<p class="seo-note">Details come from the organiser&rsquo;s public calendar' + (f' (checked {fmt_date(x["last_checked"], False)})' if x.get('last_checked') else '') + '. Always confirm dates, entry and venue with the organiser. Save this event in the app to get reminders before entries close.</p></article>'
+    body += about_panel(x)
     if rel:
         body += '<h2 class="sec-h">More archery events nearby in the calendar</h2>' + seo_cal(rel)
     ld = [crumbs_ld(cs), event_jsonld(x)]
     robots = None if indexable(x) else 'noindex,follow'
-    return shell(title, meta_desc(x), event_path(x), x['name'], body, ld, kicker=disc_noun(x), robots=robots, og_type='article')
+    return shell(title, meta_desc(x), event_path(x), x['name'], body, ld, kicker=disc_noun(x), robots=robots, og_type='article',
+                 nav_on='australia' if x.get('country_code') == 'AUS' else 'countries' if country_of(x) in COUNTRY_SET and 'countries' in GROUPS else 'none')
 
 def related(x, pool_by_key, n=5):
     key = (x.get('country_code'), region_of(x))
