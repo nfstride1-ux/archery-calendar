@@ -165,7 +165,7 @@
     var day = !all ? days.filter(function (d) { return d.date === sel; })[0] : null;
     var rows = flatten(days, all ? null : sel);
     var sessions = sessionTimes(rows.map(function (r) { return r.archer; }));
-    var hits = q ? rows.filter(function (r) {
+    var hits = q ? flatten(days, null).filter(function (r) {
       return String(r.archer.name || '').toLowerCase().indexOf(q.trim().toLowerCase()) !== -1;
     }) : [];
     var count = rows.length;
@@ -212,14 +212,9 @@
     var credit = creditFor(data, sel);
     var creditHtml = credit ? '<p class="lt-credit">' + esc(credit) + '</p>' : '';
 
-    var img = data.image && data.image.src
-      ? '<figure class="lt-event-img"><img src="' + esc(imgSrc(data.image.src, state.base)) +
-        '" alt="' + esc(data.image.alt || '') + '" width="552" height="521"></figure>'
-      : '';
-
     var title = 'Line times';
     el.innerHTML = '<section class="panel lt-block" id="lineTimesPanel">' +
-      '<h2 class="sec">' + title + '</h2>' + img + tabs + search + body + details + creditHtml +
+      '<h2 class="sec">' + title + '</h2>' + tabs + search + body + details + creditHtml +
       '</section>';
 
     var input = el.querySelector('#ltQ');
@@ -270,7 +265,7 @@
       return r.json();
     }).then(function (data) {
       var state = {
-        day: pickDefaultDay(daysOf(data), data.timezone, options.now || nowFromPage()),
+        day: pickDefaultDay((function () { var all = daysOf(data), got = all.filter(posted); return got.length ? got : all; })(), data.timezone, options.now || nowFromPage()),
         q: '',
         base: base
       };

@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-02 14:30 AWST — Grok Bot
+
+- **Who:** Grok Bot (for Jarvis / Nathe).
+- **Done:** Pull request only, not merged. Hoosier 690 Pro/Am (`nfaa-hoosier-690-pro-am-2026`): discipline changed Indoor to Field in `data/intl.json` (hand-added NFAA row, the refresh job only touches World Archery rows so it will not revert); Indiana Field Archery Association logo is now the banner on the `#/shoot/` page (new optional `banner_image` / `banner_alt` fields); line times block above How to register (name search first, full list closed by default, day tabs, bale column only shows once bales exist, credit line); data in `data/line-times/`. Generated event pages rebuilt: the Hoosier page now says field, the US country page counts it under Field, and the header nav no longer marks Australia as current on non-Australian event pages (Countries is marked instead).
+- **Half done:** Organiser upload is NOT built (Nathe has not picked how Justin Waldrip's access works).
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+- **Decisions:** `styles.css?v=` left at `newsdrop1130` so the other ~1,600 generated pages did not need rewriting. Service worker cache `archcal-ltimes1202`.
+
+— [Grok Bot]
+
 ## 2026-12-01 19:39 AWST — Grok Bot
 
 - **Who:** Grok Bot.
