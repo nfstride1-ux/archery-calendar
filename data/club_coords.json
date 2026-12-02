@@ -645,10 +645,10 @@
 "q":"Hampton Ranges, Company Rd, Greenough WA"
 },
 "kgsa":{
-"lat":-31.87034,
-"lng":115.94558,
-"p":"t",
-"q":"Beechboro Rd, Western Australia"
+"lat":-31.94497,
+"lng":116.02915,
+"p":"v",
+"q":"56 Ridge Hill Rd, Maida Vale WA 6057"
 },
 "northern-archers":null,
 "peel-archers":{
@@ -725,6 +725,12 @@
 "bhutanese-archery-club-canberra":null
 },
 "places":{
+"KGSA Club Grounds, 56 Ridge Hill Road, Maida Vale WA 6057":{
+"lat":-31.94497,
+"lng":116.02915,
+"p":"v",
+"q":"56 Ridge Hill Rd, Maida Vale WA 6057"
+},
 "Venue TBA":null,
 "Tasmania":null,
 "Archery Park, 111A Jules Steiner Memorial Drive, Whiteman WA (access via Hennessey Road)":{
