@@ -1,0 +1,3110 @@
+{
+  "event_id": "nfaa-hoosier-690-pro-am-2026",
+  "timezone": "America/Indiana/Indianapolis",
+  "image": {
+    "src": "img/events/nfaa-hoosier-690-pro-am-2026/indiana-field-archery-association-logo.png",
+    "alt": "Indiana Field Archery Association logo"
+  },
+  "days": [
+    {
+      "date": "2026-12-04"
+    },
+    {
+      "date": "2026-12-05",
+      "credit": "Saturday line times posted by the Hoosier 690 Pro/Am organisers, 29 Nov 2026. Check your class with the organiser.",
+      "archers": [
+        {
+          "name": "Dwayne Ackerman",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Shane Adams",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jaxon Adkins",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Bowhunter Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ella Ankeney",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Freestyle Limited Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Donald Archer",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "John Armentrout",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Gregg Ayers",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ori Baker",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Barebow Recurve",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Rick Baker",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Aaron Bangel",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Philip Bapst",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Craig Barcus",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Tanner Barker",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Kevin Barto",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Adam Bastek",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Tracy Bastek",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Liam Batchelor",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle Limited Recurve",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "John Baum, Jr",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Nevaeh Beddingfield",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Darcy Bergman",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Bowhunter Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Scott Bills",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Barebow Recurve",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jason Birchmeier",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Alice Ann Bisch",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle Limited Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "John Blaylock",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Troy Blodgett",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Josh Bodenchak",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Mandy Boggs",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Traditional",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Penelope Bogos",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Barebow Recurve",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Jase Boils",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Josh Borrow",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Tucker Boudro",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Landon Bower",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Emmie Bratton",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Charles Brest",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Aaron Brunner",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Dylan Bryant",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Zachary Bryson",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Purvith Budhavaram",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Isaac Burnett",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Chester Cain",
+          "age_group": "Master Senior",
+          "class": "Trophy",
+          "style": "Master Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "David Cain",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Gary Cain",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Katina Cain",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Richard Callaway",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Benjamin Carter",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Tom Casteel",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow Recurve",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Sean Chan",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Timothy Choh",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Darrin Christenberry",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Brent Cline",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Modern Bowhunter",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Brian Cline",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Modern Bowhunter",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Piper Cline",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Piper Colantone",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Ace Coleman",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Carter Conlon",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ethan Conway",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Shailyn Cook",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Jeff Cooley",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "James Cowden",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Modern Bowhunter Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Landyn Cox",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Madison Cox",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Noah Coyle",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Daniel G Craft",
+          "age_group": "Master Senior",
+          "class": "Trophy",
+          "style": "Master Senior Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Blake Cragg",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ryan Cragg",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Chloe Crandall",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Malachi Crump",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Luke Cunigan",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jacey Cypriano",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "James L Darden",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Asilyn Davis",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Douglas Davis",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Barebow Recurve",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Gabriel Davis",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ian Davis",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Logan Davis",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Morgan Davis",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Randy Davis",
+          "age_group": "Master Senior",
+          "class": "Trophy",
+          "style": "Master Senior Modern Bowhunter",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ryan Davis",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow Recurve",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Roland Deason",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Blake Dewert",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jeffrey DeWyse",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Francesca Di Benedetto",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle Limited Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Stephen Di Benedetto",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jack DiNapoli",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle Limited Recurve",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Leann Drake",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Mayson Driver",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Cheyenne Duncan",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Jeremy Dunn",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jim Dunn",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Sandra Dunn",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Henry Duquette",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Margot Duquette",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Barebow",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Josh Edmonds",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Phil Engle",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Modern Bowhunter Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "eskins eskins",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Matt Ewing",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Barebow Recurve",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Mary Farrow Walker",
+          "age_group": "Master Senior",
+          "class": "Trophy",
+          "style": "Master Senior Freestyle Limited Recurve",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Kaden Ferguson",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Brian Fickel",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Steven Finney",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Modern Bowhunter",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Tammy Finney",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Modern Bowhunter",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Kyu Flateau",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle Limited Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Patrick Fleming",
+          "age_group": "Master Senior",
+          "class": "Trophy",
+          "style": "Master Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "John Fort",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Traditional",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Daniel Fox",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Molly Fox",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Peter Fox",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Brian Galleger",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jose Garcia",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Monserrat Garcia",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Robert Garfield",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jeff Gaston",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ariana Getts",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Paul Getts",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Adam Gibson",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Fawn Girard",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Douglas Girt",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Silver Senior Modern Bowhunter",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Derek Gleason",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Lillian Gleason",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Thomas Goad",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Paul Goc",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ella Goins",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Jayden Goosman",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "James Gordley",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "jimmy gore",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Modern Bowhunter",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Nikki Gore",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Lynn Graham",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Garrin Graves",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Colton Green",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Kody Gregg",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Caitlin Griffin",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Eric Griggs",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jacob Groth",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Robert Groth",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Daniel Haire",
+          "age_group": "Master Senior",
+          "class": "Trophy",
+          "style": "Master Senior Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "James Hall",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Modern Bowhunter Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Daisy Harbin",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle Limited Recurve",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Brandon Hardy",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Corban Hardy",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jake Harling",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Evie Hascup",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Donald Hayes",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Parker Hayes",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ray Heisler",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Paul Helms",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Longbow",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Gary Hinshaw",
+          "age_group": "Master Senior",
+          "class": "Trophy",
+          "style": "Master Senior Traditional",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Lynn Hoch",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jim Hoffman",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "sadie Hoffman",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Barry Hohn",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Barebow Recurve",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jeremy Hoover",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Tyler Hoover",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "eric hull",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Charles Andy Hunnell",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Eric Huston",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Modern Bowhunter",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Chris Jackson",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Emilia Jackson",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Barebow",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Henry Jackson",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jordan James",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Joshua James",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Tate Jobe",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Dale Jones",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "David Jones",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Sydney Jones",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Emmie Judy",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Grady Kane",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Gage Kellett",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Allen Knisley",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "John Knudsen",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Samantha Knudsen",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Richard Koertge",
+          "age_group": "Master Senior",
+          "class": "Trophy",
+          "style": "Master Senior Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Melody Koopman",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Cliff Korte",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Otto Korte",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Anthony Koshat",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Blaine Kostrzewski",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Thad Kovach",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Roberta Kristofer",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Timothy Kristofer",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Chelsea Kurns",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Oliver Lambert",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle Limited Recurve",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Randy Lane",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Stefanie Lane",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Annaliese LaPanne",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Maegan L. LaPanne",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Beau Laswell",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Chloe Lee",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Maverick Lewis",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "William Ilg",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Mason Loofboro",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Andrew Loreno",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Abigail Mackey",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Barebow",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Jesse Mackey",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "McKenzie Mackey",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Barebow",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Ryan Maginot",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Kevin Mahoney",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jacob Manering",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Rodney Marcum",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Modern Bowhunter",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Lonnie Jacob Marlow",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Chase Martin",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Brian Martindale",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Modern Bowhunter Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jennifer Martindale",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Cade Maschino",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Chrystal Maschino",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Jason Maschino",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jeremy Massie",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Lucy Matuszak",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Isaac Mayer",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Bowhunter Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Greg McBride",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Bowhunter Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Molly McClure",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Nila McClure",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Bowhunter Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Mitchel Mccomber",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Chloe McElroy",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Jeremy McGrady",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Dakota McKee",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Nora McMasters",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Bryan McNeely",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Hector McNeilly",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Carter Miller",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle Limited Recurve",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jacob Miller",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Joshua Miller",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Justin Miller",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Landen Miller",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle Limited Recurve",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ayla Mills",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Harrison Milne",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Clint Moore",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Hailey Moore",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "William Moore",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Modern Bowhunter",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Elliot Moreck",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Michael Morman",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Kyle Morrow",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Bowhunter Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Wyatt Morrow",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Case Mudd",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Bowhunter Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Mitch Mull",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Sheryl Mull",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Addison Napier",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Modern Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Isabella Nelson",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Sydney Nelson",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Austin Nicholl",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Luke Nichols",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Bowhunter Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Lanie Nish",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Matthew Norconk",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Tim O'Brien",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jonathan Overholser",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Porter Pagett",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Arya Parks",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle Limited Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Ryan Parks",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Madilyn Patton",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Darrel Perry",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Taylor Petty",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Barebow",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ben Pitchkites",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Danielle Pollard",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "John Potter",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Eli Powell",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ashton Probus",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Makenna Proctor",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Laykin Prysi",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Sally Puckett",
+          "age_group": "Master Senior",
+          "class": "Trophy",
+          "style": "Master Senior Longbow",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Andrew Querol",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle Limited Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Daphne Ragsdale",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Bowhunter Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Zachary Raizen",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle Limited Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jayce Ramsden",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ben Rance",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ella Rance",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Jackson Ratajczak",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Joseph Redding",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Braden Reed",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Chris Reed",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Deikan Reed",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Levi Reitsma",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Kelley Reuter",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Robert Revalee",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Dave Rhoades",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jared Richards",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jon Richards",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Modern Bowhunter",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Tim Roberts",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Trevor Roberts",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Danielle Rogers",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Longbow",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Justin Rogers",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Traditional",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ludvig Rohlin",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Barebow Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Dakota Roof",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Dominick Roper",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Chester Ross",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Colton Ross",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ethan Ross",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jonathan Ross",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Reed Rounder",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle Limited",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Richard Rowan",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jess Rudy",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Traditional",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Eric Saunders",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Noah Saunders",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Callie Sawyer",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Derek Schaub",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Bryan Schleman",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Owen Schleman",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Grant Schleusner",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Michael Schoch",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Samora Schroder",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Brian Schueman",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Leslie Schueman",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Craig Schulze",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Traditional",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Stella Schulze",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Freestyle Limited Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Hayden Schwieterman",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Anna Shearier",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Taylor Shepherd",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Keith Shields",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Brody Shively",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Michael Short",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Longbow",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Robert Sieg",
+          "age_group": "Senior",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Troy Siple",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Trig Skinner",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Modern Bowhunter",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Talyn Slater",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Shane Slaven",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Adam Smith",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "James Smith",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Kasey Smith",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Klayre Smith",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Luke Smith",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Lydia Smith",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Modern Bowhunter",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Chris Smuczerowicz",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Emalyn Southerland",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Jayci Spencer",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Mason Springer",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Adrienne Stalnaker",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow Recurve",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Charles Stalnaker",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Traditional",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Landon Standish",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Erin Steele",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Barebow",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Ryan Steele",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Aleksander Steinwald",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Gretchen Steinwald",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Heidi Steinwald",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Heather Stewart",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Joseph Stewart",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Madeleine Stone",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Julia Stover",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Steve Stover",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Bryon Struck",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow Recurve",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Michelle Struck",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Barebow Recurve",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Sophia Struck",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Barebow",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Cory Summers",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Bowhunter Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Hannah Summers",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Chad Swartz",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Barebow",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Richard Teasley",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Dakota Thede-Kramer",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Dillon Thompson",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Robert Thompson",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Tim Tibbs",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Kim Timberlake",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Longbow",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Bren Tingler",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Marvin Tobey",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Travis Tracey",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "PAUL TUROSKI",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Brandon Upchurch",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Lawson Veit",
+          "age_group": "Adult",
+          "class": "Championship",
+          "style": "Freestyle Championship",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Ray Vela",
+          "age_group": "Silver Senior",
+          "class": "Trophy",
+          "style": "Silver Senior Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Cody Vincent",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Kylee Vincent",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Patrick Volland",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Amelia Wagner",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Jonathan Wagner",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Barebow Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Theodore Wagner",
+          "age_group": "Cub",
+          "class": "—",
+          "style": "Cub Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "James Waldron",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Mattingly Walker",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "Priest Walker",
+          "age_group": "Master Senior",
+          "class": "Trophy",
+          "style": "Master Senior Freestyle Limited Recurve",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Todd Ward",
+          "age_group": "Senior",
+          "class": "Money",
+          "style": "Senior Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Josh Waterman",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Skip Watkins",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Modern Bowhunter",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Kade Weidenbenner",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Whitney Weinberger",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Joshua Weinstein",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Bowhunter Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Joe Weismantel",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Brian Welch",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Modern Bowhunter",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Braydin White",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Trevor White",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Bailey Whitkanack",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Tate Whitkanack",
+          "age_group": "Youth",
+          "class": "—",
+          "style": "Youth Bowhunter Freestyle",
+          "start_time": "11:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jason Whitted",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Taylor Wilhelm",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Barebow Recurve",
+          "start_time": "11:30 AM",
+          "gender": "Female"
+        },
+        {
+          "name": "Peyton Willeford",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "John Williamson",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Aiden Woodie",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Bowhunter Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Kenzie Yates",
+          "age_group": "Adult",
+          "class": "Trophy",
+          "style": "Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        },
+        {
+          "name": "LaWayne Yoder",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Modern Bowhunter Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Nathan Zimmerman",
+          "age_group": "Adult",
+          "class": "Money",
+          "style": "Freestyle Money",
+          "start_time": "7:30 AM",
+          "gender": "Male"
+        },
+        {
+          "name": "Jeffrey Zych",
+          "age_group": "Senior",
+          "class": "Trophy",
+          "style": "Senior Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Male"
+        },
+        {
+          "name": "Juliana Zych",
+          "age_group": "Young Adult",
+          "class": "—",
+          "style": "Young Adult Freestyle",
+          "start_time": "3:30 PM",
+          "gender": "Female"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06"
+    }
+  ]
+}

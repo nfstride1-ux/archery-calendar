@@ -1175,6 +1175,10 @@ const REGION_PHOTOS = {
   'wa-22777': 'region_tottori',               // Tottori Prefectural Gymnasium (indoor)
   'wa-27792': 'region_cheongju',              // Kim Soo-Nyung Archery Field, Cheongju
 };
+function lineTimesBox(x){
+  if (!x || !x.id) return '';
+  return `<div id="lineTimes" data-lt-id="${esc(x.id)}"></div>`;
+}
 function vShoot(id){
   if (typeof pcIsPrivateId === 'function' && pcIsPrivateId(id)) {
     const p = typeof pcById === 'function' ? pcById(id) : null;
@@ -1225,6 +1229,7 @@ function vShoot(id){
     ${resultsBox(x)}
     ${typeof selfBox === 'function' ? selfBox(x) : ''}
     ${flyerCard(x)}
+    ${lineTimesBox(x)}
     ${regSection(x)}
     ${payBox(x)}
     <section class="panel"><h2 class="sec">Event details</h2><dl class="kv">
@@ -1269,6 +1274,8 @@ function bindShoot(id){
   if (/[?&]r=1/.test(location.hash)) setTimeout(() => { const r = $('#results'); if (r) r.scrollIntoView({block: 'start'}); }, 30);
   const sb = $('#saveBtn'); if (sb) sb.onclick = () => toggleSave(id);
   bindToggles($('#view'));
+  const lt = $('#lineTimes');
+  if (lt && window.ACLineTimes) ACLineTimes.mount(lt, {eventId: id});
   const f = $('#entryForm'); if (f) {
     const keep = () => { const e = S.entries[id]; if (!e) return;
       const amt = $('#f_amt').value.trim().replace(/^\$/, ''); if (amt && isNaN(parseFloat(amt))) { toast('Amount should be a number, e.g. 85'); return false; }

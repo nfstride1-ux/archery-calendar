@@ -259,6 +259,28 @@ def event_jsonld(x):
 # Same analytics as the newsletter pages: Microsoft Clarity (masking Strict) and GoatCounter (no cookies).
 CLARITY = '<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z660a5ongn");</script>'
 CSS_LINK = f'<link rel="stylesheet" href="/styles.css?v={CSSV}">'
+
+def line_times_data(eid):
+    path = os.path.join(ROOT, 'data', 'line-times', f'{eid}.json')
+    if os.path.isfile(path):
+        return json.load(open(path, encoding='utf-8'))
+    return None
+
+def line_times_block(x, asset_base='../../'):
+    """Mount point + script only. Archer names stay in the JSON, not in the HTML."""
+    data = line_times_data(x['id'])
+    if not data:
+        return '', None, None
+    img = data.get('image') or {}
+    src, alt = img.get('src') or '', img.get('alt') or ''
+    og_src = (SITE + '/' + src) if src and not src.startswith('http') else (src or None)
+    block = (
+        f'<div id="lineTimes" data-lt-id="{html.escape(x["id"], quote=True)}" data-lt-base="{html.escape(asset_base, quote=True)}"></div>'
+        f'<script src="{asset_base}line-times.js?v={CSSV}" defer></script>'
+        f'<script>document.addEventListener("DOMContentLoaded",function(){{if(window.ACLineTimes)ACLineTimes.mount(document.getElementById("lineTimes"));}});</script>'
+    )
+    return block, og_src, alt
+
 def jsonld_tag(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
 def crumbs_html(cs):
     return '<nav class="seo-crumbs" aria-label="Breadcrumb"><ol>' + ''.join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' if u else f'<li aria-current="page">{esc(n)}</li>' for n, u in cs) + '</ol></nav>'
@@ -274,10 +296,14 @@ def foot_links():
 <div><h3>Explore</h3><a href="{CTRY_INDEX()}">Events by country</a><a href="/organisers/aba/">ABA shoots</a><a href="/organisers/archery-wa/">Archery WA calendar</a><a href="/#/browse">Find events (app)</a><a href="/newsletter/">Newsletter</a><a href="/#/submit">Submit an event</a><a href="/#/privacy">Privacy &amp; disclaimer</a></div>
 </div><div class="wrap foot-small"><b>Dates come from organisers&rsquo; public calendars; always check with the organiser.</b> Visits are counted anonymously, and we use Microsoft Clarity to see how the site is used; typed details are hidden (<a href="/#/privacy">privacy</a>).</div></footer>'''
 NAMECOUNT = collections.Counter([x['name'] for x in EVS] + [(x['name'], x.get('start_date')) for x in EVS])
-def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='website'):
+def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='website', og_image=None, og_image_alt=None, extra_scripts='', css_href=None):
     can = SITE + path
     ldt = ''.join(jsonld_tag(o) for o in ld if o)
     rb = f'<meta name="robots" content="{robots}">' if robots else ''
+    og_img = og_image or (SITE + '/img/target-face.jpg')
+    og_alt = og_image_alt or 'Arrows grouped in an archery target face'
+    css = css_href or CSS_LINK
+    scripts = extra_scripts or ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -293,8 +319,8 @@ def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='w
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{can}">
-<meta property="og:image" content="{SITE}/img/target-face.jpg">
-<meta property="og:image:alt" content="Arrows grouped in an archery target face">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:alt" content="{esc(og_alt)}">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -304,7 +330,7 @@ def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='w
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-{CSS_LINK}
+{css}
 {ldt}
 {CLARITY}
 </head>
@@ -321,7 +347,7 @@ def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='w
 </div>
 </main>
 {foot_links()}
-<script data-goatcounter="https://archerycalendars.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{scripts}<script data-goatcounter="https://archerycalendars.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''
@@ -426,11 +452,24 @@ def event_page(x, rel):
     body = crumbs_html(cs)
     body += f'<article class="panel seo-event"><p class="lead-d">{esc(describe(x))}</p>{dl}<p class="seo-actions">{links}</p>'
     body += '<p class="seo-note">Details come from the organiser&rsquo;s public calendar' + (f' (checked {fmt_date(x["last_checked"], False)})' if x.get('last_checked') else '') + '. Always confirm dates, entry and venue with the organiser. Save this event in the app to get reminders before entries close.</p></article>'
+    lt_html, og_img, og_alt = line_times_block(x)
+    extra_scripts = ''
+    css_href = None
+    if lt_html:
+        # Relative paths so a PR preview under /pr-preview/pr-N/events/<id>/ loads this branch's CSS, JS and image.
+        css_href = f'<link rel="stylesheet" href="../../styles.css?v={CSSV}">'
+        # Script tags are in lt_html; keep them at the end of the page via extra_scripts.
+        if '<script' in lt_html:
+            parts = lt_html.split('<script', 1)
+            body += parts[0]
+            extra_scripts = '<script' + parts[1]
+        else:
+            body += lt_html
     if rel:
         body += '<h2 class="sec-h">More archery events nearby in the calendar</h2>' + seo_cal(rel)
     ld = [crumbs_ld(cs), event_jsonld(x)]
     robots = None if indexable(x) else 'noindex,follow'
-    return shell(title, meta_desc(x), event_path(x), x['name'], body, ld, kicker=disc_noun(x), robots=robots, og_type='article')
+    return shell(title, meta_desc(x), event_path(x), x['name'], body, ld, kicker=disc_noun(x), robots=robots, og_type='article', og_image=og_img, og_image_alt=og_alt, extra_scripts=extra_scripts, css_href=css_href)
 
 def related(x, pool_by_key, n=5):
     key = (x.get('country_code'), region_of(x))
