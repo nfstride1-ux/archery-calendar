@@ -382,10 +382,15 @@ def about_panel(x):
     if not os.path.exists(p): return ''
     a = json.load(open(p, encoding='utf-8'))
     ok = lambda u: bool(re.match(r'https?://', u or ''))
-    out = f'<section class="panel seo-event"><h2 class="sec-h">{esc(a.get("title") or "About this event")}</h2>'
+    out = f'<section class="panel seo-event ev-rules-box"><h2 class="sec-h">{esc(a.get("title") or "About this event")}</h2>'
+    out += ''.join(f'<p>{esc(t)}</p>' for t in a.get('intro', []))
     for sec in a.get('sections', []):
-        out += f'<h3>{esc(sec["h"])}</h3>' + ''.join(f'<p>{esc(t)}</p>' for t in sec.get('p', []))
-        if sec.get('ul'): out += '<ul>' + ''.join(f'<li>{esc(t)}</li>' for t in sec['ul']) + '</ul>'
+        body = ''.join(f'<p>{esc(t)}</p>' for t in sec.get('p', []))
+        if sec.get('ul'): body += '<ul>' + ''.join(f'<li>{esc(t)}</li>' for t in sec['ul']) + '</ul>'
+        if sec.get('collapse'):
+            out += f'<details class="ev-rules"{" open" if sec.get("open") else ""}><summary>{esc(sec["h"])}</summary>{body}</details>'
+        else:
+            out += f'<h3>{esc(sec["h"])}</h3>' + body
     ls = [k for k in a.get('links', []) if ok(k.get('url'))]
     if ls: out += '<p class="seo-actions">' + ' '.join(f'<a class="btn alt" href="{esc(k["url"])}" rel="noopener" target="_blank">{esc(k["label"])}</a>' for k in ls) + '</p>'
     src = a.get('source') or {}; cf = a.get('confirmed_with') or {}
