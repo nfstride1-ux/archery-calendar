@@ -1739,3 +1739,10 @@ a.st-b{text-decoration:none}
 
 
 .host-fig-wide{max-width:250px}
+/* IFAA rules video (Mia) on IFAA event pages, under the rules box. Royal/neon blue only. */
+.ifaa-vid{border-left:4px solid #1d4ed8}
+.ifaa-vid .iv-row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.ifaa-vid .iv-player{flex:0 0 auto;width:min(100%,270px);margin:0 auto}
+.ifaa-vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#0d1b2a;border:2px solid #1d4ed8;border-radius:12px;box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+.ifaa-vid video:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}
+.ifaa-vid .iv-txt{flex:1 1 260px;min-width:0}

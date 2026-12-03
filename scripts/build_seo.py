@@ -401,6 +401,31 @@ def about_panel(x):
     return out + '</section>'
 
 
+IFAA_RE = re.compile(r'\bIFAA\b')
+def is_ifaa(x):
+    """Events have no IFAA flag: match the word IFAA (case-sensitive) in name, level, organiser, discipline or rounds,
+    or org_id 'ifaa'. Notes are not checked. Same test as isIfaaEvent() in app.js."""
+    if str(x.get('org_id') or '').lower() == 'ifaa': return True
+    return any(IFAA_RE.search(str(x.get(k) or '')) for k in ('name', 'level', 'org', 'discipline', 'rounds'))
+
+def ifaa_video_panel(x, up='../../'):
+    """Mia's IFAA arrows video, right under the rules box. Relative paths (event pages sit at /events/<id>/) so PR previews work. Lazy: preload none, poster set when near view."""
+    if not is_ifaa(x): return ''
+    t = 'IFAA: marked arrows, which arrows count &amp; re-shoots'
+    return (f'<section class="panel seo-event ifaa-vid" id="ifaaVideo"><h2 class="sec-h">{t}</h2>'
+            '<div class="iv-row" style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">'
+            f'<div class="iv-player" style="flex:0 0 auto;width:min(100%,270px);margin:0 auto"><video controls playsinline preload="none" width="720" height="1280" '
+            f'style="display:block;width:100%;height:auto;aspect-ratio:9/16;background:#0d1b2a;border:2px solid #1d4ed8;border-radius:12px" '
+            f'data-poster="{up}img/ifaa-marked-arrows-reshoots-poster.jpg" aria-label="IFAA: marked arrows, which arrows count and re-shoots (75 second video with captions)">'
+            f'<source data-src="{up}media/ifaa-marked-arrows-reshoots.mp4" type="video/mp4">Your browser can&rsquo;t play this video.</video></div>'
+            '<div class="iv-txt" style="flex:1 1 260px;min-width:0"><p>A 75-second guide from Mia, our AI presenter: how to mark your arrows, the Z order on a four-spot face, '
+            'which arrow counts when two land in one spot, and when you can re-shoot.</p>'
+            '<p class="seo-note">Captions are on the video. This is a summary only. Check the IFAA Book of Rules and follow the officials on the day.</p></div></div>'
+            '<script>(function(){var v=document.querySelector("#ifaaVideo video");if(!v)return;function go(){if(v.dataset.ready)return;v.dataset.ready="1";'
+            'v.poster=v.dataset.poster;var s=v.querySelector("source");s.src=s.dataset.src;v.load();}'
+            'if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();go();}},{rootMargin:"300px"});io.observe(v);})();</script>'
+            '</section>')
+
 def event_page(x, rel):
     v = venue_text(x); n, loc = venue(x)
     reg = region_of(x); cn = ctry_name(x)
@@ -452,6 +477,7 @@ def event_page(x, rel):
     body += f'<article class="panel seo-event"><p class="lead-d">{esc(describe(x))}</p>{dl}<p class="seo-actions">{links}</p>'
     body += '<p class="seo-note">Details come from the organiser&rsquo;s public calendar' + (f' (checked {fmt_date(x["last_checked"], False)})' if x.get('last_checked') else '') + '. Always confirm dates, entry and venue with the organiser. Save this event in the app to get reminders before entries close.</p></article>'
     body += about_panel(x)
+    body += ifaa_video_panel(x)
     if rel:
         body += '<h2 class="sec-h">More archery events nearby in the calendar</h2>' + seo_cal(rel)
     ld = [crumbs_ld(cs), event_jsonld(x)]

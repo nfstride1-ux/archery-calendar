@@ -1179,6 +1179,27 @@ function lineTimesBox(x){
   if (!x || !x.id) return '';
   return `<div id="lineTimes" data-lt-id="${esc(x.id)}"></div>`;
 }
+/* IFAA rules video (Mia): only on IFAA events. Events have no IFAA flag, so match the word IFAA in the
+   name, level, organiser, discipline or rounds (same test as scripts/build_seo.py). Sits right under the rules box. */
+const IFAA_RE = /\bIFAA\b/;
+function isIfaaEvent(x){
+  if (!x) return false;
+  if (String(x.org_id || '').toLowerCase() === 'ifaa') return true;
+  return ['name', 'level', 'org', 'discipline', 'rounds'].some(k => IFAA_RE.test(String(x[k] || '')));
+}
+function ifaaVideoBox(x){
+  if (!isIfaaEvent(x)) return '';
+  return `<section class="panel ifaa-vid" id="ifaaVideo"><h2 class="sec">IFAA: marked arrows, which arrows count &amp; re-shoots</h2>
+    <div class="iv-row"><div class="iv-player"><video controls playsinline preload="none" width="720" height="1280" data-poster="img/ifaa-marked-arrows-reshoots-poster.jpg" aria-label="IFAA: marked arrows, which arrows count and re-shoots (75 second video with captions)"><source data-src="media/ifaa-marked-arrows-reshoots.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+    <div class="iv-txt"><p>A 75-second guide from Mia, our AI presenter: how to mark your arrows, the Z order on a four-spot face, which arrow counts when two land in one spot, and when you can re-shoot.</p><p class="note">Captions are on the video. This is a summary only. Check the IFAA Book of Rules and follow the officials on the day.</p></div></div></section>`;
+}
+function lazyIfaaVideo(){
+  const v = $('#ifaaVideo video'); if (!v || v.dataset.ready) return;
+  const go = () => { if (v.dataset.ready) return; v.dataset.ready = '1'; v.poster = v.dataset.poster; const s = v.querySelector('source'); if (s && s.dataset.src) { s.src = s.dataset.src; v.load(); } };
+  if (!('IntersectionObserver' in window)) return go();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, {rootMargin: '300px'});
+  io.observe(v);
+}
 function vShoot(id){
   if (typeof pcIsPrivateId === 'function' && pcIsPrivateId(id)) {
     const p = typeof pcById === 'function' ? pcById(id) : null;
@@ -1230,6 +1251,7 @@ function vShoot(id){
     ${typeof selfBox === 'function' ? selfBox(x) : ''}
     ${flyerCard(x)}
     ${lineTimesBox(x)}
+    ${ifaaVideoBox(x)}
     ${regSection(x)}
     ${payBox(x)}
     <section class="panel"><h2 class="sec">Event details</h2><dl class="kv">
@@ -1276,6 +1298,7 @@ function bindShoot(id){
   bindToggles($('#view'));
   const lt = $('#lineTimes');
   if (lt && window.ACLineTimes) ACLineTimes.mountInfo(lt, {eventId: id});
+  lazyIfaaVideo();
   const f = $('#entryForm'); if (f) {
     const keep = () => { const e = S.entries[id]; if (!e) return;
       const amt = $('#f_amt').value.trim().replace(/^\$/, ''); if (amt && isNaN(parseFloat(amt))) { toast('Amount should be a number, e.g. 85'); return false; }
