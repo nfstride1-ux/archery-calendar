@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-03 13:51 AWST — Grok Bot
+
+- **Who:** Grok Bot (for Nathe).
+- **Done:** Added Boolaroo Bowmen's 2027 shoot calendar (Rev. 1) and the Sunday 13 Dec 2026 9:00 am novelty shoot and Club Pointscore Presentations. 38 new events in `data/events.json`, pages rebuilt. Club, working-bee and novelty/presentation events have no registration link and say "Register at the club". Branch and other events of interest also have no invented entry link; notes say to enter via the host club. Venue pins reuse existing club records (Boolaroo at Fassifern Oval; other hosts use their existing club pins where the site already has one). Source is the PDF and email Boolaroo sent on 3 Dec 2026. None of these were added to Facebook posts. `privatecal.js` stays out.
+- **Half done:** Live check and screenshots after merge and GitHub Pages deploy.
+- **Next:** Smoke check, then merge (Nathe asked for these to go on the calendar) and confirm the live pages.
+- **Decisions:** The National Safari (26–29 Mar 2027, Mount Clay Archers) and IFAA PRFAC / IFAA Nationals (6–10 Jul 2027, Renegade Bowmen) were already on the site. They were not added again. A line was added to each event's notes that it is also on the Boolaroo 2027 calendar. BMC is left as "BMC" because the calendar does not spell it out.
+
+— [Grok Bot]
+
 ## 2026-12-02 14:45 AWST — Grok Bot
 
 - **Who:** Grok Bot (for Jarvis / Nathe).
