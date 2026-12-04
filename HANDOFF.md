@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-04 06:49 AWST — Grok Bot
+
+- **Who:** Grok Bot (for Nathe).
+- **Done:** Pull request only, not merged. Mia's IFAA video "IFAA: marked arrows, which arrows count & re-shoots" (75 s, captions burned in) is on IFAA event pages, right under the rules/About box. Static pages: `ifaa_video_panel()` in `scripts/build_seo.py`, after `about_panel()`. App shoot view: `ifaaVideoBox()` after the line-times/About box in `app.js`. Files: `media/ifaa-marked-arrows-reshoots.mp4` (H.264 720x1280, about 3 MB, faststart) and `img/ifaa-marked-arrows-reshoots-poster.jpg`. The video uses `controls playsinline preload="none"`, and the poster and source are set only when it scrolls near view. Royal/neon blue styling. Cache `archcal-ifaavid1204`, `?v=ifaavid1204`.
+- **Half done:** Not live until Nathe says so.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+- **Decisions:** Events have no IFAA flag. An event counts as IFAA when the word `IFAA` (case-sensitive, whole word) is in its name, level, organiser, discipline or rounds, or `org_id` is `ifaa`. Notes are not checked, so club events that only mention IFAA in the notes do not get the video. 28 events match today. The Hoosier 690 (Indiana Field Archery Association, NFAA rules) does not match and shows no video. The same test is in `is_ifaa()` (Python) and `isIfaaEvent()` (app.js). Keep them in step.
+
+— [Grok Bot]
+
 ## 2026-12-03 13:51 AWST — Grok Bot
 
 - **Who:** Grok Bot (for Nathe).
