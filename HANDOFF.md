@@ -4,6 +4,20 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-05 08:29 AWST — Grok Bot
+
+- **Who:** Grok Bot (for Nathe, JAC-51).
+- **Done:** Pull request only, not merged. **Standing rule: every dropdown starts closed.** Nathe asked for this so it's easier to find the rule you want to read. Changes:
+  - Event-page rules (`about_panel` in `scripts/build_seo.py` and `line-times.js`): no `open`. The Peel IFAA `"open": true` flags were removed.
+  - Results division tables (`app.js`, `selfscore.js`), "Next to come in <month>", "No set date / Book any time" and weather days (`weather.js`) now all start closed.
+  - The Mia video is not a dropdown and stays visible.
+  - New smoke check `check_closed()` fails on `<details open>`, `' open'` ternaries, `.open = true`, or `setAttribute('open')` without an `allow-open:` comment. Rule added to PROJECT_RULES.md.
+  - Cache `archcal-closed1205`. Script `?v=closed1205` on app, line-times, selfscore and weather. The styles token is unchanged, so only the Peel page was regenerated.
+- **Kept on purpose:** the event form opens "More details" only after the user taps submit and a field in it has an error. The lightbox `<dialog>` fallback stays. The ScoreTool "My scores" box remembers the user's own tap (it starts closed).
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+
+— [Grok Bot]
+
 ## 2026-12-04 06:49 AWST — Grok Bot
 
 - **Who:** Grok Bot (for Nathe).

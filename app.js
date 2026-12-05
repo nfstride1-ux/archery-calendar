@@ -1047,7 +1047,7 @@ function resTables(r, nOpen){
   const med = p => p === '1' ? '🥇' : p === '2' ? '🥈' : p === '3' ? '🥉' : '';
   const hasPl = r.groups.some(g => g.rows.some(w => w.place));
   const sub = w => [w.division, w.round, w.club].filter(Boolean).map(esc).join(' · ');
-  return r.groups.map((g, i) => `<details class="res-grp"${i < nOpen ? ' open' : ''}><summary>${esc(g.division)} <span class="res-n">(${g.rows.length})</span></summary><table class="res-tbl"><caption class="sr-only">${esc(g.division)} results</caption><thead><tr>${hasPl ? '<th scope="col">Place</th>' : ''}<th scope="col">Archer</th><th scope="col" class="num">Score</th></tr></thead><tbody>${g.rows.map(w => `<tr>${hasPl ? `<td class="pl">${med(w.place)}${esc(w.place || '')}</td>` : ''}<td><b>${esc(w.name)}</b>${sub(w) ? `<br><small>${sub(w)}</small>` : ''}</td><td class="num">${esc(w.score)}</td></tr>`).join('')}</tbody></table></details>`).join('');
+  return r.groups.map((g, i) => `<details class="res-grp"><summary>${esc(g.division)} <span class="res-n">(${g.rows.length})</span></summary><table class="res-tbl"><caption class="sr-only">${esc(g.division)} results</caption><thead><tr>${hasPl ? '<th scope="col">Place</th>' : ''}<th scope="col">Archer</th><th scope="col" class="num">Score</th></tr></thead><tbody>${g.rows.map(w => `<tr>${hasPl ? `<td class="pl">${med(w.place)}${esc(w.place || '')}</td>` : ''}<td><b>${esc(w.name)}</b>${sub(w) ? `<br><small>${sub(w)}</small>` : ''}</td><td class="num">${esc(w.score)}</td></tr>`).join('')}</tbody></table></details>`).join('');
 }
 function clubShootsHtml(k){
   const L = CSHOOT[k] || []; if (!L.length || k >= iso(today())) return '';
@@ -1334,7 +1334,7 @@ function myDayHtml(x, k){
   let mine = null;
   const hasPl = grp.some(g => g.rows.some(w => w.place));
   const tb = [...grp].sort((a, b) => (me && b.rows.some(w => nmKey(w.name) === me)) - (me && a.rows.some(w => nmKey(w.name) === me))).map(g => { const hit = me && g.rows.some(w => nmKey(w.name) === me);
-    return `<details class="res-grp" open><summary>${esc(g.division)} <span class="res-n">(${g.rows.length})</span></summary><table class="res-tbl"><caption class="sr-only">${esc(g.division)} results</caption><thead><tr>${hasPl ? '<th scope="col">Place</th>' : ''}<th scope="col">Archer</th><th scope="col" class="num">Score</th></tr></thead><tbody>${g.rows.map((w, i) => { const m = me && nmKey(w.name) === me; if (m && !mine) mine = {w, g, pos: i + 1, n: g.rows.length};
+    return `<details class="res-grp"><summary>${esc(g.division)} <span class="res-n">(${g.rows.length})</span></summary><table class="res-tbl"><caption class="sr-only">${esc(g.division)} results</caption><thead><tr>${hasPl ? '<th scope="col">Place</th>' : ''}<th scope="col">Archer</th><th scope="col" class="num">Score</th></tr></thead><tbody>${g.rows.map((w, i) => { const m = me && nmKey(w.name) === me; if (m && !mine) mine = {w, g, pos: i + 1, n: g.rows.length};
       return `<tr${m ? ' class="me" aria-current="true"' : ''}>${hasPl ? `<td class="pl">${esc(w.place || '')}</td>` : ''}<td><b>${esc(w.name)}</b>${m ? ' <span class="b myclub">You</span>' : ''}${[w.division, w.round].filter(Boolean).length ? `<br><small>${[w.division, w.round].filter(Boolean).map(esc).join(' · ')}</small>` : ''}</td><td class="num">${esc(w.score)}${w.xs ? `<br><small>${esc(w.xs)} X</small>` : ''}${w.tens ? `<small> ${esc(w.tens)}×10</small>` : ''}</td></tr>`; }).join('')}</tbody></table></details>`; }).join('');
   if (mine) h += `<div class="my-score"><b>Your score: ${esc(mine.w.score)}</b><br><small>${[mine.g.division, mine.w.division, mine.w.place ? 'Place ' + mine.w.place : `${mine.pos} of ${mine.n} in this round`].filter(Boolean).map(esc).join(' · ')}</small></div>`;
   return h + `<div class="results-box">${tb}</div><p class="note">Source: <a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source_name || "Archer's Diary")} ↗</a></p></div>`;
@@ -1397,7 +1397,7 @@ function vCalendar(){
   ${CD && CD.slice(0, 7) === iso(first).slice(0, 7) ? dayPanel(CD, byDay[CD] || []) : ''}
   ${clashPairsHtml()}
   <div class="legend"><span class="b lg-day">club logo</span><span class="b lg-day">✓ entered</span><span class="b lg-day">✓$ entered + paid</span><span class="b lg-today">□ today</span>${followed().length ? '<span class="b lg-day"><span class="fdot lg" aria-hidden="true"></span> your clubs</span>' : ''}</div><p class="note">Tap any day to see events from your clubs. Tap a finished day to see the results.</p>
-  ${inMonth.length ? `${mUp.length ? `<details class="past-shoots" open><summary><h2 class="sec-h">Next to come in ${MONL[m]} (${mUp.length})</h2></summary><div class="mcl-list">${mUp.map(x => mcRow(x, [x.location, x.state || x.country_name].filter(Boolean).join(', '), ST(x.id) === 'paid' ? '<span class="b paid">✓$ Paid</span>' : ST(x.id) === 'entered' ? '<span class="b ent">✓ Entered</span>' : '')).join('')}</div></details>` : ''}
+  ${inMonth.length ? `${mUp.length ? `<details class="past-shoots"><summary><h2 class="sec-h">Next to come in ${MONL[m]} (${mUp.length})</h2></summary><div class="mcl-list">${mUp.map(x => mcRow(x, [x.location, x.state || x.country_name].filter(Boolean).join(', '), ST(x.id) === 'paid' ? '<span class="b paid">✓$ Paid</span>' : ST(x.id) === 'entered' ? '<span class="b ent">✓ Entered</span>' : '')).join('')}</div></details>` : ''}
   ${mPast.length ? `<details class="past-shoots"><summary><h2 class="sec-h">Past in ${MONL[m]} (${mPast.length})</h2></summary><div class="mcl-list">${mPast.map(x => mcRow(x, [x.location, x.state || x.country_name].filter(Boolean).join(', '), (ST(x.id) === 'paid' ? '<span class="b paid">✓$ Paid</span>' : ST(x.id) === 'entered' ? '<span class="b ent">✓ Entered</span>' : '') + '<span class="b past">Finished</span>')).join('')}</div></details>` : ''}` : `<p class="note">Nothing saved in ${MONL[m]}. Use the arrows to change month.</p>`}
   ${up.length ? `<button class="btn block" id="icsAll">▦ Export all to phone calendar (.ics)</button>` : `<div class="empty">Nothing saved yet. Tap ☆ on events in <a href="#/browse">Find events</a>.</div>`}</div>`;
 }
@@ -1908,7 +1908,7 @@ function vClubCal(id){
     return intl ? mcRow(x, x.location || '', stb) : mcRow(x, calWhere(x), stb + catTag(x) + (x.members_only ? '<span class="b members">👥 Club members only</span>' : '') + clubBadge(x) + clashBadge(x));
   }, {sig: [CF.past].join('|'), cc: intl ? c.country : 'AUS', past, label: c.name + ' calendar'});
   const und = list.filter(x => !/^\d{4}-\d\d-\d\d$/.test(x.start_date || ''));   // book-any-time and dates-to-come events can't sit on a day
-  if (und.length) html += `<details class="mc-tba" open><summary>${und.some(x => x.book_anytime) && und.every(x => x.book_anytime) ? 'Book any time' : 'No set date'} (${und.length})</summary>${und.map(x => mcRow(x, intl ? x.location || '' : calWhere(x), intl ? '' : catTag(x))).join('')}</details>`;
+  if (und.length) html += `<details class="mc-tba"><summary>${und.some(x => x.book_anytime) && und.every(x => x.book_anytime) ? 'Book any time' : 'No set date'} (${und.length})</summary>${und.map(x => mcRow(x, intl ? x.location || '' : calWhere(x), intl ? '' : catTag(x))).join('')}</details>`;
   return html + `<p class="note">From the events on our calendars that name this club as host. Always confirm with the club.</p></div>`;
 }
 function bindClubCal(id){
@@ -2901,7 +2901,7 @@ function sendAsCardInner(fm, map, roleP){
 const rememberMe = o => { S.subMe = Object.assign({}, S.subMe || {}, Object.fromEntries(Object.entries(o).filter(([, v]) => v))); save(); };
 function bindFans(){
   document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { const f = FANS[+b.dataset.zoom], d = $('#lb');
-    $('#lbImg').src = f.file; $('#lbImg').alt = f.alt || f.caption; $('#lbCap').textContent = f.caption + (f.credit ? ' · 📷 ' + f.credit : ''); d.showModal ? d.showModal() : d.setAttribute('open', ''); });
+    $('#lbImg').src = f.file; $('#lbImg').alt = f.alt || f.caption; $('#lbCap').textContent = f.caption + (f.credit ? ' · 📷 ' + f.credit : ''); d.showModal ? d.showModal() : d.setAttribute('open', ''); /* allow-open: dialog fallback, not a dropdown */ });
   const lb = $('#lb'); if (lb) lb.onclick = e => { if (e.target === lb) lb.close(); };
   const t = $('#fanThanks'); if (t) t.focus();
   document.querySelectorAll('[data-fansend]').forEach(a => a.onclick = e => { e.preventDefault(); const sd = $('#send'); if (sd) { sd.scrollIntoView({behavior: 'smooth', block: 'start'}); const f = $('#f_file'); f && setTimeout(() => f.focus({preventScroll: true}), 400); } });
@@ -4506,7 +4506,7 @@ function bindSubmit(){
     fm.dataset.tried = 1;
     const errs = check();
     if (errs.some(id => g('s_mefields').contains(g(id)))) meShow(false);
-    if (errs.some(id => g('s_more').contains(g(id)))) g('s_more').open = true;
+    if (errs.some(id => g('s_more').contains(g(id)))) g('s_more').open = true;   // allow-open: only after the user taps submit and a field inside has an error
     if (errs.length) { e.preventDefault(); $('#subErr').textContent = `Please fix ${errs.length === 1 ? 'the highlighted field' : `the ${errs.length} highlighted fields`}.`;
       const first = g(errs[0]).matches('input,select,textarea') ? g(errs[0]) : g(errs[0]).querySelector('input'); first && first.focus(); return; }
     $('#subErr').textContent = '';

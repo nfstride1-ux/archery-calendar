@@ -6,6 +6,7 @@ files, a sample of sitemap event pages, the sitemap itself, and that the
 private calendar file and the owner's personal contact details are absent.
 """
 import json
+import re
 import os
 import signal
 import socket
@@ -180,6 +181,47 @@ def check_secrets():
         chk('no personal email or home address in public files', True)
     else:
         chk('no personal email or home address in public files', False, proc.stderr.strip()[:300])
+
+
+# Standing rule (Nathe, 5 Dec 2026): every dropdown, <details> and accordion starts CLOSED.
+# Only a tap by the user (or a deep link to that one section) may open one. A line that must
+# set open for another reason (e.g. a <dialog> fallback) carries the marker "allow-open:".
+OPEN_PATTERNS = [
+    re.compile(r'<details\b[^>`]*\sopen\b'),             # <details ... open>
+    re.compile(r"""\?\s*['"]\s*open['"]\s*:"""),         # cond ? ' open' : ''
+    re.compile(r"""['"]\s*open['"]\s+if\b"""),           # " open" if cond else ""
+    re.compile(r'\.open\s*=\s*(true|!0|1)\b'),            # el.open = true
+    re.compile(r"""setAttribute\(\s*['"]open['"]"""),    # el.setAttribute('open', ...)
+    re.compile(r"""toggleAttribute\(\s*['"]open['"]"""),
+]
+
+
+def check_closed():
+    files = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    hits = []
+    for f in files:
+        if f.startswith(('pr-preview/', 'vendor/', 'node_modules/')) or f == 'scripts/smoke_test.py':
+            continue
+        if not f.endswith(('.html', '.js', '.py', '.json')):
+            continue
+        if f.endswith('.json') and not f.startswith('data/event-about/'):
+            continue
+        try:
+            text = open(os.path.join(ROOT, f), encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        if f.endswith('.json'):
+            if re.search(r'"open"\s*:\s*true', text):
+                hits.append(f + ': "open": true')
+            continue
+        if 'open' not in text:
+            continue
+        for i, line in enumerate(text.splitlines(), 1):
+            if 'open' not in line or 'allow-open:' in line:
+                continue
+            if any(rx.search(line) for rx in OPEN_PATTERNS):
+                hits.append(f'{f}:{i}')
+    chk('dropdowns start closed (no <details open> or auto-open)', not hits, ', '.join(hits[:12]))
 
 
 def local_name(tag):
@@ -384,6 +426,7 @@ def main():
     check_json()
     check_private()
     check_secrets()
+    check_closed()
     check_sitemap()
     port = free_port()
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)

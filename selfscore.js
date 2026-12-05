@@ -32,7 +32,7 @@ function selfBox(x){
   const tzNote = w.tz === 'Australia/Perth' ? 'Perth time' : (typeof TZ_NAME !== 'undefined' && TZ_NAME[w.tz]) || w.tz.replace(/^.*\//, '').replace(/_/g, ' ') + ' time';
   const groups = {}; rows.forEach(r => (groups[r.division] = groups[r.division] || []).push(r));
   const tbl = Object.keys(groups).sort().map(d => { const L = groups[d].sort((a, b) => (a.place || 999) - (b.place || 999) || b.score - a.score);
-    return `<details class="res-grp" open><summary>${esc(d)} <span class="res-n">(${L.length})</span></summary><table class="res-tbl"><thead><tr><th scope="col">Archer</th><th scope="col" class="num">Score</th></tr></thead><tbody>${L.map(r =>
+    return `<details class="res-grp"><summary>${esc(d)} <span class="res-n">(${L.length})</span></summary><table class="res-tbl"><thead><tr><th scope="col">Archer</th><th scope="col" class="num">Score</th></tr></thead><tbody>${L.map(r =>
       `<tr${SS.mine.has(r.id) ? ' class="mine"' : ''}><td><b>${esc(r.display_name)}</b><br><small>${[r.bow, r.place ? 'Place ' + r.place : '', r.tens != null ? r.tens + ' 10s' : '', r.xs != null ? r.xs + ' Xs' : ''].filter(Boolean).map(esc).join(' · ')}</small>${SS.mine.has(r.id) && open ? ` <button type="button" class="linkbtn" data-ssedit="${esc(r.id)}">Edit</button>` : ''}</td><td class="num">${esc(r.score)}</td></tr>`).join('')}</tbody></table></details>`; }).join('');
   let form = '';
   if (open && !AUTH.user) form = `<p><a class="btn gold block" href="#/account">Sign in to add my score</a></p>`;
