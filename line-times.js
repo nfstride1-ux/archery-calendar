@@ -300,7 +300,7 @@
       (s.p || []).forEach(function (t) { body += '<p>' + esc(t) + '</p>'; });
       if (s.ul && s.ul.length) body += '<ul class="lt-ul">' + s.ul.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
       if (s.collapse) {
-        out += '<details class="ev-rules"' + (s.open ? ' open' : '') + '><summary>' + esc(s.h) + '</summary>' + body + '</details>';
+        out += '<details class="ev-rules"><summary>' + esc(s.h) + '</summary>' + body + '</details>';
       } else {
         out += '<h3 class="lt-h3">' + esc(s.h) + '</h3>' + body;
       }

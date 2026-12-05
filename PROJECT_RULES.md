@@ -21,6 +21,7 @@ These already work. A change that breaks one of them is not done.
 - No personal email address, no home address, and no secret in a file GitHub Pages can serve. This repository is the public site, so that means the whole tree. The smoke check rejects the owner's personal Gmail (the address that starts with `nfstride1`) and the home street address (number 19 on Calooli). The business contact already printed on the site stays as it is.
 - The Supabase publishable key in `config.js` is meant to be in the browser. Do not add a service-role key, a password, or any other private key.
 - `privatecal.js` stays out of the repository.
+- **Every dropdown starts closed** (Nathe, 5 Dec 2026). That covers every `<details>`, rules section, accordion and expandable list, on the event pages and in the app. Never add `open` to `<details>`, and never auto-open one with JS. A section opens only when the user taps it, or when a deep link targets that one section. A line that has to set `open` for another reason, such as a `<dialog>` fallback, must carry an `allow-open:` comment. The smoke check enforces this.
 - Keep pull requests small.
 - Every change goes through a pull request, and the `smoke` check is green before merge.
 - **Who can ship.** Jarvis is the lead and the default builder. Claude, OpenAI, and Grok Bot may also ship code. Add a signed entry to [HANDOFF.md](HANDOFF.md) using `[Jarvis]`, `[Claude]`, `[OpenAI]`, or `[Grok Bot]`. Nothing goes live without Nathe's own OK. Do not merge a pull request unless Nathe has approved that merge.
@@ -43,6 +44,7 @@ When you commit, start the subject with the tag for who did the work: `[Claude]`
 - a sample of event pages listed in `sitemap.xml` exist on disk
 - the personal Gmail address and the home street address are not in the files
 - `privatecal.js` is absent
+- no `<details open>` and no auto-open in the source, the generated pages or `data/event-about/`
 - `sitemap.xml` is valid XML, is a urlset, and its links point at archerycalendars.com
 
 Run it locally with `python3 scripts/smoke_test.py`. It needs Chrome. It should finish in well under three minutes.

@@ -388,7 +388,7 @@ def about_panel(x):
         body = ''.join(f'<p>{esc(t)}</p>' for t in sec.get('p', []))
         if sec.get('ul'): body += '<ul>' + ''.join(f'<li>{esc(t)}</li>' for t in sec['ul']) + '</ul>'
         if sec.get('collapse'):
-            out += f'<details class="ev-rules"{" open" if sec.get("open") else ""}><summary>{esc(sec["h"])}</summary>{body}</details>'
+            out += f'<details class="ev-rules"><summary>{esc(sec["h"])}</summary>{body}</details>'
         else:
             out += f'<h3>{esc(sec["h"])}</h3>' + body
     ls = [k for k in a.get('links', []) if ok(k.get('url'))]
