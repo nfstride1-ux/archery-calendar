@@ -1746,3 +1746,9 @@ a.st-b{text-decoration:none}
 .ifaa-vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#0d1b2a;border:2px solid #1d4ed8;border-radius:12px;box-shadow:0 0 0 3px rgba(34,211,238,.25)}
 .ifaa-vid video:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}
 .ifaa-vid .iv-txt{flex:1 1 260px;min-width:0}
+/* Line times: session summary with Indiana + Perth times (Hoosier Sunday lineup and other days). Royal blue only. */
+.lt-sessions{margin:0 0 12px;padding:12px 14px;border:2px solid #1d4ed8;border-radius:12px;background:#e0e9ff}
+.lt-sessions-h{margin:0 0 6px;font-family:var(--disp);font-weight:800;font-size:18px;letter-spacing:.02em;color:#0d1b2a;text-transform:uppercase}
+.lt-sessions-note{margin:0 0 8px;font-size:14px;color:#334155}
+.lt-sessions ul{margin:0;padding-left:18px}
+.lt-sessions li{margin:0 0 4px;line-height:1.45}

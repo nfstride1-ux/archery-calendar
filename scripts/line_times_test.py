@@ -21,8 +21,42 @@ chk('json saturday has 386', len(sat['archers']) == 386, len(sat['archers']))
 chk('names as printed', [a['name'] for a in sat['archers']] == [r['name'] for r in rows])
 chk('times as printed', [a['start_time'] for a in sat['archers']] == [r['start_time'] for r in rows])
 chk('eskins eskins present', any(a['name'] == 'eskins eskins' for a in sat['archers']))
-chk('friday and sunday listed with no archers',
-    all(d.get('archers', []) == [] for d in data['days'] if d['date'] in ('2026-12-04', '2026-12-06')))
+chk('friday listed with no archers',
+    all(d.get('archers', []) == [] for d in data['days'] if d['date'] == '2026-12-04'))
+sun = next(d for d in data['days'] if d['date'] == '2026-12-06')
+chk('json sunday has 387', len(sun['archers']) == 387, len(sun['archers']))
+from collections import Counter
+sc = Counter(a['start_time'] for a in sun['archers'])
+chk('sunday sessions are 8:00 AM, 10:00 AM, 1:00 PM as on Ianseo',
+    sc == Counter({'8:00 AM': 123, '10:00 AM': 136, '1:00 PM': 128}), dict(sc))
+chk('sunday credit cites Ianseo and has no organiser contact',
+    'Ianseo' in sun.get('credit', '') and '6 Dec 2026' in sun.get('credit', '')
+    and '@' not in sun.get('credit', '') and 'waldrip' not in sun.get('credit', '').lower()
+    and 'phone' not in sun.get('credit', '').lower())
+urls = {k['url']: k['label'] for k in sun.get('links', [])}
+chk('sunday links to both Ianseo lists',
+    urls.get('https://www.ianseo.net/TourData/2026/30519/ENE.php', '').lower().find('event') >= 0
+    and urls.get('https://www.ianseo.net/TourData/2026/30519/ENS.php', '').lower().find('target') >= 0)
+# Spot-check names, times and bales taken from the Ianseo by-event list (ENE.php), 6 Dec 2026.
+def find(n):
+    return next(a for a in sun['archers'] if a['name'] == n)
+j = find('Jonathan Wagner')
+chk('Jonathan Wagner 10:00 AM bale 5B Barebow Money',
+    j['start_time']=='10:00 AM' and j.get('bale')=='5B' and j['style']=='Barebow Money' and j['class']=='Money' and j['gender']=='Male')
+e = find('Emilia Jackson')
+chk('Emilia Jackson 1:00 PM bale 1D Cub Barebow',
+    e['start_time']=='1:00 PM' and e.get('bale')=='1D' and e['age_group']=='Cub' and e['style']=='Cub Barebow' and e['gender']=='Female')
+r = find('Ryan Parks')
+chk('Ryan Parks 8:00 AM bale 30A Barebow Trophy',
+    r['start_time']=='8:00 AM' and r.get('bale')=='30A' and r['class']=='Trophy' and r['style']=='Barebow')
+nobale = sorted(a['name'] for a in sun['archers'] if not a.get('bale'))
+chk('ten archers have a line time but no bale, matching Ianseo by-event vs by-target',
+    nobale == ['Ben Pitchkites', 'Chad Swartz', 'Eli Powell', 'Eric Griggs', 'Michael Morman',
+               'Michael Short', 'Mitch Mull', 'Sheryl Mull', 'Tim Tibbs', 'William Ilg'], nobale)
+chk('every sunday archer has a name, gender, age group and a known session time',
+    all(a['name'] and a['gender'] and a['age_group'] and a['start_time'] in ('8:00 AM', '10:00 AM', '1:00 PM') for a in sun['archers']))
+chk('sunday has no home address or personal email',
+    'Calooli' not in open(JSON, encoding='utf-8').read() and 'nfstride1@' not in open(JSON, encoding='utf-8').read())
 chk('timezone is Indiana', data.get('timezone') == 'America/Indiana/Indianapolis')
 chk('credit present', '29 Nov 2026' in sat.get('credit', '') and 'organiser' in sat.get('credit', '').lower())
 chk('no organiser contact in credit', '@' not in sat.get('credit', '') and 'waldrip' not in sat.get('credit', '').lower())

@@ -75,6 +75,76 @@
     return i >= 0 ? PILL[i % PILL.length] : PILL[0];
   }
 
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* Instant when `timeStr` (e.g. "8:00 AM") falls on `ymd` in `tz`. */
+  function instantInZone(ymd, timeStr, tz) {
+    var m = String(timeStr || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!m) return null;
+    var h = (+m[1] % 12) + (/pm/i.test(m[3]) ? 12 : 0), min = +m[2];
+    var guess = Date.parse(ymd + 'T' + pad2(h) + ':' + pad2(min) + ':00Z');
+    if (isNaN(guess)) return null;
+    for (var i = 0; i < 8; i++) {
+      var p = {};
+      new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(new Date(guess)).forEach(function (x) { p[x.type] = x.value; });
+      var local = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+      var want = Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10), h, min);
+      var diff = want - local;
+      if (diff === 0) return new Date(guess);
+      guess += diff;
+    }
+    return new Date(guess);
+  }
+
+  function clockInZone(date, tz) {
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true
+    }).format(date).replace(/\u202f/g, ' ').replace(/\s/g, ' ').replace(/am/i, 'AM').replace(/pm/i, 'PM');
+  }
+
+  /* "9:00 PM Perth time", or "2:00 AM Monday Perth time" when the Perth date differs. */
+  function perthLabel(ymd, timeStr, tz) {
+    var d = instantInZone(ymd, timeStr, tz || 'UTC');
+    if (!d) return '';
+    var clock = clockInZone(d, 'Australia/Perth');
+    var srcDay = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    var perthDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Perth', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    var extra = perthDay !== srcDay
+      ? ' ' + new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Perth', weekday: 'long' }).format(d)
+      : '';
+    return clock + extra + ' Perth time';
+  }
+
+  function weekdayUtc(ymd) {
+    return new Intl.DateTimeFormat('en-AU', { timeZone: 'UTC', weekday: 'long' }).format(dateAtNoonUtc(ymd));
+  }
+
+  function linksHtml(links) {
+    var ok = (links || []).filter(function (k) { return safeUrl(k.url); });
+    if (!ok.length) return '';
+    return '<p class="lt-links">' + ok.map(function (k) {
+      return '<a class="btn alt" href="' + esc(safeUrl(k.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(k.label) + '</a>';
+    }).join('') + '</p>';
+  }
+
+  function sessionSummaryHtml(day, tz) {
+    if (!posted(day)) return '';
+    var times = sessionTimes(archersOf(day));
+    if (!times.length) return '';
+    var items = times.map(function (t) {
+      var n = archersOf(day).filter(function (a) { return a.start_time === t; }).length;
+      var perth = perthLabel(day.date, t, tz);
+      return '<li><b>' + esc(t) + ' Indiana time</b>' + (perth ? ' (' + esc(perth) + ')' : '') +
+        ' · ' + n + ' archer' + (n === 1 ? '' : 's') + '</li>';
+    }).join('');
+    return '<div class="lt-sessions"><p class="lt-sessions-h">' + esc(weekdayUtc(day.date) + ' lineup') +
+      '</p><p class="lt-sessions-note">Line times in Indiana (EST, UTC−5), with Perth time (UTC+8) in brackets.</p><ul>' +
+      items + '</ul></div>';
+  }
+
   function filterArchers(archers, q) {
     var n = String(q || '').trim().toLowerCase();
     if (!n) return archers.slice();
@@ -185,6 +255,16 @@
     var search = '<div class="lt-search"><label class="lt-search-lab" for="ltQ">Find an archer</label>' +
       '<input id="ltQ" class="lt-q" type="search" placeholder="Type a name" autocomplete="off" value="' + esc(q) + '"></div>';
 
+    var sessionsBox = '';
+    var dayLinks = '';
+    if (all) {
+      sessionsBox = days.filter(posted).map(function (d) { return sessionSummaryHtml(d, tz); }).join('');
+      days.forEach(function (d) { dayLinks += linksHtml(d.links); });
+    } else if (day) {
+      sessionsBox = sessionSummaryHtml(day, tz);
+      dayLinks = linksHtml(day.links);
+    }
+
     var body = '';
     if (!all && day && !posted(day) && !q) {
       var hint = postedLabels(data, tz);
@@ -214,7 +294,7 @@
 
     var title = 'Line times';
     el.innerHTML = '<section class="panel lt-block" id="lineTimesPanel">' +
-      '<h2 class="sec">' + title + '</h2>' + tabs + search + body + details + creditHtml +
+      '<h2 class="sec">' + title + '</h2>' + tabs + sessionsBox + dayLinks + search + body + details + creditHtml +
       '</section>';
 
     var input = el.querySelector('#ltQ');
@@ -369,6 +449,9 @@
     parseTime: parseTime,
     sessionTimes: sessionTimes,
     pillClass: pillClass,
+    instantInZone: instantInZone,
+    perthLabel: perthLabel,
+    sessionSummaryHtml: sessionSummaryHtml,
     filterArchers: filterArchers,
     flatten: flatten,
     posted: posted,
