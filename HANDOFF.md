@@ -4,6 +4,20 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-06 11:45 AWST — Grok Bot
+
+- **Who:** Grok Bot (for Nathe, JAC-57). Nathe t1410u yes: add the 2026 Hoosier 690 Sunday lineup to the shoot page.
+- **Done:** Pull request only, not merged. Sunday 6 Dec 2026 line times and bales are on the existing Line times panel (Sunday tab), in the same layout as Saturday.
+  - Source: Ianseo lists by event (ENE.php) and by target (ENS.php), fetched 6 Dec 2026. 387 archers. Sessions confirmed as 8:00 AM, 10:00 AM and 1:00 PM Indiana time (EST). 10 archers have a line time on the by-event list but no bale on the by-target list; they are included without a bale.
+  - Each session shows Indiana time and Perth time (UTC+8). 8:00 AM = 9:00 PM Perth, 10:00 AM = 11:00 PM Perth, 1:00 PM = 2:00 AM Monday Perth time. The same Indiana + Perth summary is also shown on Saturday.
+  - Links to both Ianseo pages sit above the list. The full list is behind the existing “Show all … archers” details, which starts closed. Search still works. Saturday’s 386 names and times are unchanged. Friday stays empty.
+  - Cache `archcal-sunline1206`, `line-times.js?v=sunline1206`. The styles token is unchanged, so generated pages were not rebuilt; new session-box CSS is in styles.css and the service-worker cache bump refreshes it.
+- **Half done:** Not live until Nathe says so. While it is still Saturday in Indiana, the panel opens on the Saturday tab — use the Sunday tab to see the new lineup.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+- **Decisions:** Used the existing Line times days/tabs rather than a second section, so Saturday and Sunday match. Names, classes and bales are as published on Ianseo (First Last, same field pattern as Saturday). No organiser phone or email. Under-16 names are listed as published, not flagged or hidden.
+
+— [Grok Bot]
+
 ## 2026-12-05 08:29 AWST — Grok Bot
 
 - **Who:** Grok Bot (for Nathe, JAC-51).
