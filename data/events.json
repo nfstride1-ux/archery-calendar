@@ -107,7 +107,7 @@
   }
  },
  "scope": "AUS",
- "count": 1699,
+ "count": 1700,
  "events": [
   {
    "id": "aba-2026-ifaa-nationals",
@@ -62630,6 +62630,58 @@
    "flyer_is_pdf": false,
    "flyer_org": "Gosnells Archers",
    "host": "Gosnells Archers"
+  },
+  {
+   "id": "peel-level1-coaching-registration-2026-12-19",
+   "name": "Level One Field Archery Instructors Course – Registration & Re-registration",
+   "org_id": "aba",
+   "org": "Australian Bowhunters Association",
+   "country_code": "AUS",
+   "country": "Australia",
+   "state": "WA",
+   "start_date": "2026-12-19",
+   "end_date": "2026-12-19",
+   "dates_confirmed": true,
+   "location": "Peel Archers, 685 Southern Estuary Rd, Lake Clifton WA",
+   "discipline": "Coaching",
+   "level": "Course (registration & re-registration)",
+   "rounds": null,
+   "registration_url": "mailto:secretary@peelarchers.org?subject=Level%20One%20Field%20Archery%20Instructors%20Course%20registration",
+   "registration_opens": null,
+   "entry_close_date": "2026-12-14",
+   "fee": null,
+   "notes": "9:30am to 4:30pm. Open to current club instructors needing re-registration, and aspiring Level One instructors (must be 18+, recommended by their club executive, and have at least 12 months ABA membership before they can be registered). Bring your own lunch; snacks and refreshments available for purchase. Places limited — priority to instructors seeking re-registration; further new-coach courses offered in 2027. Return the completed registration form to secretary@peelarchers.org by Monday 14 December 2026. Pre-reading: National Rules of Shoot and the IFAA Book of Rules (on the ABA website).",
+   "source_url": null,
+   "last_checked": "2026-12-07",
+   "category": "coaching",
+   "registration_url_kind": "email",
+   "class_basis": null,
+   "registration_url_verified": true,
+   "org_status": "flyer",
+   "start_times": "9:30am – 4:30pm",
+   "state_code": "WA",
+   "org_group": "aba",
+   "club_id": "peel-archers",
+   "host": "Peel Archers",
+   "contact": "Secretary, Peel Archers – secretary@peelarchers.org",
+   "added_from": "club registration form (Level One Field Archery Instructors Course, supplied by Nathe)",
+   "flyer_url": null,
+   "flyer_year": 2026,
+   "flyer_is_current": true,
+   "flyer_kind": "Registration form",
+   "flyer_label": "Registration form from 2026",
+   "flyer_priority": 1,
+   "register": [
+    {
+     "m": "email",
+     "email": "secretary@peelarchers.org",
+     "href": "mailto:secretary@peelarchers.org?subject=Level%20One%20Field%20Archery%20Instructors%20Course%20registration"
+    }
+   ],
+   "flyer_is_pdf": true,
+   "flyer_web": "flyers/peel-level1-coaching-registration-2026.jpg",
+   "flyer_web_sm": "flyers/peel-level1-coaching-registration-2026-sm.jpg",
+   "flyer_org": "Australian Bowhunters Association"
   }
  ]
 }
