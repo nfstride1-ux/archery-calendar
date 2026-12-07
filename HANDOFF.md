@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-07 10:04 AWST — [Claude]
+
+- **Who:** Claude, for Nathe.
+- **Done:** Pull request only, not merged. Added Gosnells Archers' Christmas Family Fun Shoot (Sat 19 Dec 2026, 10:30 am) to `data/events.json` (`gosnells-christmas-family-fun-shoot-2026`), category `club`, `members_only: true`. Source is the club poster Nathe supplied (bring a share plate; club provides sausage sizzle lunch; festive games and archery). Flyer image saved as `flyers/gosnells-2026-christmas-family-fun-shoot.jpg` + `-sm.jpg` (converted from the supplied poster). Pages rebuilt with `scripts/build_seo.py` (new page at `events/gosnells-christmas-family-fun-shoot-2026/`, sitemap updated). No existing event, club record, or other data touched. De-duped against existing Gosnells Archers events first — nothing else on 19 Dec 2026 for this club.
+- **Half done:** Not live until Nathe says so.
+- **Next:** Nathe reviews the pull request / preview. Merge only on his explicit OK.
+- **Decisions:** Used the existing `gosnells-archers` club record (address, website) rather than inventing a new one. No registration link given on the poster, so `registration_url` stays null and the event reads as a club/family day, not a competition entry.
+
+— [Claude]
+
 ## 2026-12-05 08:29 AWST — Grok Bot
 
 - **Who:** Grok Bot (for Nathe, JAC-51).
