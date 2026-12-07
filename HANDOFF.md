@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-07 10:28 AWST — [Claude]
+
+- **Who:** Claude, for Nathe.
+- **Done:** Pull request only, not merged. Added Peel Archers' Level One Field Archery Instructors Course (ABA), registration & re-registration, Sat 19 Dec 2026, 9:30am-4:30pm, to `data/events.json` (`peel-level1-coaching-registration-2026-12-19`), category `coaching` (confirmed against `app.js` `CATS.coaching` / `catOf()` that this is the exact key the "Coaching & judging" filter reads). Source is the club's registration form PDF Nathe supplied (open to current instructors needing re-registration and aspiring Level One instructors; 18+, club-executive recommendation, 12 months ABA membership for new coaches; entries close Mon 14 Dec 2026 via secretary@peelarchers.org). Flyer form rendered to image and saved as `flyers/peel-level1-coaching-registration-2026.jpg` + `-sm.jpg`. Pages rebuilt with `scripts/build_seo.py`. Uses the existing `peel-archers` club record. Rebased onto main after PR #61 (Gosnells Christmas Family Fun Shoot) merged, to avoid the generated-file conflicts that caused.
+- **Half done:** Not live until Nathe says so.
+- **Next:** Nathe reviews the pull request / preview. Merge only on his explicit OK.
+- **Decisions:** `secretary@peelarchers.org` is the club's own published contact (from the form), not a personal address, so it's fine under the privacy rule. No fee was listed on the form, so `fee` stays null.
+
+— [Claude]
+
 ## 2026-12-07 10:04 AWST — [Claude]
 
 - **Who:** Claude, for Nathe.
