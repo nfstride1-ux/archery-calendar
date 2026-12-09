@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-09 18:40 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Added the 16 new Archery WA 2027 events from Archery WA's 2027 Event Calendar (emailed 9 Dec 2026) to `data/events.json`, after Nathe approved publishing all 16. Fletchling's Shoot and Old Coot Shoot are listed as Club/State, as he asked. The Open Field Championships and the 5 events already listed were not touched. Pages rebuilt with `scripts/build_seo.py`; What's new entry added.
+- **Half done:** Nothing.
+- **Next:** Fill in details (times, fees, entry links) as Archery WA releases flyers; Baldivis Breakfast Field still needs a date.
+- **Decisions:** Names, dates and venues are as printed by Archery WA; no times, fees or links invented.
+
+— [Grok Bot]
+
 ## 2026-12-07 10:28 AWST — [Claude]
 
 - **Who:** Claude, for Nathe.
