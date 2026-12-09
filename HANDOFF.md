@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-09 19:16 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Home Latest news cards now show only the current batch. Right now that is the two 9 December articles, Rio Indoor 250 results then Oliver Hicks. Older issues stay in the `NEWS` list, on the Newsletter page, and on the News tab. `current: true` marks the batch; the comment above `NEWS` in `app.js` says each new batch replaces the previous one. Cache `archcal-newscards1209`. `app.js` and `whatsnew.js` `?v=newscards1209`. No article page was deleted. `privatecal.js` stays out.
+- **Half done:** It goes live when this pull request is merged. Nathe approved this on 9 December 2026.
+- **Next:** Merge after `smoke` is green, then check the Australian home shows only those two cards.
+- **Decisions:** The cards are filtered in `newsCard()`, which is what the Australian home and the other country homes use, including the phone drop-down. The old side columns (JVD Open and Asia Cup) are no longer placed on the home pages, and the cards stay visible on a wide screen, so the home shows the current batch and not the older stories.
+
+— [Grok Bot]
+
 ## 2026-12-09 18:41 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.

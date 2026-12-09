@@ -695,9 +695,12 @@ function appVideoBox(){
 }
 // Latest news: one-line cards linking to newsletter issues (static pages under /newsletter/), newest first. Update NEWS when a new issue goes up.
 // where: which home pages show the card (AUS = Australian home, otherwise the country's home page by code).
+// current: home Latest news cards, on the Australian home and every other country home, show only this batch.
+// Each new batch replaces the previous one. Set current:true on the new articles and take it off the old ones.
+// The Newsletter list (/newsletter/) and the News tab still list every issue. Do not delete an old article.
 const NEWS = [
-  {url: 'newsletter/rio-indoor-250-2026-results/', date: 'Wed 9 Dec 2026', title: 'Rio Indoor 250: D\u2019Almeida wins on home turf as Brazil sweeps the recurve women\u2019s podium', where: ['AUS']},
-  {url: 'newsletter/oliver-hicks-barebow-indoor-world-record-2026/', date: 'Wed 9 Dec 2026', title: 'Hicks breaks the indoor barebow world record with 578', where: ['AUS'], plain: true},
+  {url: 'newsletter/rio-indoor-250-2026-results/', date: 'Wed 9 Dec 2026', title: 'Rio Indoor 250: D\u2019Almeida wins on home turf as Brazil sweeps the recurve women\u2019s podium', where: ['AUS'], current: true},
+  {url: 'newsletter/oliver-hicks-barebow-indoor-world-record-2026/', date: 'Wed 9 Dec 2026', title: 'Hicks breaks the indoor barebow world record with 578', where: ['AUS'], plain: true, current: true},
   {url: 'newsletter/rio-indoor-250-2026/', date: 'Tue 1 Dec 2026', title: 'Rio Indoor 250: the Indoor World Series heads to Barra Olympic Park this weekend', where: ['AUS', 'BRA', 'USA', 'DEN', 'COL', 'GBR', 'MEX']},
   {url: 'newsletter/dubai-para-series-2026/', date: 'Tue 1 Dec 2026', title: 'Dubai Para Series: the Fazza world ranking event starts Saturday', where: ['AUS', 'UAE', 'IND', 'BEL', 'BRA', 'FRA', 'HKG', 'IRQ', 'KOR']},
   {url: 'newsletter/gt-open-strassen-2026/', date: 'Tue 1 Dec 2026', title: 'GT Open: Mexico takes three of four senior titles in Strassen', where: ['AUS', 'LUX', 'MEX', 'USA', 'NED', 'DEN', 'NOR', 'ITA']},
@@ -760,7 +763,7 @@ function bindNews(arg){
   setTimeout(() => { if (document.body.dataset.page === 'news') b.innerHTML = `<span aria-hidden="true">${a === 'AUS' ? flag('AU') : a === 'WORLD' ? '🌐' : flag(iIso(a))}</span><span class="pl"> ${esc(a === 'AUS' ? 'Australia' : iName(a))}</span> ▾`; }, 0);   // after setHomeLinks (hashchange)
 }
 function newsCard(code){
-  const items = newsItems(code);
+  const items = newsItems(code).filter(n => n.current);   // home cards: current batch only
   if (!items.length) return '';
   const cards = items.map(n => `<a class="news-card nc-main" href="${esc(n.url)}" data-gc="home-card/newsletter" data-gc-t="Latest news card (home)"><span class="nc-tag">Latest news</span><span class="nc-t">${esc(n.title)}</span><span class="nc-go" aria-hidden="true">&rarr;</span></a>`).join('');
   const links = items.map(n => `<a class="news-drop-link" href="${esc(n.url)}" data-gc="home-card/newsletter" data-gc-t="Latest news card (home)"><span class="news-drop-t">${esc(n.title)}</span></a>`).join('');
@@ -804,7 +807,7 @@ function vHome(){
     ${next ? `<a class="next-card" href="#/shoot/${esc(next.id)}"><span class="kicker">Your next event</span>${bigCd(next)}
       <span class="nm">${esc(next.name)}</span><span>${esc(range(next))}</span><span class="st">${ST_TXT[ST(next.id)]}</span></a>` : ''}
   </div>${credit('mixed')}${spHero('', 'home')}</section>
-  <div class="wrap home-wrap">${spRails('')}${newsCols()}
+  <div class="wrap home-wrap">${spRails('')}
     <div class="stats four"><a class="stat" href="#/calendar"><b>${up.length}</b><span>★ My events</span></a><a class="stat" href="#/entries"><b>${nEnt}</b><span>✓ Entered</span></a><a class="stat" href="#/entries"><b>${nTodo}</b><span>☐ To enter</span></a><a class="stat" href="#/entries"><b>${nPay}</b><span>$ To pay</span></a></div>
     ${newsCard('AUS')}
     ${spStrip()}
@@ -3520,7 +3523,7 @@ function vCountryHome(code){
   const sts = code === 'USA' ? Object.entries(up.reduce((a, x) => (x.us_state && (a[x.us_state] = (a[x.us_state] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1]) : [];
   const cc = String(iIso(code) || code).toLowerCase();
   return hero.replace('NEXTCARD', (next || next2) ? `<div class="next-cards">${next}${next2}</div>` : '').replace('SPHERO', spHero(cc, 'home')).replace('<p class="lead" id="chLead"></p>', `<p class="lead" id="chLead">${lead}</p>`) + `
-  <div class="wrap home-wrap">${spRails(cc)}${newsCols()}
+  <div class="wrap home-wrap">${spRails(cc)}
     <div class="stats four"><a class="stat" href="#/intl/${esc(code)}"><b>${up.length}</b><span>Upcoming events</span></a><a class="stat" href="#chMaj"><b>${maj.length}</b><span>🏆 Major events</span></a><a class="stat" href="#/intl/${esc(code)}"><b>${nReg}</b><span>✍ Online entry</span></a><a class="stat" href="#/calendar"><b>${mine.length}</b><span>★ My events here</span></a></div>
     ${newsCard(code)}
     ${spStrip(cc)}
