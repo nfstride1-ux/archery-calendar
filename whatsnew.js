@@ -1,5 +1,7 @@
 /* What's new: plain-English release notes for Archery Calendars, newest first. Every item comes from a real commit (hashes listed). */
 window.CAL_WHATSNEW = [
+  {d: '2026-12-09', label: 'Wed 9 Dec 2026', items: [
+    ['Two new newsletters', 'The Newsletter page and Latest news now include the Rio Indoor 250 results and Oliver Hicks breaking the indoor barebow world record with 578. Each is dated 9 December 2026.', ['this release']]]},
   {d: '2026-12-01', label: 'Tue 1 Dec 2026', items: [
     ['Three new newsletters', 'The Newsletter page and Latest news now include the Rio Indoor 250 preview, the Dubai Para Series preview, and the GT Open results from Strassen. Each is dated 1 December 2026.', ['this release']]]},
   {d: '2026-11-28', label: 'Sat 28 Nov 2026', items: [

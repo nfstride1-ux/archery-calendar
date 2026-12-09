@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-09 18:35 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Two newsletters Nathe approved for publishing on 9 December 2026. Rio Indoor 250 results (`/newsletter/rio-indoor-250-2026-results/`) and Oliver Hicks’s indoor barebow world record (`/newsletter/oliver-hicks-barebow-indoor-world-record-2026/`). They are at the top of the Newsletter list and on the Australian home Latest news, Rio results first, then Hicks, both dated Wed 9 Dec 2026. The Rio page reuses the Arena Carioca 3 file photo already on the 1 December preview (`/img/newsletter-rio-indoor-250-arena-carioca-3-2016.jpg`, 1600×900). Caption and credit are unchanged. Hicks has no figure and no og:image, and its Newsletter list and News tab cards have no thumbnail. Sitemap, llms.txt, and the llms.txt lines in `scripts/build_seo.py` are updated. What’s new has a 9 December line. Cache `archcal-news1209`. `app.js` and `whatsnew.js` `?v=news1209`. Article wording is unchanged. Lingkana data was not touched. `privatecal.js` stays out.
+- **Half done:** It goes live when this pull request is merged. Nathe approved publishing these two.
+- **Next:** Merge after `smoke` is green, then check both live URLs return 200 with the right titles.
+- **Decisions:** The Rio image path is the file already in the repo, not a new upload and not the draft `photos/rio/` path. The draft’s 1200×675 size was the local file; the published file is 1600×900, the same as the 1 December preview. Hicks stays without an og:image because Nathe said no picture and the page does not need one. The shared Galston Gorge thumbnail stays on the other Newsletter list rows, including the Rio results row. Hicks is the text-only row. Latest news cards were already text-only. Both cards are on the Australian home only. The desktop side columns stay on the JVD Open and the Asia Cup.
+
+— [Grok Bot]
+
 ## 2026-12-07 10:28 AWST — [Claude]
 
 - **Who:** Claude, for Nathe.

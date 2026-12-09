@@ -601,6 +601,8 @@ def llms():
         for c in ('USA', 'DEN', 'NZL', 'CAN', 'GBR'):
             if c in COUNTRY_SET: L.append(f'- [Archery events in {("the " if CTRY[c]["name"] in ("United States", "United Arab Emirates", "Netherlands") else "") + CTRY[c]["name"]}]({SITE}/countries/{slug(CTRY[c]["name"])}/)')
     L += [f'- [Newsletter]({SITE}/newsletter/): event news and results round-ups',
+          f'- [Rio Indoor 250: D’Almeida wins on home turf as Brazil sweeps the recurve women’s podium]({SITE}/newsletter/rio-indoor-250-2026-results/): results from the Rio Indoor 250, 6 December 2026',
+          f'- [Hicks breaks the indoor barebow world record with 578]({SITE}/newsletter/oliver-hicks-barebow-indoor-world-record-2026/): Great Britain’s Oliver Hicks shot 578, ratified by World Archery',
           f'- [Rio Indoor 250: the Indoor World Series heads to Barra Olympic Park this weekend]({SITE}/newsletter/rio-indoor-250-2026/): preview of the Rio Indoor 250, 4 to 6 December 2026, at Barra Olympic Park',
           f'- [Dubai Para Series: the Fazza world ranking event starts Saturday]({SITE}/newsletter/dubai-para-series-2026/): the 9th Fazza Dubai 2026 World Archery Para Series, 5 to 10 December',
           f'- [GT Open: Mexico takes three of four senior titles in Strassen]({SITE}/newsletter/gt-open-strassen-2026/): results from the GT Open Indoor World Series stop in Strassen, Luxembourg',
