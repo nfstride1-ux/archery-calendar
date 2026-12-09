@@ -1,6 +1,7 @@
 /* What's new: plain-English release notes for Archery Calendars, newest first. Every item comes from a real commit (hashes listed). */
 window.CAL_WHATSNEW = [
   {d: '2026-12-09', label: 'Wed 9 Dec 2026', items: [
+    ['Two new newsletters', 'The Newsletter page and Latest news now include the Rio Indoor 250 results and Oliver Hicks breaking the indoor barebow world record with 578. Each is dated 9 December 2026.', ['this release']],
     ['QRE flyer for Sunday 13 December', "The QRE Target at Archery Park Whiteman on Sunday 13 December now shows Archery WA's flyer. It says to arrive by 6:30 am, as everyone helps with setup and late arrivals cannot shoot. It's open to all age divisions, youth to 70+. Register and pay on Assemble Sports, then register on Archers Diary. It's also the first of 3 Youth RGB qualifying shoots.", ['this release']],
     ['Archery WA 2027 event dates', "Added Archery WA's 2027 WA event dates: 15 new shoots, from the AWA State Field Championships on 10–11 April to the KGSA Junior Tournament on 5 December. Details for each shoot will be added when flyers come out.", ['this release']]]},
   {d: '2026-12-01', label: 'Tue 1 Dec 2026', items: [

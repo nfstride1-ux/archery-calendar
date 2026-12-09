@@ -696,6 +696,8 @@ function appVideoBox(){
 // Latest news: one-line cards linking to newsletter issues (static pages under /newsletter/), newest first. Update NEWS when a new issue goes up.
 // where: which home pages show the card (AUS = Australian home, otherwise the country's home page by code).
 const NEWS = [
+  {url: 'newsletter/rio-indoor-250-2026-results/', date: 'Wed 9 Dec 2026', title: 'Rio Indoor 250: D\u2019Almeida wins on home turf as Brazil sweeps the recurve women\u2019s podium', where: ['AUS']},
+  {url: 'newsletter/oliver-hicks-barebow-indoor-world-record-2026/', date: 'Wed 9 Dec 2026', title: 'Hicks breaks the indoor barebow world record with 578', where: ['AUS'], plain: true},
   {url: 'newsletter/rio-indoor-250-2026/', date: 'Tue 1 Dec 2026', title: 'Rio Indoor 250: the Indoor World Series heads to Barra Olympic Park this weekend', where: ['AUS', 'BRA', 'USA', 'DEN', 'COL', 'GBR', 'MEX']},
   {url: 'newsletter/dubai-para-series-2026/', date: 'Tue 1 Dec 2026', title: 'Dubai Para Series: the Fazza world ranking event starts Saturday', where: ['AUS', 'UAE', 'IND', 'BEL', 'BRA', 'FRA', 'HKG', 'IRQ', 'KOR']},
   {url: 'newsletter/gt-open-strassen-2026/', date: 'Tue 1 Dec 2026', title: 'GT Open: Mexico takes three of four senior titles in Strassen', where: ['AUS', 'LUX', 'MEX', 'USA', 'NED', 'DEN', 'NOR', 'ITA']},
@@ -743,7 +745,7 @@ function vNews(arg){
   const a = arg && (arg.toUpperCase() === 'WORLD' ? 'WORLD' : iso3of(arg)), c = a || homeCode(), name = c === 'AUS' ? 'Australia' : c === 'WORLD' ? 'World events' : iName(c);
   const mine = c === 'WORLD' ? NEWS : newsItems(c), other = NEWS.filter(n => !mine.includes(n));
   setTitle(c === 'WORLD' ? 'News' : 'News: ' + name);
-  const li = (n, i) => `<li><a class="panel nl-item${i === 0 ? ' nl-top' : ''}" href="${esc(n.url)}" data-gc="news-tab/issue" data-gc-t="News tab issue (${esc(n.title)})"><img src="img/newsletter-archery-range-galston-gorge-2022-sm.jpg" width="400" height="225" alt="" loading="lazy"><span><small>${esc(n.date || '')}</small><b>${esc(n.title)}</b></span></a></li>`;
+  const li = (n, i) => `<li><a class="panel nl-item${i === 0 ? ' nl-top' : ''}" href="${esc(n.url)}" data-gc="news-tab/issue" data-gc-t="News tab issue (${esc(n.title)})">${n.plain ? '' : '<img src="img/newsletter-archery-range-galston-gorge-2022-sm.jpg" width="400" height="225" alt="" loading="lazy">'}<span><small>${esc(n.date || '')}</small><b>${esc(n.title)}</b></span></a></li>`;
   return pageHead('News', c === 'WORLD' ? 'Newsletters and wrap-ups from Archery Calendars.' : `Newsletters and wrap-ups for ${esc(name)}.`) +
     `<div class="wrap narrow nl-wrap news-tab"><p class="wn-back">Showing news for <b>${esc(name)}</b>. To change country, use the country button at the top.</p>` +
     (mine.length ? `<h2 class="sec">${c === 'WORLD' ? 'All issues' : 'Latest for ' + esc(name)}</h2><ul class="nl-list">${mine.map(li).join('')}</ul>`
