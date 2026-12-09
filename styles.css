@@ -1377,12 +1377,11 @@ html.sp-lock{overflow:hidden}
  .phead:has(> .sp-hero){padding-bottom:90px}
 }
 @media print{.sp-hero{display:none!important}}
-/* 29 Oct 2026 (28 Oct request): two tall newsletter columns in the side space of the home pages, 1280px and up (Yankton left, Hobart right, real article text).
-   They sit in the page flow's side space and scroll with the page. Below 1280px and on phones the stacked Latest news cards stay as they were. */
+/* 29 Oct 2026: side newsletter columns, used only when a home page includes .news-col.
+   9 Dec 2026: the home pages no longer include them. Latest news is the current-batch cards at every width. */
 .news-col{display:none}
 @media (min-width:1280px){
  .home-wrap:has(> .news-col){--nc-w:clamp(250px,calc(250px + (100vw - 1280px) * .3),340px);max-width:min(1200px,calc(100vw - 2 * (var(--nc-w) + 16px)))}
- .home-wrap .news-card.nc-main{display:none}
  .news-col{display:block;position:absolute;top:32px;bottom:20px;width:var(--nc-w);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
  .nc-l{right:100%}.nc-r{left:100%}
  .nc-in{height:100%;display:flex;flex-direction:column;padding:18px 18px 16px}
