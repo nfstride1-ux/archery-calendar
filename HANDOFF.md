@@ -4,6 +4,22 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-11 10:10 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request only, not merged yet. Added the TAAF Winter Games Archery Tournament flyer (South Texas Archery JOAD Facebook photo, supplied 11 Dec 2026) to `taaf-winter-games-archery-2027`: `flyers/taaf-winter-games-archery-2027.jpg` and `-sm.jpg` (640×700), with the usual `flyer_*` fields (`flyer_year` 2027, current, source South Texas Archery JOAD Facebook post). Merged latest `main` first. Pages rebuilt; cache `archcal-taaf1211f`. Location stays "Victoria TX" (Nathe: "Yes not Australia").
+- **Next:** Nathe said "Go live" for this pull request with the flyer. Merge after CI is green, then check the live event page and app page.
+
+— [Grok Bot]
+
+## 2026-12-11 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request only, not merged (preview). Added the TAAF Winter Games Archery Tournament (2027 TAAF Winter Games of Texas), Sat 23 Jan 2027, Victoria TX, USA, to `data/intl.json` (`taaf-winter-games-archery-2027`), stored like the other US indoor events (country USA, `us_state` TX, Indoor, `tz` America/Chicago, `dates_confirmed` true, `last_checked` 2026-12-11). Shooting lines 9:00 AM or 1:00 PM Texas time; Vegas 5-spot or 40 cm single-spot; hosted by South Texas Archery JOAD with the City of Victoria and TAAF. No venue was given, so the location is the city only, written "Victoria TX" because the page builder drops a bare "Victoria" (it matches the Australian state name). Date and details come from a Facebook post by South Texas Archery JOAD shared in the Archery All Events group; `source_url` is https://taaf.com/winter-games/. No duplicate found (searched TAAF, South Texas, JOAD, Victoria TX). USA counts in `intl.json` and `intl_countries.json` +1. Pages rebuilt; cache `archcal-taaf1211`.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+
+— [Grok Bot]
+
 ## 2026-12-09 19:16 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
