@@ -4,6 +4,14 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-11 10:10 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request only, not merged yet. Added the TAAF Winter Games Archery Tournament flyer (South Texas Archery JOAD Facebook photo, supplied 11 Dec 2026) to `taaf-winter-games-archery-2027`: `flyers/taaf-winter-games-archery-2027.jpg` and `-sm.jpg` (640×700), with the usual `flyer_*` fields (`flyer_year` 2027, current, source South Texas Archery JOAD Facebook post). Merged latest `main` first. Pages rebuilt; cache `archcal-taaf1211f`. Location stays "Victoria TX" (Nathe: "Yes not Australia").
+- **Next:** Nathe said "Go live" for this pull request with the flyer. Merge after CI is green, then check the live event page and app page.
+
+— [Grok Bot]
+
 ## 2026-12-11 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
