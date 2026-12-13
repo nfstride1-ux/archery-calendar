@@ -1,5 +1,7 @@
 /* What's new: plain-English release notes for Archery Calendars, newest first. Every item comes from a real commit (hashes listed). */
 window.CAL_WHATSNEW = [
+  {d: '2026-12-13', label: 'Sun 13 Dec 2026', items: [
+    ['Mountain Archers Xmas Fun Shoot added', "Mountain Archers' Xmas fun shoot on Sunday 20 December 2026 in Mount Victoria, NSW, is now on the calendar. Practice starts at 7:30 am. No entry details yet, so check with the club.", ['this release']]]},
   {d: '2026-12-09', label: 'Wed 9 Dec 2026', items: [
     ['Latest news shows the newest stories', 'The Latest news cards on the home page now show only the newest batch: the Rio Indoor 250 results, then Oliver Hicks and the indoor barebow world record. Older stories are still on the Newsletter page.', ['this release']],
     ['Two new newsletters', 'The Newsletter page and Latest news now include the Rio Indoor 250 results and Oliver Hicks breaking the indoor barebow world record with 578. Each is dated 9 December 2026.', ['this release']],
