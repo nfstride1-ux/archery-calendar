@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-13 12:55 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request only, not merged (preview). Traditional Archery Australia (TAA) already had an organiser page (`/organisers/taa/`, built by `scripts/build_seo.py`), so it was improved in the same layout rather than replaced: `data/organisations.json` `taa` now has a plain description (national volunteer association, not a governing body), Facebook link, and the 28 affiliated clubs by state (QLD 9, NSW 5, VIC 3, TAS 4, WA 7, from the TAA clubs page). `build_seo.py` shows them on the page only for organisations that have those fields (the clubs list is a closed `<details>`); the ABA, Archery WA and Archery Australia pages are unchanged apart from the cache tag. Added 8 confirmed public 2027 TAA events to `data/events.json` (org_id `taa`, discipline Traditional, last_checked 2026-12-13, source = the club's 2027 calendar on the TAA club shoot calendars page): Robin Hood Tournament (Loxley, Burnie TAS, 6 Mar), YDAC Interclub (Talbot WA, 10–11 Apr), SWB Interclub (Boyanup WA, 24–25 Apr), Sunraysia Muster (White Rose, Carwarp VIC, 15–16 May), Phoenix Trad Shoot (Gympie, Imbil QLD, 28–30 May), Sticks, Strings & Pointy Things (Gladstone, Awoonga Dam QLD, 12–14 Jun), Gladstone Classic (7–8 Aug), TAA National Muster (White Rose, Carwarp VIC, 25–26 Sep). Pages, sitemap and llms.txt rebuilt with `scripts/build_seo.py`. A Traditional Archery Australia chip was added to the app's Australia home next to ABA and Archery WA. What's new entry added. Cache `archcal-taa1213`.
+- **Not added, on purpose:** Golden Triangle Trad Shoot (White Rose, Jul/Aug 2027). The club's 2027 calendar prints the name on the August heading row, not against a date, so the date would be a guess. Invite-only (Tully Valhalla and Invitational, Gympie Hornmaster Quad), members-only, TBA and question-mark events, and the ATAF events, were also left out. No duplicates found: the only existing York and Southwest-area entries are different events.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK. If he wants Golden Triangle, ask White Rose (Roadie) for the exact dates first.
+- **Decisions:** Locations carry club and town only, no street address, no phone numbers or emails. HANDOFF entries in this file are newest first, so this entry is at the top.
+
+— [Grok Bot]
+
 ## 2026-12-13 12:35 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
