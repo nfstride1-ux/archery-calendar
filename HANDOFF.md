@@ -4,6 +4,14 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-13 12:35 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request. Added Mountain Archers' Xmas fun shoot, Sun 20 Dec 2026, NSW (Mount Victoria), practice from 7:30 AM, as `ad-mountain-archers-xmas-fun-2026-12-20` in `data/events.json`. Nathe approved adding it on 13 Dec 2026. Date and time come from the Archer's Diary NSW CalendarFeed (id 94074). Venue is the club ground listed on mountainarchers.com (Browntown Oval, 152 Great Western Hwy, Mount Victoria NSW 2786). No register link: the club's site has no entry details, so the listing says "No entry details yet". The Bega Valley Christmas Fun Shoot (`taa-2026-bega-christmas`) was not touched (Nathe skipped that fix). What's new entry added; cache stamp `mountain1213`; pages rebuilt.
+- **Next:** Merge after `smoke` is green (Nathe approved this change), then check the live site.
+
+— [Grok Bot]
+
 ## 2026-12-11 10:10 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
