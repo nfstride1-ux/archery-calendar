@@ -558,6 +558,12 @@ if not args.sample and 'hubs' in GROUPS:
         t = {'aba': f'ABA Shoots {year_span([x for x in oe if not is_past(x)])}: ABA Calendar', 'archery-wa': f'Archery WA Calendar {year_span([x for x in oe if not is_past(x)])}'}.get(o, f'{nm} events and calendar {year_span([x for x in oe if not is_past(x)])}')
         site = ORG[o].get('website')
         ex = f'<p>Organiser website: <a href="{esc(site)}" rel="noopener" target="_blank">{esc(site)}</a></p>' if site else ''
+        if ORG[o].get('about'):   # optional plain-words description, Facebook link and club list (TAA); other organiser pages are unchanged
+            fb = ORG[o].get('facebook'); cs = ORG[o].get('clubs_by_state') or {}
+            ex = f'<p>{esc(ORG[o]["about"])}</p>' + ex + (f'<p>Facebook: <a href="{esc(fb)}" rel="noopener" target="_blank">{esc(fb)}</a></p>' if fb else '')
+            if cs:
+                n = sum(len(v) for v in cs.values())
+                ex += f'<details class="mc-tba"><summary>Affiliated clubs ({n})</summary>' + ''.join(f'<h3>{esc(st)} ({len(v)})</h3><p>{esc(", ".join(v))}</p>' for st, v in cs.items()) + '</details>'
         k, h, lm, _ = list_page('org', f'/organisers/{o}/', t, f'{nm} events', f'from {nm}', oe, [('Home', '/'), ('Australia', '/australia/'), (nm, None)], extra_intro=ex)
         add(k, h, lm, 'organiser')
 
