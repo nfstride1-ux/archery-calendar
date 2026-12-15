@@ -270,8 +270,12 @@ function entryBadge(x){
   if (x.org_status === 'flyer' && (x.registration_url || c)) return `<span class="b open">✍ Entries open${c ? ' · close ' + f(c) : ''}</span>`;
   return '';
 }
+/* On hold (owner 16 Dec 2026: Lingkana League nights 3-7 are on hold until new dates are set). */
+const HOLD_NOTE = 'Lingkana League is on hold. New dates to be announced.';
+const onHold = x => !!(x && x.on_hold);
+const holdBadge = x => onHold(x) ? '<span class="b onhold">⏸ On hold</span>' : '';
 function badges(x, onCard){
-  const b = (x.cancelled ? ['<span class="b cancelled">✕ Cancelled</span>', clubBadge(x)] : [clubBadge(x), clashBadge(x), orgBadge(x), entryBadge(x)]).filter(Boolean), en = S.entries[x.id];
+  const b = (x.cancelled ? ['<span class="b cancelled">✕ Cancelled</span>', clubBadge(x)] : onHold(x) ? [holdBadge(x), clubBadge(x), clashBadge(x)] : [clubBadge(x), clashBadge(x), orgBadge(x), entryBadge(x)]).filter(Boolean), en = S.entries[x.id];
   if (x.book_anytime) b.push(`<span class="b tbc">📞 Book any time</span>`);
   else if (x.info_only) b.push(`<span class="b tbc">${isShoot(x) ? 'ℹ Info only' : '↻ Ongoing program'}</span>`);
   if (x.titles) b.push(`<span class="b titles">🏅 ${x.titles === 'state' ? 'State Titles' : 'Branch Titles'}</span>`);
@@ -279,7 +283,7 @@ function badges(x, onCard){
   if (x.members_only) b.push(`<span class="b members">👥 Club members only</span>`);
   else if (x.also_groups && x.also_groups.length) b.push(`<span class="b open-to">✅ Open to ${esc([x.org_group, ...x.also_groups].filter(g => g === 'aa' || g === 'taa').map(g => g.toUpperCase()).join(' & '))} members</span>`);
   if (x.series_part) b.push(`<span class="b series">${esc(x.series_part)}</span>`);
-  if (isPast(x)) b.push(`<span class="b past">◷ Finished</span>`); else if (!x.cancelled) { const c = cdBadge(x, !onCard); if (c) b.unshift(c); }
+  if (isPast(x)) b.push(`<span class="b past">◷ Finished</span>`); else if (!x.cancelled && !onHold(x)) { const c = cdBadge(x, !onCard); if (c) b.unshift(c); }
   const st = ST(x.id);
   if (!onCard) {
     if (st === 'paid') b.push(`<span class="b paid">✓ Entered · $ Paid${en.amount ? ' ' + esc(en.currency || '') + ' ' + esc(en.amount) : ''}</span>`);
@@ -1127,7 +1131,7 @@ function lkScoresBox(x){
   const list = nights.length > 1 ? `<ul class="lk-nights">${nights.map(e => {
     const when = e.start_date ? pd(e.start_date).toLocaleDateString(LOC(), {weekday:'short', day:'numeric', month:'short', year:'numeric'}) : '';
     const here = e.id === x.id;
-    return `<li>${here ? '<b>' : ''}<a href="#/shoot/${encodeURIComponent(e.id)}${isPast(e) ? '?r=1' : ''}">${esc(e.name)}</a>${here ? '</b>' : ''}${when ? ' · ' + esc(when) : ''}${e.results_url ? ` · <a href="${esc(e.results_url)}" target="_blank" rel="noopener">Scores</a>` : ''}</li>`;
+    return `<li>${here ? '<b>' : ''}<a href="#/shoot/${encodeURIComponent(e.id)}${isPast(e) ? '?r=1' : ''}">${esc(e.name)}</a>${here ? '</b>' : ''}${when ? ' · ' + esc(when) : ''}${onHold(e) ? ' · <span class="b onhold">⏸ On hold</span>' : ''}${e.results_url ? ` · <a href="${esc(e.results_url)}" target="_blank" rel="noopener">Scores</a>` : ''}</li>`;
   }).join('')}</ul>` : '';
   return `<section class="panel results-box" id="results"><h2 class="sec">🏆 Scores and ladder</h2>
       <p class="row"><a class="btn gold" id="lkResults" href="${esc(x.results_url)}" target="_blank" rel="noopener">${esc(label)}</a>
@@ -1249,6 +1253,7 @@ function vShoot(id){
     return `<div class="host-col"><a class="host-link" href="${href}" aria-label="More events from ${esc(CLUB[cid].name)}">${fig}</a><a class="btn alt host-more" href="${href}">More from this club${n ? ` (${n})` : ''} →</a></div>`; })()}</div></section>
   <div class="wrap detail">
    <div class="main">
+    ${onHold(x) ? `<div class="warn hold-note" id="holdNote">⏸ <b>On hold.</b> ${esc(x.on_hold_note || HOLD_NOTE)}</div>` : ''}
     ${x.date_note ? `<div class="warn date-note" id="dateNote">⚠ <b>Check the dates:</b> ${esc(x.date_note)}</div>` : ''}
     ${clashBox(x)}
     ${x.id === LS.id && lsState() === 'over' ? `<section class="panel" id="replayBox"><h2 class="sec">Finals replay</h2><p class="note">Watch the replay of the finals, streamed from Hobart on Sat 24 Oct 2026.</p><a class="btn gold block" href="${LS.watch}" data-gc="watch-replay/${esc(LS.id)}" data-gc-t="${esc(LS.replay)}" target="_blank" rel="noopener">▶ Watch the replay</a></section>` : ''}
@@ -1674,7 +1679,7 @@ function mcRow(x, where, extra){
   const p = /^\d{4}-\d\d-\d\d$/.test(x.start_date || '') ? pd(x.start_date) : null, done = daysTo(x.end_date || x.start_date) < 0;
   return `<a class="mc-row${done ? ' past' : ''}" href="#/shoot/${esc(encodeURIComponent(x.id))}"><span class="mc-rd" aria-hidden="true"><b>${p ? p.getDate() : '?'}</b><small>${p ? MONL[p.getMonth()].slice(0, 3) : ''}</small></span>
     <span class="mc-rb"><b class="mc-rn">${esc(x.name)}</b><span class="mc-rm">📅 ${esc(range(x))}${done ? ' · finished' : ''}</span>${where || x.location || x.host ? `<span class="mc-rm">📍 ${esc([x.host && x.host !== where ? x.host : '', where || x.location].filter(Boolean).join(' · '))}</span>` : ''}${x.discipline ? `<span class="mc-rm">🏹 ${esc(x.discipline)}</span>` : ''}
-    <span class="badges">${cdBadge(x)}${extra || ''}</span></span></a>`;
+    <span class="badges">${holdBadge(x)}${onHold(x) ? '' : cdBadge(x)}${extra || ''}</span></span></a>`;
 }
 /* Phone dropdowns (owner 4 Nov 2026: "make the organisations and states a drop down menu on the phone"). Below 720px the chip / tab rows
    hide and a big gold-edged native select shows instead; desktop is unchanged. kind: the chip's data-* key it stands for, or 'href' for tab links.
