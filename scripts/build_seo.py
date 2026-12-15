@@ -607,6 +607,7 @@ def llms():
         for c in ('USA', 'DEN', 'NZL', 'CAN', 'GBR'):
             if c in COUNTRY_SET: L.append(f'- [Archery events in {("the " if CTRY[c]["name"] in ("United States", "United Arab Emirates", "Netherlands") else "") + CTRY[c]["name"]}]({SITE}/countries/{slug(CTRY[c]["name"])}/)')
     L += [f'- [Newsletter]({SITE}/newsletter/): event news and results round-ups',
+          f'- [Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup]({SITE}/newsletter/australia-asia-cup-hangzhou-compound-gold-2026/): compound men\'s individual and team gold for Australia at Asia Cup stage 3 in Hangzhou, 21 November 2026',
           f'- [Rio Indoor 250: D’Almeida wins on home turf as Brazil sweeps the recurve women’s podium]({SITE}/newsletter/rio-indoor-250-2026-results/): results from the Rio Indoor 250, 6 December 2026',
           f'- [Hicks breaks the indoor barebow world record with 578]({SITE}/newsletter/oliver-hicks-barebow-indoor-world-record-2026/): Great Britain’s Oliver Hicks shot 578, ratified by World Archery',
           f'- [Rio Indoor 250: the Indoor World Series heads to Barra Olympic Park this weekend]({SITE}/newsletter/rio-indoor-250-2026/): preview of the Rio Indoor 250, 4 to 6 December 2026, at Barra Olympic Park',

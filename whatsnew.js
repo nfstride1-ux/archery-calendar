@@ -1,5 +1,7 @@
 /* What's new: plain-English release notes for Archery Calendars, newest first. Every item comes from a real commit (hashes listed). */
 window.CAL_WHATSNEW = [
+  {d: '2026-12-15', label: 'Tue 15 Dec 2026', items: [
+    ['Hangzhou Asia Cup: two compound golds for Australia', 'A new newsletter is on the home page and the Newsletter page: Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup. The Latest news card on the home page is this story.', ['this release']]]},
   {d: '2026-12-13', label: 'Sun 13 Dec 2026', items: [
     ['Traditional Archery Australia page and 2027 shoots', "Traditional Archery Australia (TAA) now has its own page, with a short description, its website and Facebook, and the 28 clubs that belong to it. Eight confirmed 2027 shoots are added: the Robin Hood Tournament, YDAC Interclub, SWB Interclub, Sunraysia Muster, Phoenix Trad Shoot, Sticks, Strings & Pointy Things, the Gladstone Classic and the TAA National Muster on 25–26 September at Carwarp, Victoria.", ['this release']]]},
   {d: '2026-12-13', label: 'Sun 13 Dec 2026', items: [
