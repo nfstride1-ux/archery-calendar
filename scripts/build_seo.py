@@ -124,7 +124,7 @@ def seo_row(x):
     d = d8(s) if len(s) == 10 else None
     v = venue_text(x)
     where = f'<span class="mc-rm">📍 {esc(v)}</span>' if v else ''
-    return f'<a class="mc-row{" past" if is_past(x) else ""}" href="{event_href(x)}"><span class="mc-rd" aria-hidden="true"><b>{d.day if d else "?"}</b><small>{MONTHS[d.month - 1][:3] if d else ""}</small></span><span class="mc-rb"><b class="mc-rn">{esc(x["name"])}</b><span class="mc-rm">📅 {esc(date_range(x))}{" · finished" if is_past(x) else ""}</span>{where}</span></a>'
+    return f'<a class="mc-row{" past" if is_past(x) else ""}" href="{event_href(x)}"><span class="mc-rd" aria-hidden="true"><b>{d.day if d else "?"}</b><small>{MONTHS[d.month - 1][:3] if d else ""}</small></span><span class="mc-rb"><b class="mc-rn">{esc(x["name"])}</b><span class="mc-rm">📅 {esc(date_range(x))}{" · finished" if is_past(x) else ""}</span>{where}{'<span class="badges"><span class="b onhold">⏸ On hold</span></span>' if x.get('on_hold') and not is_past(x) else ''}</span></a>'
 def seo_cal(evs):
     """Month grids instead of a long list. Same phone layout as the app calendar (count on a small screen, names underneath)."""
     dated = [x for x in evs if x.get('start_date') and len(x['start_date']) == 10]
@@ -208,6 +208,7 @@ def org_page(x): return f'/organisers/{x["org_id"]}/' if x.get('org_id') in ORG_
 
 def status_text(x):
     if x.get('cancelled'): return 'Cancelled'
+    if x.get('on_hold') and not is_past(x): return 'On hold'
     if is_past(x): return 'Past event'
     if x.get('start_date') and x['start_date'] <= TODAY <= end(x): return 'On now'
     return 'Upcoming'
@@ -242,7 +243,7 @@ def event_jsonld(x):
     c = country_of(x); iso = CTRY[c]['iso2'] if c else x.get('iso2')
     if iso: addr['addressCountry'] = iso
     d = {'@context': 'https://schema.org', '@type': 'Event', 'name': x['name'], 'startDate': x['start_date'],
-         'endDate': end(x), 'eventStatus': 'https://schema.org/EventCancelled' if x.get('cancelled') else ('https://schema.org/EventCompleted' if is_past(x) else 'https://schema.org/EventScheduled'),
+         'endDate': end(x), 'eventStatus': 'https://schema.org/EventCancelled' if x.get('cancelled') else ('https://schema.org/EventPostponed' if x.get('on_hold') and not is_past(x) else ('https://schema.org/EventCompleted' if is_past(x) else 'https://schema.org/EventScheduled')),
          'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
          'location': {'@type': 'Place', 'name': n or loc, 'address': addr},
          'description': describe(x), 'url': SITE + event_path(x), 'inLanguage': 'en'}
@@ -328,8 +329,8 @@ def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='w
 
 def ev_row(x, show_ctry=False):
     v = venue_text(x); bits = [t for t in (disc_label(x), v, ctry_name(x) if show_ctry else '') if t]
-    st = status_text(x); cls = ' seo-ev-past' if st == 'Past event' else ' seo-ev-cancel' if st == 'Cancelled' else ''
-    b = f'<span class="seo-badge">{esc(st)}</span>' if st != 'Upcoming' else ''
+    st = status_text(x); cls = ' seo-ev-past' if st == 'Past event' else ' seo-ev-cancel' if st == 'Cancelled' else ' seo-ev-hold' if st == 'On hold' else ''
+    b = f'<span class="seo-badge{" onhold" if st == "On hold" else ""}">{esc(st)}</span>' if st != 'Upcoming' else ''
     return f'<li class="seo-ev{cls}"><span class="seo-ev-date">{esc(date_range(x))}</span><a class="seo-ev-name" href="{event_href(x)}">{esc(x["name"])}</a>{b}<span class="seo-ev-meta">{esc(" · ".join(bits))}</span></li>'
 
 # ---------- list pages ----------
@@ -474,7 +475,8 @@ def event_page(x, rel):
         links += f'<a class="btn alt" href="{esc(src)}" rel="noopener" target="_blank">Organiser calendar</a> '
     links += f'<a class="btn" href="{home_of(x)}">Open in the Archery Calendars app</a>'
     body = crumbs_html(cs)
-    body += f'<article class="panel seo-event"><p class="lead-d">{esc(describe(x))}</p>{dl}<p class="seo-actions">{links}</p>'
+    hold = f'<p class="seo-hold">⏸ <b>On hold.</b> {esc(x.get("on_hold_note") or "This event is on hold. New dates to be announced.")}</p>' if st == 'On hold' else ''
+    body += f'<article class="panel seo-event">{hold}<p class="lead-d">{esc(describe(x))}</p>{dl}<p class="seo-actions">{links}</p>'
     body += '<p class="seo-note">Details come from the organiser&rsquo;s public calendar' + (f' (checked {fmt_date(x["last_checked"], False)})' if x.get('last_checked') else '') + '. Always confirm dates, entry and venue with the organiser. Save this event in the app to get reminders before entries close.</p></article>'
     body += about_panel(x)
     body += ifaa_video_panel(x)

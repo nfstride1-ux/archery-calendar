@@ -110,6 +110,9 @@ h2.sec{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.0
 .b.sem{color:#0b3d91;border-color:#0b57d0;background:#eef3fb}
 .b.past{background:var(--grey-bg);color:#374151}
 .b.cancelled{background:#7f1d1d;color:#fff;border-color:#7f1d1d}
+.b.onhold{background:var(--blue);color:#fff;border-color:var(--blue)}
+.seo-badge.onhold{background:var(--blue);color:#fff}
+.seo-hold{background:var(--blue-bg);border:1.5px solid var(--blue);color:var(--night);border-radius:12px;padding:10px 12px;font-size:15px;margin:8px 0}
 .b.tbc{color:#374151;border-color:#6b7280;border-style:dotted}
 /* buttons & forms */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--night);background:var(--night);color:#fff;font:700 16px/1.2 var(--body);text-decoration:none;cursor:pointer;white-space:nowrap}
