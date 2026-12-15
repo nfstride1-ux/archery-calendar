@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-15 16:27 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Newsletter Nathe approved on 15 December 2026. `/newsletter/australia-asia-cup-hangzhou-compound-gold-2026/`. Photo is the Wikimedia file of Huanglong Sports Center Stadium (Damingsama, CC BY-SA 4.0), resized to 1600×1200 and saved as `img/newsletter-asia-cup-hangzhou-huanglong-stadium-2025.jpg`, with a 400px credit thumbnail. Caption and credit are unchanged. It is on the Photo credits page. It is the only `current: true` item in `NEWS`, so it is the only home Latest news card. Rio results and Hicks stay in `NEWS` without `current`. They stay on the Newsletter list, with this story at the top, dated Tue 15 Dec 2026. The 22 November Asia Cup article is unchanged. Sitemap, llms.txt, and the generator lines in `scripts/build_seo.py` are updated. Cache `archcal-news1215`. `app.js` and `whatsnew.js` `?v=news1215`. Article wording is unchanged. Nothing was posted to Facebook. `privatecal.js` stays out.
+- **Half done:** It goes live when this pull request is merged.
+- **Next:** Merge after `smoke` is green, then check the live article, the image, the home card, and that Rio and Hicks still return 200.
+- **Decisions:** `scripts/build_news_cols.py` only rebuilds the two desktop side-column stories (JVD Open and the 22 November Asia Cup). Those pages were not edited, and the home no longer places those columns, so it was not run. The News tab reads `NEWS`, which still lists every issue.
+
+— [Grok Bot]
+
 ## 2026-12-13 12:55 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.

@@ -16,10 +16,17 @@
   </url>
   <url>
     <loc>https://archerycalendars.com/newsletter/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://archerycalendars.com/img/newsletter-archery-range-galston-gorge-2022.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://archerycalendars.com/newsletter/australia-asia-cup-hangzhou-compound-gold-2026/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://archerycalendars.com/img/newsletter-asia-cup-hangzhou-huanglong-stadium-2025.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://archerycalendars.com/newsletter/rio-indoor-250-2026-results/</loc>

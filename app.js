@@ -699,8 +699,9 @@ function appVideoBox(){
 // Each new batch replaces the previous one. Set current:true on the new articles and take it off the old ones.
 // The Newsletter list (/newsletter/) and the News tab still list every issue. Do not delete an old article.
 const NEWS = [
-  {url: 'newsletter/rio-indoor-250-2026-results/', date: 'Wed 9 Dec 2026', title: 'Rio Indoor 250: D\u2019Almeida wins on home turf as Brazil sweeps the recurve women\u2019s podium', where: ['AUS'], current: true},
-  {url: 'newsletter/oliver-hicks-barebow-indoor-world-record-2026/', date: 'Wed 9 Dec 2026', title: 'Hicks breaks the indoor barebow world record with 578', where: ['AUS'], plain: true, current: true},
+  {url: 'newsletter/australia-asia-cup-hangzhou-compound-gold-2026/', date: 'Tue 15 Dec 2026', title: 'Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup', where: ['AUS'], current: true},
+  {url: 'newsletter/rio-indoor-250-2026-results/', date: 'Wed 9 Dec 2026', title: 'Rio Indoor 250: D\u2019Almeida wins on home turf as Brazil sweeps the recurve women\u2019s podium', where: ['AUS']},
+  {url: 'newsletter/oliver-hicks-barebow-indoor-world-record-2026/', date: 'Wed 9 Dec 2026', title: 'Hicks breaks the indoor barebow world record with 578', where: ['AUS'], plain: true},
   {url: 'newsletter/rio-indoor-250-2026/', date: 'Tue 1 Dec 2026', title: 'Rio Indoor 250: the Indoor World Series heads to Barra Olympic Park this weekend', where: ['AUS', 'BRA', 'USA', 'DEN', 'COL', 'GBR', 'MEX']},
   {url: 'newsletter/dubai-para-series-2026/', date: 'Tue 1 Dec 2026', title: 'Dubai Para Series: the Fazza world ranking event starts Saturday', where: ['AUS', 'UAE', 'IND', 'BEL', 'BRA', 'FRA', 'HKG', 'IRQ', 'KOR']},
   {url: 'newsletter/gt-open-strassen-2026/', date: 'Tue 1 Dec 2026', title: 'GT Open: Mexico takes three of four senior titles in Strassen', where: ['AUS', 'LUX', 'MEX', 'USA', 'NED', 'DEN', 'NOR', 'ITA']},
