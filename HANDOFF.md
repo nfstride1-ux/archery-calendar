@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-19 15:25 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Published the 19 December 2026 newsletter on Archery Australia’s 2027 National Squads. Page `/newsletter/archery-australia-2027-national-squads/`. No photo. The 50 athlete names are as in the approved copy, checked against Archery Australia’s 16 December announcement. `NEWS` has this story `current: true`, `plain: true`, `where: ['AUS']`. The Commonwealth Games story stays `current: true`, so the Australian home shows both cards. On a computer the two cards sit side by side; other country homes still show one Commonwealth Games card. On a phone both Australian stories stay in the Latest news drop-down. Newsletter list, sitemap, llms.txt, and the generator lines in `scripts/build_seo.py` are updated. Cache `archcal-squads1219`. `app.js`, `whatsnew.js` and `styles.css` `?v=squads1219`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check the live article, the Australian home at desktop and phone widths, and that India still shows only its Commonwealth Games card.
+- **Decisions:** No image, matching the Hicks text-only newsletter. The new story is listed first because `NEWS` is newest first. Country homes are unchanged because the squads story is Australia only.
+
+— [Grok Bot]
+
 ## 2026-12-19 14:10 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
