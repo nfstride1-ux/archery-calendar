@@ -38,6 +38,7 @@ GROUP_DIRS = {'hubs': ['australia', 'organisers'], 'events': ['events'], 'countr
 
 def load(p): return json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 A = load('data/events.json'); I = load('data/intl.json'); ORG = {o['id']: o for o in load('data/organisations.json')['organisations']}
+NEWS_EVENTS = load('data/news-events.json').get('stories') or [] if os.path.exists(os.path.join(ROOT, 'data', 'news-events.json')) else []
 for o in I.get('orgs', []): ORG.setdefault(o['id'], o)
 CTRY = {c['code']: c for c in I['countries']}; CTRY['AUS'] = {'code': 'AUS', 'name': 'Australia', 'iso2': 'AU'}
 DATA_DATE = min(TODAY, max([A.get('generated', ''), I.get('generated', '')] + [x.get('last_checked') or '' for x in A['events'] + I['events']]))   # newest date the data was generated or checked
@@ -209,6 +210,7 @@ def org_page(x): return f'/organisers/{x["org_id"]}/' if x.get('org_id') in ORG_
 def status_text(x):
     if x.get('cancelled'): return 'Cancelled'
     if x.get('on_hold') and not is_past(x): return 'On hold'
+    if x.get('historical'): return 'Historical event'
     if is_past(x): return 'Past event'
     if x.get('start_date') and x['start_date'] <= TODAY <= end(x): return 'On now'
     return 'Upcoming'
@@ -478,6 +480,12 @@ def event_page(x, rel):
     hold = f'<p class="seo-hold">⏸ <b>On hold.</b> {esc(x.get("on_hold_note") or "This event is on hold. New dates to be announced.")}</p>' if st == 'On hold' else ''
     body += f'<article class="panel seo-event">{hold}<p class="lead-d">{esc(describe(x))}</p>{dl}<p class="seo-actions">{links}</p>'
     body += '<p class="seo-note">Details come from the organiser&rsquo;s public calendar' + (f' (checked {fmt_date(x["last_checked"], False)})' if x.get('last_checked') else '') + '. Always confirm dates, entry and venue with the organiser. Save this event in the app to get reminders before entries close.</p></article>'
+    news = [s for s in NEWS_EVENTS if x['id'] in (s.get('event_ids') or [])]
+    if news:
+        body += '<section class="panel seo-event nl-related"><h2 class="sec-h">Related news</h2>' + ''.join(
+            f'<p><a href="{esc(s["url"])}">{esc(s["title"])}</a></p>' for s in news) + '</section>'
+    if x.get('historical'):
+        body += '<p class="seo-note">Historical event. This listing is kept for reference and does not appear on the upcoming calendar.</p>'
     body += about_panel(x)
     body += ifaa_video_panel(x)
     if rel:
@@ -609,6 +617,7 @@ def llms():
         for c in ('USA', 'DEN', 'NZL', 'CAN', 'GBR'):
             if c in COUNTRY_SET: L.append(f'- [Archery events in {("the " if CTRY[c]["name"] in ("United States", "United Arab Emirates", "Netherlands") else "") + CTRY[c]["name"]}]({SITE}/countries/{slug(CTRY[c]["name"])}/)')
     L += [f'- [Newsletter]({SITE}/newsletter/): event news and results round-ups',
+          f'- [Archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032]({SITE}/newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/): archery confirmed for Amdavad 2030, recommended for Brisbane 2032, with Delhi 2010 ranking round scores by country',
           f'- [Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup]({SITE}/newsletter/australia-asia-cup-hangzhou-compound-gold-2026/): compound men\'s individual and team gold for Australia at Asia Cup stage 3 in Hangzhou, 21 November 2026',
           f'- [Rio Indoor 250: D’Almeida wins on home turf as Brazil sweeps the recurve women’s podium]({SITE}/newsletter/rio-indoor-250-2026-results/): results from the Rio Indoor 250, 6 December 2026',
           f'- [Hicks breaks the indoor barebow world record with 578]({SITE}/newsletter/oliver-hicks-barebow-indoor-world-record-2026/): Great Britain’s Oliver Hicks shot 578, ratified by World Archery',

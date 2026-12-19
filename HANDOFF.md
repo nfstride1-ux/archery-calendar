@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-19 08:20 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Published the 19 December 2026 newsletter on archery returning to the 2030 Commonwealth Games in Amdavad and being recommended for Brisbane 2032. Main page `/newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/` is the Australia edition. The other 23 Delhi 2010 countries have static editions under that path, plus `/australia/` which canonicalises to the main URL. Each edition leads with that country's official Delhi 2010 FITA 70m ranking round scores from `data/delhi-2010-ranking-scores.md`. Photos: Taylor Worth at full draw, London 2012 (Andy Rogers, CC BY-SA 2.0) and Narendra Modi Stadium in Amdavad, 2023 (A Cricket Premi, CC BY-SA 4.0), captioned as the host-city stadium because the 2030 archery venue is not named. Home Latest news is this story only. Asia Cup stays on the Newsletter list. Historical calendar events: Brisbane 1982 and Delhi 2010, with a Historical filter and `#/historical`. The news story is linked from those event pages through `data/news-events.json`. Amdavad 2030 and Brisbane 2032 were not added as dated events because archery dates are not published. Cache `archcal-cwg1219`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check the live story, country editions, historical event pages, and that Asia Cup still returns 200.
+- **Decisions:** Ranking names are shown given-name first from the official surname-first sheets. No score, archer, date or medal was added beyond the verified draft and ranking file. 2030/2032 calendar rows were not invented.
+
+— [Grok Bot]
+
 ## 2026-12-15 16:27 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.

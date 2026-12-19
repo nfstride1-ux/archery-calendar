@@ -1313,6 +1313,17 @@ html.sp-lock{overflow:hidden}
 .nl-credit{display:block;margin-top:2px}
 .nl-body a{overflow-wrap:anywhere}
 .nl-body .btn{white-space:normal;text-align:center}
+.nl-ctry{margin:0 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}
+.nl-ctry p{margin:0 0 8px}
+.nl-ctry p:last-child{margin:0}
+.nl-ctry label{font-weight:700;margin-right:8px}
+.nl-ctry select{max-width:100%;font:inherit;padding:6px 8px}
+.nl-ctry-links{font-size:14px;line-height:1.55;color:var(--muted)}
+.nl-ctry-links a{margin:0 1px}
+.nl-scores{margin:0 0 14px;padding-left:1.2em}
+.nl-scores li{margin:0 0 4px}
+.nl-related{margin:0 0 16px;padding:14px 16px;border:1px solid var(--gold);border-radius:12px;background:#fff8e1}
+.nl-related h2{margin:0 0 8px;font-size:20px}
 .nl-cta{margin:22px 0 14px;padding:16px;border-radius:12px;background:#fff8e1;border:1px solid var(--gold)}
 .nl-cta p{margin:0 0 10px}.nl-cta p:last-child{margin:0}
 .nl-list{list-style:none;margin:0;padding:0}
