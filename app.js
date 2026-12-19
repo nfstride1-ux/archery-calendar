@@ -757,7 +757,35 @@ function initNewsFit(){
   document.querySelectorAll('.news-col').forEach(c => delete c.dataset.fit); go();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { document.querySelectorAll('.news-col').forEach(c => delete c.dataset.fit); go(); });
 }
-const newsItems = code => NEWS.filter(n => n.where.includes(code || 'AUS'));
+// Delhi 2010 country editions of the current Commonwealth Games story.
+// Site country codes map onto those editions. Great Britain uses the England edition,
+// because the calendar has one Great Britain home and Delhi 2010 listed England, Scotland,
+// Wales, Northern Ireland, the Isle of Man and Jersey separately.
+// Countries with no Delhi 2010 edition keep the default Australia story.
+const CWG_NEWS = 'newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/';
+const CWG_EDITION = {
+  AUS: {slug: '', name: 'Australia'},
+  IND: {slug: 'india', name: 'India'},
+  CAN: {slug: 'canada', name: 'Canada'},
+  MAS: {slug: 'malaysia', name: 'Malaysia'},
+  NZL: {slug: 'new-zealand', name: 'New Zealand'},
+  RSA: {slug: 'south-africa', name: 'South Africa'},
+  SGP: {slug: 'singapore', name: 'Singapore'},
+  GBR: {slug: 'england', name: 'England'}
+};
+function newsForHome(n, code){
+  if (!n || n.url !== CWG_NEWS) return n;
+  const ed = CWG_EDITION[code || 'AUS'];
+  if (!ed || !ed.slug) return n;
+  return Object.assign({}, n, {
+    url: CWG_NEWS + ed.slug + '/',
+    title: ed.name + ': Delhi 2010 ranking round, and archery confirmed for Amdavad 2030'
+  });
+}
+const newsItems = code => {
+  const c = code || 'AUS';
+  return NEWS.filter(n => n.where.includes(c) || (n.current && n.url === CWG_NEWS)).map(n => newsForHome(n, c));
+};
 /* News tab (owner 3 Nov 2026): the newsletters for the country the home page is set to (the flag button), newest first.
    World events shows every issue. A country with none yet says so and links to all issues. */
 function vNews(arg){
