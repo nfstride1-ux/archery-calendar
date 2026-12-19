@@ -192,6 +192,9 @@ MANUAL_MATCH = [
     # Pin is the centroid of OSM way 155653435 (leisure=sports_centre, name=Fieldhouse, addr 1717).
     # A separate OSM node at 1700 Elphinstone is by the Brandt Centre, not this building.
     ('City of Regina Fieldhouse|1717 Elphinstone', {'lat': 50.45080, 'lng': -104.63019, 'p': 'v', 'q': 'City of Regina Fieldhouse, 1717 Elphinstone Street, Regina SK (OSM; regina.ca Sportplex)'}),
+    # 19 Dec 2026: Keystone Centre, 1175 18th St, Brandon MB (Archery Manitoba 2027 Westman ASA 3D Winter Classic page).
+    # Pin is OpenStreetMap way 95323951 (amenity=conference_centre, name=Keystone Centre).
+    (r'Keystone Centre, 1175 18th St\., Brandon', {'lat': 49.83249, 'lng': -99.96019, 'p': 'v', 'q': 'Keystone Centre, 1175 18th St, Brandon MB (OSM way 95323951)'}),
 ]
 MANUAL_CLUBS = {'hobart-archers': {'lat': -42.89419, 'lng': 147.49488, 'p': 'v', 'q': '195 Roches Beach Rd, Lauderdale TAS'},
                 'whiteman-park-archers': {'lat': -31.80537, 'lng': 115.92349, 'p': 'v', 'q': 'WA Archery Centre, Jules Steiner Memorial Dr, Whiteman WA'},

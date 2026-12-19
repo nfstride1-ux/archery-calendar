@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-19 14:25 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request only, not merged (preview). Added the 2027 Westman ASA 3D Winter Classic, Fri 8 to Sun 10 Jan 2027, Keystone Centre, 1175 18th St., Brandon, MB, Canada, to `data/intl.json` (`westman-asa-3d-winter-classic-2027`), stored like the other Canada events (country CAN, `tz` America/Winnipeg, `dates_confirmed` true, `last_checked` 2026-12-19). Nathe shared the Westman Archery Facebook post of 16 Dec 2026. Details come from Archery Manitoba's event page: Friday walk-in fun rounds (IBO and ASA Frozen 140), two scored ASA rounds on Saturday plus the team event, final ASA round, Eagle Eye novelty finals and awards on Sunday; individual $80 early bird (early bird ended 30 Nov), team event $20; final registration cutoff 31 December 2026; registration is the organiser's Google Form. The flyer is the event graphic on the Archery Manitoba page, saved as `flyers/westman-asa-3d-winter-classic-2027.jpg` and `-sm.jpg`. Map pin for the Keystone Centre added to `data/club_coords.json` (OpenStreetMap way 95323951). Canada counts in `intl.json` and `intl_countries.json` +1. Pages rebuilt; cache `archcal-westman1219`. `app.js` and `whatsnew.js` `?v=westman1219`. No What's new entry. `privatecal.js` stays out.
+- **Half done:** Waiting for Nathe's go before merge.
+- **Next:** Nathe checks the preview and says go if he wants it live.
+- **Decisions:** The price after early bird is not published, so the fee line says the $80 is the early bird price.
+
+— Grok Bot
+
 ## 2026-12-19 14:10 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
