@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-19 14:10 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Follow-up: each country home page now shows its own Latest news card for the 2030 Commonwealth Games story. India, Canada, Malaysia, New Zealand, South Africa and Singapore open `/newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/<country-slug>/` with that country's headline. Australia and the root home stay on the default Australia story. Great Britain opens the England edition, because the site has one Great Britain home and Delhi 2010 listed the UK nations separately. Countries with no Delhi 2010 edition, including the United States and Ireland, fall back to the default story. The News tab uses the same mapping. Cache `archcal-cwghome1219`. `app.js` and `whatsnew.js` `?v=cwghome1219`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check India, Canada, New Zealand, Great Britain and USA home cards on the live site.
+- **Decisions:** Static `/countries/` pages have no Latest news card, so they were left unchanged. Scotland, Wales, Northern Ireland, Isle of Man and Jersey have editions but no separate country home on this site.
+
+— [Grok Bot]
+
 ## 2026-12-19 08:20 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
