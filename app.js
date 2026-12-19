@@ -710,9 +710,9 @@ function appVideoBox(){
 // Latest news: one-line cards linking to newsletter issues (static pages under /newsletter/), newest first. Update NEWS when a new issue goes up.
 // where: which home pages show the card (AUS = Australian home, otherwise the country's home page by code).
 // current: home Latest news cards, on the Australian home and every other country home, show only this batch.
-// Each new batch replaces the previous one. Set current:true on the new articles and take it off the old ones.
 // The Newsletter list (/newsletter/) and the News tab still list every issue. Do not delete an old article.
 const NEWS = [
+  {url: 'newsletter/archery-australia-2027-national-squads/', date: 'Sat 19 Dec 2026', title: 'Archery Australia names its 2027 National Squads, including a new Paralympic Development Squad', where: ['AUS'], current: true, plain: true},
   {url: 'newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/', date: 'Sat 19 Dec 2026', title: 'Archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032', where: ['AUS', 'IND', 'CAN', 'MAS', 'NZL', 'RSA', 'SGP', 'GBR'], current: true},
   {url: 'newsletter/australia-asia-cup-hangzhou-compound-gold-2026/', date: 'Tue 15 Dec 2026', title: 'Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup', where: ['AUS']},
   {url: 'newsletter/rio-indoor-250-2026-results/', date: 'Wed 9 Dec 2026', title: 'Rio Indoor 250: D\u2019Almeida wins on home turf as Brazil sweeps the recurve women\u2019s podium', where: ['AUS']},
@@ -811,7 +811,7 @@ function newsCard(code){
   if (!items.length) return '';
   const cards = items.map(n => `<a class="news-card nc-main" href="${esc(n.url)}" data-gc="home-card/newsletter" data-gc-t="Latest news card (home)"><span class="nc-tag">Latest news</span><span class="nc-t">${esc(n.title)}</span><span class="nc-go" aria-hidden="true">&rarr;</span></a>`).join('');
   const links = items.map(n => `<a class="news-drop-link" href="${esc(n.url)}" data-gc="home-card/newsletter" data-gc-t="Latest news card (home)"><span class="news-drop-t">${esc(n.title)}</span></a>`).join('');
-  return `${cards}<details class="news-drop"><summary class="news-drop-sum"><span class="news-drop-label">Latest news (${items.length})</span><span class="news-drop-peek">${esc(items[0].title)}</span><span class="news-drop-chev" aria-hidden="true"></span></summary><div class="news-drop-list">${links}</div></details>`;
+  return `<div class="news-cards${items.length > 1 ? ' news-cards-2' : ''}">${cards}</div><details class="news-drop"><summary class="news-drop-sum"><span class="news-drop-label">Latest news (${items.length})</span><span class="news-drop-peek">${esc(items[0].title)}</span><span class="news-drop-chev" aria-hidden="true"></span></summary><div class="news-drop-list">${links}</div></details>`;
 }
 /* Help panel "What is Archery Calendars?" text: names the country the visitor is viewing (country home / international page), else their home country.
    Organisations are only ones the site really lists for that country (from data/intl.json sources); countries with none listed get the plain country line. Australia keeps its own text (in help.js). */

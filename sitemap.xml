@@ -22,6 +22,12 @@
     <image:image><image:loc>https://archerycalendars.com/img/newsletter-archery-range-galston-gorge-2022.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://archerycalendars.com/newsletter/archery-australia-2027-national-squads/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://archerycalendars.com/newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
