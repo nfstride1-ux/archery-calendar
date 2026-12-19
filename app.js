@@ -91,7 +91,7 @@ function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add(
 
 async function boot(){
   $('#todayLbl').textContent = today().toLocaleDateString(LOC(), {weekday:'short', day:'numeric', month:'short'});
-  const [e, o, ph, cl] = await Promise.all([fetch('data/events.json').then(r => r.json()), fetch('data/organisations.json').then(r => r.json()), fetch('img/credits.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({})), fetch('data/clubs.json').then(r => r.json()).catch(() => ({clubs: []})), fetch('data/club_logos.json').then(r => r.json()).then(j => { LOGO = j.logos || {}; }).catch(() => {}), fetch('data/intl_countries.json').then(r => r.json()).then(j => { ICTRY = j; }).catch(() => {}), fetch('data/results.json').then(r => r.json()).then(j => { RES = j.results || {}; CSHOOT = j.club_shoots || {}; }).catch(() => {})]);
+  const [e, o, ph, cl] = await Promise.all([fetch('data/events.json').then(r => r.json()), fetch('data/organisations.json').then(r => r.json()), fetch('img/credits.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({})), fetch('data/clubs.json').then(r => r.json()).catch(() => ({clubs: []})), fetch('data/club_logos.json').then(r => r.json()).then(j => { LOGO = j.logos || {}; }).catch(() => {}), fetch('data/intl_countries.json').then(r => r.json()).then(j => { ICTRY = j; }).catch(() => {}), fetch('data/results.json').then(r => r.json()).then(j => { RES = j.results || {}; CSHOOT = j.club_shoots || {}; }).catch(() => {}), fetch('data/news-events.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { NEWS_EVENTS = j.stories || []; }).catch(() => { NEWS_EVENTS = []; })]);
   CLUBS = cl.clubs || []; CLUBS.forEach(c => CLUB[c.id] = c);
   PH = ph; SCOPE = e.scope || 'WORLD';
   migrateSettings();
@@ -152,6 +152,7 @@ function migrateSettings(){
 const inGrp = (x, g) => x.org_group === g || (x.also_groups || []).includes(g);   // events open to several bodies (e.g. BOM 3D: AWA + AA + TAA)
 function visible(x, anyState){
   if (x && x._ownerOnly) return false;   // owner-only nights stay off Find events even if a saved id matches
+  if (x && x.historical) return true;   // historical listings stay findable even when they sit outside the usual organisation groups
   if (S.saved[x.id]) return true;
   if (AUS()) return (S.groups.some(g => inGrp(x, g)) || x.org_group === 'venue') && (anyState || !S.states.length || !x.state_code || S.states.includes(x.state_code));
   if (S.world && x.world_level) return true;
@@ -244,6 +245,14 @@ const typeSel = (cur, counts) => `<div class="typesel" role="group" aria-label="
 const typeCounts = list => list.reduce((c, x) => (c[catOf(x)] = (c[catOf(x)] || 0) + 1, c['']++, c), {'': 0});
 const tagHtml = t => `<span class="tag">${THEMES[t][0]} ${THEMES[t][1]}</span>`;
 const isPast = x => x.end_date && daysTo(x.end_date) < 0;
+const isHist = x => !!(x && x.historical);
+let NEWS_EVENTS = [];
+const newsForEvent = id => (NEWS_EVENTS || []).filter(s => (s.event_ids || []).includes(id));
+function eventNewsHtml(id){
+  const stories = newsForEvent(id);
+  if (!stories.length) return '';
+  return `<section class="panel nl-related" id="eventNews"><h2 class="sec">Related news</h2>${stories.map(s => `<p><a href="${esc(s.url)}">${esc(s.title)}</a>${s.date ? `<br><span class="note">${esc(s.date)}</span>` : ''}</p>`).join('')}</section>`;
+}
 function dateBox(x){
   if (x.book_anytime) return `<div class="date tbc any" aria-label="Book any time">Book<br>any time</div>`;
   if (!x.start_date) return `<div class="date tbc" aria-label="Dates to be confirmed">Dates<br>TBC</div>`;
@@ -283,7 +292,8 @@ function badges(x, onCard){
   if (x.members_only) b.push(`<span class="b members">👥 Club members only</span>`);
   else if (x.also_groups && x.also_groups.length) b.push(`<span class="b open-to">✅ Open to ${esc([x.org_group, ...x.also_groups].filter(g => g === 'aa' || g === 'taa').map(g => g.toUpperCase()).join(' & '))} members</span>`);
   if (x.series_part) b.push(`<span class="b series">${esc(x.series_part)}</span>`);
-  if (isPast(x)) b.push(`<span class="b past">◷ Finished</span>`); else if (!x.cancelled && !onHold(x)) { const c = cdBadge(x, !onCard); if (c) b.unshift(c); }
+  if (isHist(x)) b.push(`<span class="b past">Historical</span>`);
+  else if (isPast(x)) b.push(`<span class="b past">◷ Finished</span>`); else if (!x.cancelled && !onHold(x)) { const c = cdBadge(x, !onCard); if (c) b.unshift(c); }
   const st = ST(x.id);
   if (!onCard) {
     if (st === 'paid') b.push(`<span class="b paid">✓ Entered · $ Paid${en.amount ? ' ' + esc(en.currency || '') + ' ' + esc(en.amount) : ''}</span>`);
@@ -703,7 +713,8 @@ function appVideoBox(){
 // Each new batch replaces the previous one. Set current:true on the new articles and take it off the old ones.
 // The Newsletter list (/newsletter/) and the News tab still list every issue. Do not delete an old article.
 const NEWS = [
-  {url: 'newsletter/australia-asia-cup-hangzhou-compound-gold-2026/', date: 'Tue 15 Dec 2026', title: 'Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup', where: ['AUS'], current: true},
+  {url: 'newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/', date: 'Sat 19 Dec 2026', title: 'Archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032', where: ['AUS', 'IND', 'CAN', 'MAS', 'NZL', 'RSA', 'SGP', 'GBR'], current: true},
+  {url: 'newsletter/australia-asia-cup-hangzhou-compound-gold-2026/', date: 'Tue 15 Dec 2026', title: 'Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup', where: ['AUS']},
   {url: 'newsletter/rio-indoor-250-2026-results/', date: 'Wed 9 Dec 2026', title: 'Rio Indoor 250: D\u2019Almeida wins on home turf as Brazil sweeps the recurve women\u2019s podium', where: ['AUS']},
   {url: 'newsletter/oliver-hicks-barebow-indoor-world-record-2026/', date: 'Wed 9 Dec 2026', title: 'Hicks breaks the indoor barebow world record with 578', where: ['AUS'], plain: true},
   {url: 'newsletter/rio-indoor-250-2026/', date: 'Tue 1 Dec 2026', title: 'Rio Indoor 250: the Indoor World Series heads to Barra Olympic Park this weekend', where: ['AUS', 'BRA', 'USA', 'DEN', 'COL', 'GBR', 'MEX']},
@@ -923,7 +934,7 @@ const matchQ = (x, Q) => (!Q.games || nameHasGames(x)) && (!Q.states.length || Q
   w === 'fita' ? !NOT_FITA.test(discTxt(x)) && wordHit(w, hay(x))
   : DISC_Q[w] && x.discipline ? DISC_Q[w].test(discTxt(x))
   : wordHit(w, hay(x)));
-let BF = {day:'', q:'', disc:'', cat:'', ost:'', scope:'all', state:'', club:'', clubId:'', mc:false, past:false, hideClash:false, limit:60};
+let BF = {day:'', q:'', disc:'', cat:'', ost:'', scope:'all', state:'', club:'', clubId:'', mc:false, past:false, hist:false, hideClash:false, limit:60};
 /* Disciplines listed on an event: 'Field, Target, 3D' -> [Field, Target, 3D]; 'Target (outdoor, 720)' -> [Target]; 'Target / Para' -> [Target, Para]. */
 const discsOf = x => [...new Set(String(x.discipline || '').replace(/\([^)]*\)/g, ' ').split(/[,/]/).map(t => t.trim().split(/\s+/)[0]).filter(Boolean))];
 function vBrowse(){
@@ -977,7 +988,11 @@ function vBrowse(){
   const myD = myDated(), nClash = myD.length ? list.filter(x => !BF.past && !S.saved[x.id] && !S.entries[x.id] && clashes(x, myD).length).length : 0;
   if (BF.hideClash && myD.length) list = list.filter(x => S.saved[x.id] || S.entries[x.id] || !clashes(x, myD).length);
   let showPastNote = false;
-  if (!BF.past) { const up = list.filter(x => !isPast(x)); if (!up.length && Q && list.length) showPastNote = true; else list = up; }
+  if (BF.hist) list = list.filter(x => isHist(x));
+  else {
+    if (!Q) list = list.filter(x => !isHist(x));
+    if (!BF.past) { const up = list.filter(x => !isPast(x) || (Q && isHist(x))); if (!up.length && Q && list.length) showPastNote = true; else list = up; }
+  }
   const sk = x => x.book_anytime ? '9999-99' : x.start_date || '9999';
   const champQ = !!(Q && champQuery(Q.words));
   list.sort((a, b) => byChampThenDate(champQ, a, b, sk));
@@ -1002,7 +1017,9 @@ function vBrowse(){
       <label for="ost" class="sr">Organisation status</label><select id="ost" aria-label="Organisation status"><option value="">All – any status</option>${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${BF.ost === k ? 'selected' : ''}>${v[0]} ${v[2]}</option>`).join('')}</select>
       <label for="disc" class="sr">Discipline</label><select id="disc" aria-label="Discipline"><option value="">All disciplines</option>${discs.map(d => `<option ${BF.disc === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
       <div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Show finished</label>
+      <label class="chk"><input type="checkbox" id="hist" ${BF.hist ? 'checked' : ''}> Show historical</label>
       ${myD.length ? `<label class="chk hide-clash"><input type="checkbox" id="hideClash" ${BF.hideClash ? 'checked' : ''}> ⚠️ Hide clashes with my events${BF.hideClash ? '' : ` (${nClash})`}</label>` : ''}</div>
+      <p class="note"><a href="#/historical">Historical events</a> such as Brisbane 1982 and Delhi 2010 Commonwealth Games archery stay off the upcoming calendar.</p>
       ${showPastNote ? `<p class="note" id="pastNote">◷ No upcoming events match – showing finished events.</p>` : ''}
       ${BF.clubId && CLUB[BF.clubId] ? `<p class="club-filter"><button type="button" class="chip" id="clubChipX" aria-pressed="true" aria-label="Remove club filter ${esc(CLUB[BF.clubId].name)}">Club: ${esc(CLUB[BF.clubId].name)} ✕</button></p>` : ''}
       ${active.length && total ? `<p class="note" id="activeF">Filtered by: ${active.join(' · ')}</p><button type="button" class="btn gold f-back" id="clearF2">← Back to all events</button>` : ''}
@@ -1032,6 +1049,7 @@ function bindBrowse(){
   bindClubDrop(BF);
   $('#ost').onchange = e => { BF.ost = e.target.value; render(); };
   $('#past').onchange = e => { BF.past = e.target.checked; render(); };
+  const hist = $('#hist'); if (hist) hist.onchange = e => { BF.hist = e.target.checked; if (BF.hist) BF.past = true; render(); };
   const hc = $('#hideClash'); if (hc) hc.onchange = e => { BF.hideClash = e.target.checked; render(); };
   bindMcal();
 }
@@ -1258,6 +1276,8 @@ function vShoot(id){
     ${clashBox(x)}
     ${x.id === LS.id && lsState() === 'over' ? `<section class="panel" id="replayBox"><h2 class="sec">Finals replay</h2><p class="note">Watch the replay of the finals, streamed from Hobart on Sat 24 Oct 2026.</p><a class="btn gold block" href="${LS.watch}" data-gc="watch-replay/${esc(LS.id)}" data-gc-t="${esc(LS.replay)}" target="_blank" rel="noopener">▶ Watch the replay</a></section>` : ''}
     ${rankingNote(x)}
+    ${eventNewsHtml(x.id)}
+    ${x.historical ? `<div class="warn" id="histNote"><b>Historical event.</b> This listing is kept for reference and does not appear on the upcoming calendar.</div>` : ''}
     ${resultsBox(x)}
     ${typeof selfBox === 'function' ? selfBox(x) : ''}
     ${flyerCard(x)}
@@ -3015,7 +3035,7 @@ function gcSearch(q){
 /* ---------- International: a SEPARATE find-shoots page per country (#/intl/USA). USA only for now.
    Loaded on demand from data/intl.json and never mixed into the Australian Find events, My events or Calendars. ---------- */
 let ICTRY = {countries: []}, INTL = null, INTLP = null;
-let IF = {code: '', q: '', disc: '', org: '', st: '', past: false, limit: 60};
+let IF = {code: '', q: '', disc: '', org: '', st: '', past: false, hist: false, limit: 60};
 const flag = iso => iso && /^[A-Z]{2}$/.test(iso) ? String.fromCodePoint(...[...iso].map(c => 0x1F1A5 + c.charCodeAt(0))) : '🌐';
 /* Events pushed by overseas organiser API keys (club-events, key country not AU) join intl.json on that country's page. */
 const API_INTL = [];
@@ -3567,7 +3587,7 @@ function vIntl(arg, find){
   head = head.replace(/<\/section>\s*$/, m => spHero(world ? 'world_intl' : String(iIso(code) || code).toLowerCase() + '_intl', 'intl') + m).replace(/(<\/h1>(?:<p>[\s\S]*?<\/p>)?)/, `$1<p class="intl-add"><a class="btn gold sm" id="iAdd" href="#/submit?country=${usa ? 'US' : 'OTHER'}">➕ Add your club's event</a> <span>Clubs add their own events (free account) – we check every event before it goes live.</span></p>${hcred}`);
   if (!INTL) { loadIntl().then(() => { if (/^#\/(intl|browse)/.test(location.hash || '')) { const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); return `${head}<div class="wrap"><p class="note" id="icount">Loading events…</p></div>`; }
   const all = INTL.events.filter(x => world ? (x.country_code !== 'USA' && x.world_page !== false) || x.world_major : x.country_code === code);
-  let list = all.filter(x => IF.past || !iPast(x));
+  let list = all.filter(x => IF.hist ? isHist(x) : ((IF.q.trim() || !isHist(x)) && (IF.past || IF.q.trim() || !iPast(x))));
   if (world && IF.ctry) list = list.filter(x => x.country_code === IF.ctry);
   if (world && IF.major) list = list.filter(x => x.world_major);
   const nSem = all.filter(x => x.category === 'seminar' && (IF.past || !iPast(x))).length;
@@ -3617,7 +3637,8 @@ function vIntl(arg, find){
       ${world ? `<label for="ictr2" class="sr">Country</label><select id="ictr2" aria-label="Country"><option value="">All countries</option>${wctr.map(c => `<option value="${c}" ${IF.ctry === c ? 'selected' : ''}>${flag(iIso(c))} ${esc(iName(c))}</option>`).join('')}</select>` : ''}
       ${usa ? `<label for="ist" class="sr">State</label><select id="ist" aria-label="US state"><option value="">All states</option>${sts.map(c => `<option value="${c}" ${IF.st === c ? 'selected' : ''}>${esc(US_ST[c])} (${c})</option>`).join('')}</select>` : ''}
       <label for="idisc" class="sr">Discipline</label><select id="idisc" aria-label="Discipline"><option value="">All disciplines</option>${IDISC.map(([d]) => `<option ${IF.disc === d ? 'selected' : ''}>${d}</option>`).join('')}</select>
-      <div class="filter-checks">${world ? `<label class="chk"><input type="checkbox" id="imajor" ${IF.major ? 'checked' : ''}> 🏆 World majors only</label>` : ''}<label class="chk"><input type="checkbox" id="ipast" ${IF.past ? 'checked' : ''}> Include finished</label></div></div>
+      <div class="filter-checks">${world ? `<label class="chk"><input type="checkbox" id="imajor" ${IF.major ? 'checked' : ''}> 🏆 World majors only</label>` : ''}<label class="chk"><input type="checkbox" id="ipast" ${IF.past ? 'checked' : ''}> Include finished</label><label class="chk"><input type="checkbox" id="ihist" ${IF.hist ? 'checked' : ''}> Show historical</label></div>
+      <p class="note"><a href="#/historical">Historical events</a></p></div>
     ${nSem ? `<div class="chips" role="group" aria-label="Type of event"><button class="chip" data-icat="" aria-pressed="${!IF.cat}">All</button><button class="chip" data-icat="shoots" aria-pressed="${IF.cat === 'shoots'}">🏹 Events</button><button class="chip" data-icat="seminar" aria-pressed="${IF.cat === 'seminar'}">🎤 Seminars &amp; workshops <small>${nSem}</small></button></div>` : ''}
     ${first ? '' : cnt}</div>
     ${first ? '' : res}</section>
@@ -3627,7 +3648,7 @@ function vIntl(arg, find){
     ${code === 'NZL' ? `<p class="note nz-src">Sources: <a href="https://archeryosa.com/events" target="_blank" rel="noopener">ArcheryOSA ↗</a> (the entry system Archery NZ clubs use), the <a href="https://sites.google.com/view/nz-field-archery-association/events-calendar" target="_blank" rel="noopener">NZ Field Archery Association calendar ↗</a> and <a href="https://nzbowhunters.nz/" target="_blank" rel="noopener">NZ Bowhunters Society ↗</a>, checked 13 Oct 2026. Archery NZ's 2027 national championships aren't published yet. Fees are in NZ dollars.</p>` : ''}
     ${code === 'CAN' ? `<p class="note ca-src">Sources: <a href="https://archerycanada.ca/events-results/" target="_blank" rel="noopener">Archery Canada's calendar ↗</a>, <a href="https://can.service.ianseo.net/General/CompetitionList.php?Year=2026" target="_blank" rel="noopener">Archery Canada's ianseo competition list ↗</a> (registered club events) and <a href="https://archerymanitoba.ca/events/" target="_blank" rel="noopener">Archery Manitoba ↗</a>, checked 13 Oct 2026. Other provincial associations had no upcoming events published online. Fees are in Canadian dollars; times are local.</p>` : ''}
     ${code === 'KOR' ? `<p class="note kr-src">Sources: <a href="https://www.archery.or.kr/competition/schedule" target="_blank" rel="noopener">Korea Archery Association schedule (대한양궁협회 대회일정) ↗</a> and the World Archery calendar, checked 10 Oct 2026. Names are as published in Korean with an English label. The Association's 2027 domestic schedule (Yecheon, Gwangju and the rest) isn't published yet, and no World Cup or Asia Cup stage is in Korea in 2026–27.</p>` : ''}
-    <p class="note">${code === 'DEN' ? "Entry details are on each event's Bueskydning Danmark page. Where World Archery's calendar shows different dates, the event page says so – check with the organiser." : !usa ? "Sources: the World Archery calendar (World Cup, World Championships and 3D events registered by each national federation), LA28 (Olympic and Paralympic schedules), World Masters Games 2027 Kansai, World Archery Europe's 2027 events and the IFAA tournament calendar. Outside the USA we list world majors, 3D events and IFAA / continental championships. Details not published yet are left blank or marked TBC, not guessed. Archery is not on the Glasgow 2026 Commonwealth Games programme and is not yet confirmed for 2030." : "Sources: USA Archery's 2027 calendar, the World Archery calendar, NASP (National Archery in the Schools Program, United States only) and each organiser's official site (NFAA, The Vegas Event, ASA, IBO, TAC, Straight Arrow Bowhunters, Lancaster Archery, and Pro Line Archery Lanes for its seminar). Details not published yet are left blank, not guessed."}</p></div>`;
+    <p class="note">${code === 'DEN' ? "Entry details are on each event's Bueskydning Danmark page. Where World Archery's calendar shows different dates, the event page says so – check with the organiser." : !usa ? "Sources: the World Archery calendar (World Cup, World Championships and 3D events registered by each national federation), LA28 (Olympic and Paralympic schedules), World Masters Games 2027 Kansai, World Archery Europe's 2027 events and the IFAA tournament calendar. Outside the USA we list world majors, 3D events and IFAA / continental championships. Details not published yet are left blank or marked TBC, not guessed. Archery is confirmed for the 2030 Commonwealth Games in Amdavad (Ahmedabad); the archery dates and venue are not yet published." : "Sources: USA Archery's 2027 calendar, the World Archery calendar, NASP (National Archery in the Schools Program, United States only) and each organiser's official site (NFAA, The Vegas Event, ASA, IBO, TAC, Straight Arrow Bowhunters, Lancaster Archery, and Pro Line Archery Lanes for its seminar). Details not published yet are left blank, not guessed."}</p></div>`;
 }
 function bindIntl(){
   const rer = sel => { const y = scrollY, was = !!$('#ifirst'); render(); scrollTo(0, y); const e = sel && $(sel); if (e) { e.focus({preventScroll: true}); if (e.type === 'search' || e.type === 'text') e.setSelectionRange(e.value.length, e.value.length); }
@@ -3639,6 +3660,7 @@ function bindIntl(){
   const c2 = $('#ictr2'); if (c2) c2.onchange = () => { IF.ctry = c2.value; IF.limit = 60; rer('#ictr2'); };
   const d = $('#idisc'); if (d) d.onchange = () => { IF.disc = d.value; rer('#idisc'); };
   const p = $('#ipast'); if (p) p.onchange = () => { IF.past = p.checked; rer('#ipast'); };
+  const ih = $('#ihist'); if (ih) ih.onchange = () => { IF.hist = ih.checked; if (IF.hist) IF.past = true; rer('#ihist'); };
   const mj = $('#imajor'); if (mj) mj.onchange = () => { IF.major = mj.checked; IF.limit = 60; rer('#imajor'); };
   document.querySelectorAll('[data-icat]').forEach(b => b.onclick = () => { IF.cat = b.dataset.icat; IF.limit = 60; rer(); });
   document.querySelectorAll('[data-iclub]').forEach(b => b.onclick = () => {
@@ -3669,8 +3691,20 @@ function vNotFound(kind, id){
 function bindNotFound(){ const f = $('#nfSearch'); if (!f) return; f.onsubmit = e => { e.preventDefault(); gsGo($('#nfq').value); }; }
 /* Friendly aliases for links people type or share. */
 const ROUTE_ALIAS = {find: '#/browse', events: '#/browse', international: '#/intl', world: '#/intl/world', 'my-events': '#/calendar', myevents: '#/calendar', 'whats-new': '#/whatsnew', newsletter: '#/news', updates: '#/whatsnew', nearme: '#/near', 'near-me': '#/near', nearby: '#/near', 'clubs-near-me': '#/near'};
-const KNOWN_PAGES = ['home', 'browse', 'shoot', 'calendar', 'entries', 'settings', 'advertise', 'credits', 'privacy', 'fans', 'account', 'admin', 'cards', 'fix', 'submit', 'calendars', 'club', 'clubs', 'contact', 'intl', 'import', 'whatsnew', 'near', 'search', 'news'];
+const KNOWN_PAGES = ['home', 'browse', 'shoot', 'calendar', 'entries', 'settings', 'advertise', 'credits', 'privacy', 'fans', 'account', 'admin', 'cards', 'fix', 'submit', 'calendars', 'club', 'clubs', 'contact', 'intl', 'import', 'whatsnew', 'near', 'search', 'news', 'historical'];
 try { history.scrollRestoration = 'manual'; } catch (e) {}
+function vHistorical(){
+  setTitle('Historical events');
+  if (!INTL) { loadIntl().then(() => { if ((location.hash || '').startsWith('#/historical')) render(); }).catch(() => {}); }
+  const pool = EV.concat(INTL ? INTL.events.filter(x => !EV.some(e => e.id === x.id)) : []).filter(isHist)
+    .sort((a, b) => (a.start_date || '') < (b.start_date || '') ? -1 : 1);
+  const rows = pool.map(x => `<li class="panel"><a href="#/shoot/${esc(encodeURIComponent(x.id))}"><b>${esc(x.name)}</b></a><br><span class="note">${esc(range(x))} · ${esc(x.location || '')}${x.country ? ' · ' + esc(x.country_name || x.country) : ''}</span><br><a href="/events/${esc(x.id)}/">Event page</a></li>`).join('');
+  return pageHead('Historical events', 'Past Commonwealth Games archery events kept for reference. They stay off the upcoming calendar.') +
+    `<div class="wrap narrow"><p class="note">Use Find events and tick Show historical, or open an event page below. Related news is on each event page.</p>` +
+    (INTL || pool.length ? `<ul class="nl-list">${rows || '<li class="panel">No historical events listed yet.</li>'}</ul>` : '<p class="loading">Loading events…</p>') +
+    `</div>`;
+}
+function bindHistorical(){}
 function route(){
   const h = location.hash || '#/home', last = route.last; route.last = h;
   // Keep a pre-saved calendar scroll if the hash change already jumped to the top.
@@ -3713,6 +3747,7 @@ function render(){
   else if (p === 'search' && typeof gsView === 'function') { const sq = HQ.get('q') || ''; v.innerHTML = gsView(sq); gsBind(sq); }
   else if (p === 'near' && typeof nmView === 'function') { v.innerHTML = nmView(); nmBind(); }
   else if (p === 'news') { v.innerHTML = vNews(arg); bindNews(arg); }
+  else if (p === 'historical') { v.innerHTML = vHistorical(); bindHistorical(); }
   else if (p === 'whatsnew' && typeof vWhatsNew === 'function') { v.innerHTML = vWhatsNew(); if (typeof bindWhatsNew === 'function') bindWhatsNew(v); }
   else if (p === 'home' && arg && iso3of(decodeURIComponent(arg)) && iso3of(decodeURIComponent(arg)) !== 'AUS') { const c = iso3of(decodeURIComponent(arg)); if (c === 'WORLD') { location.replace('#/intl/WORLD'); return; } v.innerHTML = vCountryHome(c); bindCountryHome(c); }
   else { const unknown = !!(p && !KNOWN_PAGES.includes(p) && h.startsWith('#/'));
