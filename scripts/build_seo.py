@@ -564,7 +564,8 @@ if not args.sample and 'hubs' in GROUPS:
         k, h, lm, _ = list_page('disc', f'/australia/{dk}/', t, f'{dn} archery events in Australia', f'for {dn} archery in Australia', de, [('Home', '/'), ('Australia', '/australia/'), (dn, None)])
         add(k, h, lm, 'discipline')
     for o in sorted(ORG_PAGES):
-        oe = [x for x in EVS if x.get('org_id') == o]; nm = ORG[o]['name']
+        OG = {'archery-australia': 'aa', 'archery-wa': 'awa', 'taa': 'taa', 'aba': 'aba'}.get(o)
+        oe = [x for x in EVS if x.get('org_id') == o or (OG and OG in (x.get('also_groups') or []))]; nm = ORG[o]['name']   # also_groups: events open to this body too (same rule as the app)
         t = {'aba': f'ABA Shoots {year_span([x for x in oe if not is_past(x)])}: ABA Calendar', 'archery-wa': f'Archery WA Calendar {year_span([x for x in oe if not is_past(x)])}'}.get(o, f'{nm} events and calendar {year_span([x for x in oe if not is_past(x)])}')
         site = ORG[o].get('website')
         ex = f'<p>Organiser website: <a href="{esc(site)}" rel="noopener" target="_blank">{esc(site)}</a></p>' if site else ''
