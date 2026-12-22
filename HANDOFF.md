@@ -4,6 +4,20 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-22 09:46 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Tuesday world events sweep. Pull request only, not merged (preview). Added three United States events to `data/intl.json`, checked 22 Dec 2026 against the organisers' pages. Nothing goes live without Nathe's OK.
+  - `nfaa-3d-challenge-2027` — NFAA 3D Challenge 2027, 8–10 Jan 2027, Indiana Convention Center, Indianapolis IN. National event / 3D challenge (not a world-level event). Separate from Rushmore Rumble 2027, which was not changed. Source: https://nfaausa.com/events/national-tournaments/nfaa-3d-challenge-2027
+  - `s3da-eastern-indoor-nationals-2027` — 2027 S3DA Eastern Indoor National Championship, 18–21 Feb 2027, Owensboro Convention Center, Owensboro, Kentucky. National indoor. Source: https://s3da.sport80.com/pub/e_locator/events/view/39734
+  - `s3da-western-indoor-nationals-2027` — 2027 S3DA Western Indoor National Championship, 5–7 Mar 2027, Easton Salt Lake City Archery Center, Salt Lake City, Utah. National indoor. Source: https://s3da.sport80.com/pub/e_locator/events/view/39735
+- **Not added:** 2027 Westman ASA 3D Winter Classic (already open PR #73), S3DA Indoor Open, S3DA Vegas Open, Canadian Regional Indoor Championships, and anything in Australia.
+- **Half done:** Not live. The pull request is preview only until Nathe says to merge.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+- **Decisions:** USA counts in `data/intl.json` and `data/intl_countries.json` went up by 3, the same way earlier curated events were counted. Map pins for Owensboro and the Easton Salt Lake center reuse coordinates already stored for those venues. The Indiana Convention Center pin was already on file for Rushmore Rumble's venue string, so no new pin was added there. No fees, times, or venues were added beyond the organisers' pages. No organiser email or phone. No test file was edited. Cache `archcal-world1222`.
+
+— [Grok Bot]
+
 ## 2026-12-19 15:25 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
