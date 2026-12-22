@@ -1,5 +1,7 @@
 /* What's new: plain-English release notes for Archery Calendars, newest first. Every item comes from a real commit (hashes listed). */
 window.CAL_WHATSNEW = [
+  {d: '2026-12-22', label: 'Tue 22 Dec 2026', items: [
+    ['Flyers for three 2027 championships', "The Archery Australia National Youth Championships (25–29 March 2027), the IFAA Asia Pacific Regional Field Archery Championships (6–10 July 2027, Renegade Bowmen) and the National Safari Championships (26–29 March 2027, Mount Clay Archers) now show their flyers. The Youth Championships flyer says registration is now open; entries close 16 February 2027.", ['this release']]]},
   {d: '2026-12-19', label: 'Sat 19 Dec 2026', items: [
     ['Archery Australia 2027 National Squads', 'A new newsletter is on the Newsletter page: Archery Australia names its 2027 National Squads, including a new Paralympic Development Squad. On the Australian home, Latest news shows this story beside the Commonwealth Games story. Other country homes still show only their Commonwealth Games card.', ['this release']],
     ['Country home pages show their own Commonwealth Games story', 'On a country home page, Latest news now opens that country\'s edition of the 2030 Commonwealth Games story when Delhi 2010 had a team from that country. Australia stays on the default story. Great Britain opens the England edition. Countries with no Delhi 2010 edition, such as the United States, still see the default story.', ['this release']],
