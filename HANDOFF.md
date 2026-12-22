@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-22 10:49 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Tuesday Facebook flyer check, 22 December 2026. Pull request only, preview, not merged. Attached three flyers from Facebook posts in the last 7 days to listings that were already on the calendar and had no flyer: Archery Australia National Youth Championships 2027 (`aa-2027-youth`), IFAA Asia Pacific Regional Field Archery Championships 2027 (`ifaa-aprfac-2027`), and National Safari Championships 2027 (`aba-2027-national-safari`). Each image is saved as `flyers/<name>.jpg` plus a 640px-wide `-sm.jpg`. Names, dates, venues and other listing details are unchanged, except the Youth Championships: `entry_close_date` is now 2027-02-16, the notes now say registrations are open (Archery Australia Facebook post, 16 December 2026) and that entries close 16 February 2027, and `org_status` is now `flyer` so the app badge no longer says "No flyer yet". `registration_url` is unchanged. Pages rebuilt with `scripts/build_seo.py`. What's new entry added. `whatsnew.js` `?v=fb1222`. No new events. The Archery WA 2027 Event Calendar events and the S3DA Eastern Target National Championship were not added.
+- **Half done:** Preview only. Not live until Nathe says so.
+- **Next:** Nathe reviews the pull request and the preview. Merge only on his explicit OK.
+- **Decisions:** Youth close date and the registrations-open note fit the existing `entry_close_date` and notes fields. The post links to the event page already stored as `source_url`, so `registration_url` stays the Archery Australia how-to-register page.
+
+— [Grok Bot]
+
 ## 2026-12-19 15:25 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
