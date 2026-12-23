@@ -41,12 +41,12 @@ for eid, date, night, shootup in want:
         chk(eid + ' shoot-up results', (x.get('results_url') or '').endswith('#lk-home'))
     else:
         chk(eid + ' results hash', (x.get('results_url') or '').endswith('#lk-results&n=' + str(night)))
-    chk(eid + ' has scoretool link', 'scoretool-demo' in (x.get('results_url') or ''))
+    chk(eid + ' has scoretool link', 'https://scoretool.archerycalendars.com/' in (x.get('results_url') or ''))
     page = os.path.join(ROOT, 'events', eid, 'index.html')
     chk(eid + ' page', os.path.isfile(page))
     if os.path.isfile(page):
         html = open(page, encoding='utf-8').read()
-        chk(eid + ' page scores button', 'Scores and ladder' in html and 'scoretool-demo' in html)
+        chk(eid + ' page scores button', 'Scores and ladder' in html and 'https://scoretool.archerycalendars.com/' in html)
 
 blob = json.dumps([byid[e] for e, *_ in want if e in byid]) + ''.join(
     open(os.path.join(ROOT, 'events', e, 'index.html'), encoding='utf-8').read()

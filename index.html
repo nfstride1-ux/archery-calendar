@@ -28,7 +28,7 @@
 <link rel="preload" href="fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Archery Cal">
-<link rel="stylesheet" href="styles.css?v=squads1219">
+<link rel="stylesheet" href="styles.css?v=stlink1223">
 <!-- Microsoft Clarity (session replays and heatmaps; masking set to Strict in the Clarity dashboard). Loads async and never blocks the page. -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -59,6 +59,7 @@
     <a href="#/admin" id="navAdmin" class="acct-btn adm-btn" hidden aria-label="Admin">🛡<span class="pl"> Admin</span><span class="adm-badge" id="navAdmBadge" hidden></span></a>
     <a href="#/account" id="navAcct" class="acct-btn" hidden>Sign in</a>
     <a href="#/submit" id="navAdd" class="acct-btn add-btn" aria-label="Add event"><span aria-hidden="true">+</span><span class="pl"> Add event</span></a>
+    <a href="https://scoretool.archerycalendars.com/" id="navScoreTool" class="acct-btn st-btn" target="_blank" rel="noopener" aria-label="ScoreTool">ScoreTool</a>
     <a href="#/calendar" id="navMyEv" class="acct-btn myev-btn" aria-label="My events">★ My events</a>
     <button type="button" id="ctrySw" class="acct-btn ctry-sw" aria-haspopup="menu" aria-expanded="false" aria-label="Change country"><span aria-hidden="true">🇦🇺</span><span class="pl"> Australia</span> ▾</button>
     <span class="today" id="todayLbl"></span>
@@ -84,7 +85,7 @@
         </div>
       </nav>
       <div class="foot-support"><p>Archery Calendars is free. Chip in to keep it running.</p><a class="support-btn" href="https://paypal.me/ArcheryCalendar" target="_blank" rel="noopener">♥ Support the site</a> <a class="support-btn ad-foot" href="#/advertise">📣 Advertise with us</a></div></div>
-    <div><h3>Explore</h3><a href="#/browse">Find events</a><a href="https://nfstride1-ux.github.io/scoretool-demo/" target="_blank" rel="noopener" id="footStPlans">ScoreTool</a><a href="#/near">Clubs near me</a><a href="#/whatsnew">What’s new</a><a href="newsletter/">Newsletter</a><a href="#/calendars/aba">ABA calendar</a><a href="#/calendars/aa">Archery Australia calendar</a><a href="#/calendars/awa">Archery WA calendar</a><a href="#/calendars/taa">TAA calendar</a><a href="#/settings/clubs">Clubs: pick your clubs</a><a href="#/fans">Fans: photo wall</a><a href="#/calendar">My events</a><a href="#/entries">Entries &amp; payments</a><a href="#/settings">Settings &amp; reminders</a></div>
+    <div><h3>Explore</h3><a href="#/browse">Find events</a><a href="https://scoretool.archerycalendars.com/" target="_blank" rel="noopener" id="footStPlans">ScoreTool</a><a href="#/near">Clubs near me</a><a href="#/whatsnew">What’s new</a><a href="newsletter/">Newsletter</a><a href="#/calendars/aba">ABA calendar</a><a href="#/calendars/aa">Archery Australia calendar</a><a href="#/calendars/awa">Archery WA calendar</a><a href="#/calendars/taa">TAA calendar</a><a href="#/settings/clubs">Clubs: pick your clubs</a><a href="#/fans">Fans: photo wall</a><a href="#/calendar">My events</a><a href="#/entries">Entries &amp; payments</a><a href="#/settings">Settings &amp; reminders</a></div>
     <div><h3>Business</h3><a href="#/advertise">Advertise with us</a><a href="#/submit">Clubs: submit an event / send us your flyer</a><a href="contact/">Clubs: send a message or your club logo</a><a href="mailto:nfshold@gmail.com?subject=Archery%20Calendars%20API%20access%20request&amp;body=Name%3A%20%0AOrganisation%3A%20%0ACountry%3A%20%0AWebsite%3A%20%0AEvents%20you%E2%80%99d%20add%3A%20%0A">API access request</a><a href="#/credits">Photo credits</a><a href="#/privacy">Privacy &amp; disclaimer</a><a href="mailto:nfshold@gmail.com">nfshold@gmail.com</a><span class="foot-co">NFS Strategic Holdings</span></div>
   </div>
   <div class="wrap foot-small"><b>Dates come from organisers' public calendars; always check with the organiser.</b> <span id="footUpdated"></span> <span id="footStore">Your saved events and entries stay in your browser on this device</span> (<a href="#/privacy">privacy</a>). <a href="#/credits">Photo credits</a>. <a href="#/whatsnew">What’s new</a>. <a class="foot-charity" href="https://www.mcgrathfoundation.com.au/give/donate/" target="_blank" rel="noopener">Support the McGrath Foundation</a></div>
@@ -104,9 +105,9 @@ mark();addEventListener('hashchange',soon);new MutationObserver(soon).observe(do
 <script src="sync.js?v=ctryhome1022" defer></script>
 <script src="searchbox.js?v=search1114" defer></script>
 <script src="line-times.js?v=closed1205" defer></script>
-<script src="app.js?v=squads1219" defer></script>
+<script src="app.js?v=stlink1223" defer></script>
 <script src="selfscore.js?v=closed1205" defer></script>
-<script src="scoretool.js?v=sthome1201" defer></script>
+<script src="scoretool.js?v=stlink1223" defer></script>
 <script src="nearme.js?v=lk1113" defer></script>
 <script src="gsearch.js?v=search1114" defer></script>
 <script src="bulk.js?v=cj1106" defer></script>
