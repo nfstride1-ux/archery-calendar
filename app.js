@@ -847,7 +847,7 @@ function vHome(){
   <section class="hero" style="--img:url('${esc(h.file)}');--pos:${esc(h.pos || 'center 35%')}"><div class="wrap hero-grid">
     <div class="hero-copy"><p class="kicker">Field · 3D · Target · Indoor</p><h1>Every archery event.<br><span>One calendar.</span></h1>
       <p class="lead">${AUS() ? 'Find archery events across Australia – Archery Australia, ABA and Archery WA.' : 'Find events across WA, Australia and the world.'} Save them, get reminders before entries close, and keep track of what you've paid.</p>
-      <form class="hero-search" id="heroSearch" role="search"><input type="search" id="hq" placeholder="Search an event, club or town…" aria-label="Search events"><button class="btn gold" type="submit">Find events</button></form><p class="hero-near"><a class="nm-hero-btn" href="#/near"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Find clubs near me</a></p></div>
+      <form class="hero-search" id="heroSearch" role="search"><input type="search" id="hq" placeholder="Try “March Japan”, “Denmark in July”, or a club/town…" aria-label="Search events"><button class="btn gold" type="submit">Find events</button></form><p class="hero-near"><a class="nm-hero-btn" href="#/near"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Find clubs near me</a></p></div>
     ${next ? `<a class="next-card" href="#/shoot/${esc(next.id)}"><span class="kicker">Your next event</span>${bigCd(next)}
       <span class="nm">${esc(next.name)}</span><span>${esc(range(next))}</span><span class="st">${ST_TXT[ST(next.id)]}</span></a>` : ''}
   </div>${credit('mixed')}${spHero('', 'home')}</section>
@@ -965,6 +965,17 @@ const matchQ = (x, Q) => (!Q.games || nameHasGames(x)) && (!Q.states.length || Q
 let BF = {day:'', q:'', disc:'', cat:'', ost:'', scope:'all', state:'', club:'', clubId:'', mc:false, past:false, hist:false, hideClash:false, limit:60};
 /* Disciplines listed on an event: 'Field, Target, 3D' -> [Field, Target, 3D]; 'Target (outdoor, 720)' -> [Target]; 'Target / Para' -> [Target, Para]. */
 const discsOf = x => [...new Set(String(x.discipline || '').replace(/\([^)]*\)/g, ' ').split(/[,/]/).map(t => t.trim().split(/\s+/)[0]).filter(Boolean))];
+/* Banner above Find events results for a natural-language search: what was understood, with one-tap clear. */
+function smartBrowseBanner(P, relaxed, total){
+  const chips = (P.chips || []).map(c => `<span class="chip ss-chip">${esc(c)}</span>`).join('');
+  let h = `<div class="ss-understood" id="ssUnderstood"><span class="ss-label">Showing</span> ${chips || '<span class="chip ss-chip">Upcoming</span>'} <button type="button" class="chip ss-clear" id="ssClear" aria-label="Clear this search">✕ Clear</button></div>`;
+  if (relaxed) {
+    const place = P.places.map(p => p.label).join(', ');
+    const what = [place ? 'in ' + place : '', P.dateLabel ? (place ? 'for ' : 'in ') + P.dateLabel : ''].filter(Boolean).join(' ');
+    h += `<p class="note" id="ssRelaxed">No events listed ${esc(what || 'for that search')}${P.keywords.length ? ' matching “' + esc(P.keywords.join(' ')) + '”' : ''}. ${total ? `Showing ${total} other ${esc(place ? place + ' ' : '')}event${total === 1 ? '' : 's'} instead.` : ''}</p>`;
+  }
+  return h;
+}
 function vBrowse(){
   setTitle('Find events');
   // Club events have their own calendar (owner 10 Nov 2026). The Club events pill opens it; this page stays the main calendar.
@@ -976,7 +987,8 @@ function vBrowse(){
   if (AUS() && grp && !GROUPS.some(g => g[0] === grp)) BF.scope = 'all';
   // A chip always wins over Settings: ABA chip = every ABA event (only the page's own state filter applies).
   // Picking a state on this page overrides 'My states' from Settings.
-  const Q = BF.q ? parseQuery(BF.q) : null, qState = !!(Q && Q.states.length);
+  const SP = BF.q && typeof parseSmartSearch === 'function' ? parseSmartSearch(BF.q) : null, SM = !!(SP && SP.smart && !SP.nearMe);
+  const Q = BF.q ? parseQuery(SM ? SP.keywordQuery : BF.q) : null, qState = !!(Q && Q.states.length);
   // A state named in the search (e.g. 'target sa') also overrides 'My states' from Settings.
   const vis = grp ? EV.filter(x => inGrp(x, grp)) : Q ? EV.slice() : EV.filter(x => visible(x, !!BF.state || qState));   // a typed search looks at every event, whatever Settings hide
   const scopes = AUS() ? [['all','All Australia'], ...GROUPS.filter(g => g[0] !== 'awa').map(g => ['g:' + g[0], {aa:'Archery Australia', aba:'ABA', taa:'TAA'}[g[0]]])] : [['all','All'], ['world','🌐 World'], ...S.countries.map(c => [c, CMAP[c] || c]), ...S.orgs.map(o => [o, (ORGS.find(x => x.id === o) || {}).name?.replace(/\s*\(.*\)/,'') || o])];
@@ -1013,6 +1025,17 @@ function vBrowse(){
       if (BF.ost) ix = ix.filter(x => x.org_status === BF.ost);
       list = list.concat(ix); }
   }
+  let smartRelaxed = false;
+  if (SM) {
+    list = smartFilter(list, SP);
+    if (!list.some(x => !(x._intl ? iPast(x) : isPast(x))) && (SP.codes || SP.ranges.length)) {
+      let alt = vis.filter(x => !x._ownerOnly);
+      if (Q) alt = alt.filter(x => matchQ(x, Q));
+      if (INTL) { const have = new Set(alt.map(x => x.id)); alt = alt.concat(INTL.events.filter(x => !x._ownerOnly && !have.has(x.id) && (!Q || matchQ(x, Q)))); }
+      alt = SP.codes ? smartPlaceOnly(alt, SP) : alt;
+      if (alt.length) { list = alt; smartRelaxed = true; }
+    }
+  }
   const myD = myDated(), nClash = myD.length ? list.filter(x => !BF.past && !S.saved[x.id] && !S.entries[x.id] && clashes(x, myD).length).length : 0;
   if (BF.hideClash && myD.length) list = list.filter(x => S.saved[x.id] || S.entries[x.id] || !clashes(x, myD).length);
   let showPastNote = false;
@@ -1040,8 +1063,8 @@ function vBrowse(){
   const stHtml = AUS() ? `<section class="panel i-sts" aria-labelledby="fstH"><h2 class="sec-h" id="fstH">State</h2><p class="note">Western Australia includes Archery WA. Archery WA is the state body, so it is not listed with the organisations.</p>${stateChips('State', stOpts, BF.state, 'All states')}</section>` : '';
   return `${head}<div class="wrap find-flow">${clubNotice()}${orgHtml}${typeSel(BF.cat, tc)}${BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}${stHtml}
     <section class="panel i-cal" id="findCal" aria-labelledby="fcalH"><h2 class="sec-h" id="fcalH">Calendar</h2>
-    <div class="browse"><div class="filters"><input type="search" id="q" placeholder="Search event, club, town…" value="${esc(BF.q)}" aria-label="Search events" enterkeyhint="search">
-      ${Q ? `<p class="qcount" id="qCount" aria-live="polite">${total ? `${total} event${total !== 1 ? 's' : ''} match “${esc(BF.q.trim())}”` : `No events match “${esc(BF.q.trim())}”.`} <a href="#/search?q=${esc(encodeURIComponent(BF.q.trim()))}" class="gs-all">Search every country, club and organisation →</a></p>` : ''}
+    <div class="browse"><div class="filters"><input type="search" id="q" placeholder="Try “March Japan”, “Denmark in July”, or a club/town…" value="${esc(BF.q)}" aria-label="Search events" enterkeyhint="search">
+      ${SM ? smartBrowseBanner(SP, smartRelaxed, total) : ''}${Q ? `<p class="qcount" id="qCount" aria-live="polite">${total ? `${total} event${total !== 1 ? 's' : ''} match “${esc(BF.q.trim())}”` : `No events match “${esc(BF.q.trim())}”.`} <a href="#/search?q=${esc(encodeURIComponent(BF.q.trim()))}" class="gs-all">Search every country, club and organisation →</a></p>` : ''}
       <label for="ost" class="sr">Organisation status</label><select id="ost" aria-label="Organisation status"><option value="">All – any status</option>${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${BF.ost === k ? 'selected' : ''}>${v[0]} ${v[2]}</option>`).join('')}</select>
       <label for="disc" class="sr">Discipline</label><select id="disc" aria-label="Discipline"><option value="">All disciplines</option>${discs.map(d => `<option ${BF.disc === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
       <div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Show finished</label>
@@ -1061,6 +1084,7 @@ function vBrowse(){
 function bindBrowse(){
   const toCal = () => { const r = $('#findCal'); if (r) r.scrollIntoView({block: 'start', behavior: 'smooth'}); };
   const q = $('#q'); q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(bindBrowse.t); BF.q = q.value; render(); const n = $('#q'); if (n) n.blur(); toCal(); } };
+  const ssc = $('#ssClear'); if (ssc) ssc.onclick = () => { BF.q = ''; render(); };
   q.oninput = () => { BF.q = q.value; gcSearch(q.value); clearTimeout(bindBrowse.t); bindBrowse.t = setTimeout(() => { if (!(location.hash || '').startsWith('#/browse')) return; BF.typing = true; render(); BF.typing = false; const n = $('#q'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); };
   document.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => { BF.scope = b.dataset.scope; BF.club = ''; BF.clubId = ''; BF.disc = ''; render(); });
   document.querySelectorAll('[data-pst]').forEach(b => b.onclick = () => { BF.state = b.dataset.pst; render(); toCal(); });
