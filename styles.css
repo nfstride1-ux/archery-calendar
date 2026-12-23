@@ -1767,3 +1767,8 @@ a.st-b{text-decoration:none}
 .ifaa-vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#0d1b2a;border:2px solid #1d4ed8;border-radius:12px;box-shadow:0 0 0 3px rgba(34,211,238,.25)}
 .ifaa-vid video:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}
 .ifaa-vid .iv-txt{flex:1 1 260px;min-width:0}
+/* Smart natural-language search: what the search understood */
+.ss-understood{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.ss-understood .ss-label{font-weight:700;opacity:.8}
+.ss-understood .ss-chip{background:#1d4ed8;color:#fff;border-color:#1d4ed8;cursor:default}
+.ss-understood .ss-clear{cursor:pointer}
