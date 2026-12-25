@@ -1821,7 +1821,7 @@ function vCalendar(){
   const done = x => endMs(x) <= Date.now(), byEnd = (a, b) => endMs(a) - endMs(b) || ((a.start_date || '') < (b.start_date || '') ? -1 : 1);
   const split = L => [L.filter(x => !done(x)), L.filter(done).sort(byEnd)];
   const up = mine.filter(x => !done(x)), past = mine.filter(done).sort(byEnd), [mUp, mPast] = split(inMonth);
-  return `${pageHead('My events', 'Your saved events, month by month.', PH.my_events ? 'my_events' : 'target')}<div class="wrap narrow"><a class="btn gold block mcc-quick" href="#/cards">🪪 My membership cards${MCD.list.length ? ` (${MCD.list.length})` : ''}</a>  <div class="calnav"><button id="pm" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button id="nm" aria-label="Next month">›</button></div>
+  return `${PH.my_events ? `<section class="phead myevents-head"><div class="wrap"><h1>My events</h1><p>Your saved events, month by month.</p></div></section>` : pageHead('My events', 'Your saved events, month by month.', 'target')}<div class="wrap narrow"><a class="btn gold block mcc-quick" href="#/cards">🪪 My membership cards${MCD.list.length ? ` (${MCD.list.length})` : ''}</a>  <div class="calnav"><button id="pm" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button id="nm" aria-label="Next month">›</button></div>
   <div class="grid">${g}</div>
   ${CD && CD.slice(0, 7) === iso(first).slice(0, 7) ? dayPanel(CD, byDay[CD] || []) : ''}
   ${clashPairsHtml()}
