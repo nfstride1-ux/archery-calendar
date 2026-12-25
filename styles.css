@@ -2257,3 +2257,49 @@ body.myevents-page details.past-shoots .note a{color:#7dd3fc}
 /* More ▾ menu is moved to <body> and positioned fixed (app.js) so the header's overflow-x:clip cannot clip it on iPhone Safari */
 .nav-more-menu{position:fixed;z-index:1001}
 .ctry-menu{z-index:1001}
+
+/* Find events filters: Organisation and State are dropdowns on desktop too, side by side at the top of the drawer. */
+@media (min-width:721px){
+ .find-filters-drawer .m-drop-w{display:block;margin:6px 0 10px;width:100%}
+ .find-filters-drawer .m-drop-l{display:block;font-weight:800;font-size:17px;margin:0 0 6px}
+ .find-filters-drawer .m-drop{display:block;width:100%;min-height:52px;padding:10px 44px 10px 14px;font:700 18px/1.3 var(--body);border-radius:12px}
+ .find-filters-drawer .chips.has-mdrop{display:none}
+ .find-filters-drawer .mc-st.has-mdrop>.chip,.find-filters-drawer .mc-st.has-mdrop>.mc-st-l{display:none}
+ .find-filters-drawer .i-orgs,.find-filters-drawer .i-sts{display:inline-block;vertical-align:top;width:calc(50% - 8px);box-sizing:border-box}
+ .find-filters-drawer .i-sts{margin-left:12px}
+}
+
+/* Find events embedded views: month calendar grid first, event list collapsed underneath (owner 26 Dec 2026). */
+.mcal-find .mc-nav-find{display:flex}
+.mcal-find .mc-today{display:block}
+.mcal-find .mc-grid{display:grid}
+.mcal-find .mc-mob-cal{display:none}
+.mcal-find .find-months{order:0}
+.mcal-find .mc-nav{order:1}
+.mcal-find .mc-today{order:2}
+.mcal-find .mc-grid{order:3}
+.mcal-find .find-evlist{order:4;margin:12px 0 8px;border:1.5px solid #3b82f6;border-radius:12px;background:rgba(8,20,48,.72);padding:4px 12px 8px}
+.mcal-find .find-evlist>summary{cursor:pointer;font-weight:800;font-size:17px;color:#fff;min-height:48px;display:flex;align-items:center;list-style:none}
+.mcal-find .find-evlist>summary::-webkit-details-marker{display:none}
+.mcal-find .find-evlist>summary::before{content:'▸';display:inline-block;margin-right:8px;color:#f5c542}
+.mcal-find .find-evlist[open]>summary::before{content:'▾'}
+.mcal-find .find-evlist .mcl-list{order:0}
+
+/* Find events: all months shown one under another (owner 26 Dec 2026). */
+.mcal-allmonths .find-months-stack{display:flex;flex-direction:column;gap:18px}
+.mcal-allmonths .find-month{scroll-margin-top:90px}
+.mcal-allmonths .find-month-title{margin:4px 0 8px;text-align:center}
+.mcal-allmonths .find-month-title small{font-size:.6em;font-weight:700;opacity:.75;margin-left:6px}
+.mcal-allmonths .find-day-panel{margin-top:10px;border:2px solid #f5c542;border-radius:12px;padding:8px 10px;background:rgba(8,20,48,.85);color:#fff}
+.mcal-allmonths .find-day-panel .mc-lh h3{color:#fff}
+.mcal-allmonths .fm-chip.fm-year{background:#0b1f4b;color:#f5c542;border-color:#f5c542}
+.mcal-allmonths .find-evlist{margin-top:16px}
+.mcal-allmonths .find-day-panel{background:#fff;color:var(--night)}
+.mcal-allmonths .find-day-panel .mc-lh h3{color:var(--night)}
+.mcal-allmonths .find-day-panel .mc-row{color:var(--night)}
+.mcal-allmonths .find-day-panel .mc-rn,.mcal-allmonths .find-day-panel .mc-rm{color:var(--night)}
+.mcal-find .find-evlist[open] .mcl-list{background:#fff;color:var(--night);border-radius:10px;padding:6px 8px;margin-top:6px}
+.mcal-find .find-evlist .mcl-list .mc-row,.mcal-find .find-evlist .mcl-list .mc-rn,.mcal-find .find-evlist .mcl-list .mc-rm{color:var(--night)}
+.mcal-find .find-evlist .mcl-list .mc-lh h3{color:var(--night)}
+.find-filters-drawer .mc-st.has-mdrop{padding-right:10px}
+.find-filters-drawer .i-sts .m-drop-w,.find-filters-drawer .i-sts .m-drop{width:100%}
