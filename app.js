@@ -1090,8 +1090,9 @@ function vBrowse(){
   const browseRow = x => {
     const stt = ST(x.id);
     const stb = stt === 'paid' ? '<span class="b paid">✓$ Paid</span>' : stt === 'entered' ? '<span class="b ent">✓ Entered</span>' : '';
-    const place = x._intl ? [x.location, x.country_name].filter(Boolean).join(', ') : [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
-    return mcRow(x, place, stb + catTag(x) + clubBadge(x) + clashBadge(x));
+    let place = x._intl ? [x.location, x.country_name].filter(Boolean).join(', ') : [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
+    if (x.host && place.toLowerCase().startsWith(String(x.host).toLowerCase())) place = place; else if (x.host) place = [x.host, place].filter(Boolean).join(' · ');
+    return mcRow(Object.assign({}, x, {host: ''}), place, stb + catTag(x) + clubBadge(x) + clashBadge(x));
   };
   const head = pageHead('Find an event', 'Field, 3D, Target and Indoor events from the calendars you follow.', BF.cat === 'youth' && BF.scope !== 'g:aba' && PH.youth ? 'youth' : BF.cat === 'come_try' && PH.come_try ? 'come_try' : BF.scope === 'g:aba' ? abaKey(BF.disc === '3D' ? '3d' : 'field') : BF.cat === 'coaching' && PH.coach ? 'coach' : BF.disc === 'Field' && PH.field ? 'field' : {Field:'field','3D':'3d',Target:'target',Indoor:'indoor',Clout:'clout'}[BF.disc] || 'mixed');
   const nMobFilters = [BF.scope !== 'all', !!BF.state, !!BF.disc, !!BF.cat, !!BF.ost, !!BF.club, !!BF.clubId, !!BF.past, !!BF.hist, !!BF.hideClash].filter(Boolean).length;
@@ -1106,6 +1107,21 @@ function vBrowse(){
       <input type="search" id="q" placeholder="Search events, clubs, towns…" value="${esc(BF.q)}" aria-label="Search events" enterkeyhint="search">
       <button type="button" id="findFilterToggle" class="btn alt find-filter-btn" aria-expanded="${fOpen}" aria-controls="findFiltersDrawer">⚙ Filters${nMobFilters ? ` <span class="ffb-cnt">${nMobFilters}</span>` : ''}</button>
     </div>
+    ${(() => { const fc = [];
+      if (BF.q) fc.push(['q', 'Search: “' + BF.q.trim() + '”']);
+      if (BF.scope !== 'all') fc.push(['scope', (scopes.find(x => x[0] === BF.scope) || [, BF.scope])[1]]);
+      if (BF.state) fc.push(['state', (STATES.find(s => s[0] === BF.state) || [, BF.state])[1]]);
+      if (BF.disc) fc.push(['disc', BF.disc]);
+      if (BF.cat) fc.push(['cat', (CATS[BF.cat] || [, , BF.cat])[2]]);
+      if (BF.ost) fc.push(['ost', (OST[BF.ost] || [, , BF.ost])[2]]);
+      if (BF.club) fc.push(['club', CLUBF[BF.club] || BF.club]);
+      if (BF.clubId && CLUB[BF.clubId]) fc.push(['clubId', 'Club: ' + CLUB[BF.clubId].name]);
+      if (BF.day) fc.push(['day', 'On ' + pd(BF.day).toLocaleDateString(LOC(), {day: 'numeric', month: 'short'})]);
+      if (BF.past) fc.push(['past', 'Showing finished']);
+      if (BF.hist) fc.push(['hist', 'Historical']);
+      if (BF.hideClash) fc.push(['hideClash', 'Hiding clashes']);
+      if (!grp && !BF.state && !qState && S.states.length && AUS()) fc.push(['sstates', 'Your states: ' + S.states.join(', ')]);
+      return fc.length ? `<div class="find-active" aria-label="Active filters">${fc.map(([k, l]) => `<button type="button" class="fa-chip" data-fx="${esc(k)}" aria-label="Remove filter: ${esc(l)}">${esc(l)} <span aria-hidden="true">✕</span></button>`).join('')}<button type="button" class="fa-clear" data-fx="all-clear">Clear all</button></div>` : ''; })()}
     <div id="findFiltersDrawer" class="find-filters-drawer${fOpen ? ' is-open' : ''}">
       ${clubNotice()}${orgHtml}${typeSel(BF.cat, tc)}${BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}${stHtml}
       <section class="panel find-more-filters" aria-label="More filters"><div class="filters">
@@ -1126,7 +1142,7 @@ function vBrowse(){
       ${!total && active.length ? `<div class="empty">No events match: ${active.join(' · ')}. <button class="btn alt" id="clearF">✕ Clear filters</button></div>` : ''}
       <p class="note" id="countNote">${total} event${total !== 1 ? 's' : ''} on this calendar. Change ${AUS() ? 'states &amp; organisations' : 'countries &amp; bodies'} in <a href="#/settings">Settings</a>.${nHiddenClub ? ` <span id="clubOnlyNote">${nHiddenClub} club-only event${nHiddenClub !== 1 ? 's' : ''} (club championships, members only) hidden – add your club in <a href="#/clubs">My clubs</a> to see them.</span>` : ''}</p></div></div>
     ${champQ ? champStrip(list, browseRow) : ''}
-    ${monthCal('find-au', list, browseRow, {sig: [BF.q, BF.scope, BF.state, BF.disc, BF.cat, BF.ost, BF.club, BF.clubId, BF.mc, BF.past, BF.hideClash, BF.day].join('|'), cc: 'AUS', past: x => x._intl ? iPast(x) : isPast(x), label: 'Find events', mobileListFirst: true})}
+    ${monthCal('find-au', list, browseRow, {sig: [BF.q, BF.scope, BF.state, BF.disc, BF.cat, BF.ost, BF.club, BF.clubId, BF.mc, BF.past, BF.hideClash, BF.day].join('|'), cc: 'AUS', past: x => x._intl ? iPast(x) : isPast(x), label: 'Find events', mobileListFirst: true, findUx: true})}
     ${undated.length ? `<details class="mc-tba"><summary>Dates not published yet (${undated.length})</summary>${undated.map(browseRow).join('')}</details>` : ''}
     ${adSlot('feed')}</section></div>`;
 }
@@ -1158,6 +1174,9 @@ function bindBrowse(){
   const hist = $('#hist'); if (hist) hist.onchange = e => { BF.hist = e.target.checked; if (BF.hist) BF.past = true; render(); };
   const hc = $('#hideClash'); if (hc) hc.onchange = e => { BF.hideClash = e.target.checked; render(); };
   bindMcal();
+  const fm = $('#findMore'); if (fm) fm.onclick = () => { const pg = innerWidth <= 760 ? 15 : 24; BF.findN = (BF.findN || pg) + pg; const y = scrollY; render(); scrollTo(0, y); const nb = $('#findMore'); if (nb) nb.focus({preventScroll: true}); };
+  document.querySelectorAll('[data-findmon]').forEach(b => b.onclick = () => { BF.findMon = b.dataset.findmon || ''; const st = MCAL['find-au']; if (st) { st.d = ''; if (BF.findMon) st.m = BF.findMon; } const y = scrollY; render(); scrollTo(0, y); });
+  document.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { const k = b.dataset.fx; if (k === 'all-clear') { Object.assign(BF, {day:'', q:'', disc:'', cat:'', ost:'', state:'', club:'', clubId:'', mc:false, past:false, hist:false, hideClash:false, scope:'all'}); if (S.states.length) { S.states = []; save(); } render(); return; } if (k === 'q') BF.q = ''; else if (k === 'state') BF.state = ''; else if (k === 'disc') BF.disc = ''; else if (k === 'cat') { BF.cat = ''; BF.mc = false; } else if (k === 'ost') BF.ost = ''; else if (k === 'club') BF.club = ''; else if (k === 'clubId') BF.clubId = ''; else if (k === 'day') BF.day = ''; else if (k === 'scope') BF.scope = 'all'; else if (k === 'past') { BF.past = false; BF.hist = false; } else if (k === 'hist') BF.hist = false; else if (k === 'hideClash') BF.hideClash = false; else if (k === 'sstates') { S.states = []; save(); } render(); });
 }
 
 function myEntry(x){
@@ -1759,21 +1778,37 @@ function monthCal(key, list, row, o = {}){
       : `<div class="${cls}"><span class="mc-n">${d}</span></div>`;
   }
   const inM = dated.filter(x => mcDays(x).some(k => k.slice(0, 7) === st.m)), dayL = st.d && st.d.slice(0, 7) === st.m ? (byDay[st.d] || []) : null;
+  // Find events overhaul (owner 25 Dec 2026): month chips (Upcoming + months with events) and a paged list, so phones don't get a 95-event wall.
+  const fx = !!o.findUx, fAll = fx && !st.d && !BF.findMon;
+  const fMon = fx && BF.findMon ? BF.findMon : st.m;
+  const inF = fx && BF.findMon ? dated.filter(x => mcDays(x).some(k => k.slice(0, 7) === BF.findMon)) : null;
   const nextM = mons.find(k => k > st.m), prevM = [...mons].reverse().find(k => k < st.m);
   const dayTxt = st.d && pd(st.d).toLocaleDateString(LOC(), {weekday: 'long', day: 'numeric', month: 'long'});
-  const base = dayL || inM, upN = base.filter(x => !past(x)).length;
+  const base = dayL || (fAll ? dated.filter(x => !past(x)) : inF || inM), upN = base.filter(x => !past(x)).length;
   // The next event to happen shows first; each one drops to the bottom, in the order it finishes, once it's done (owner 20 Nov 2026).
   const shown = dayL ? base : [...base.filter(x => !past(x)), ...base.filter(past)];
+  const fPage = (typeof innerWidth === 'number' && innerWidth <= 760) ? 15 : 24;
+  const fSig = [o.sig, BF.findMon || '', st.d || '', fAll ? 'all' : ''].join('|');
+  if (fx && BF.findSig !== fSig) { BF.findSig = fSig; BF.findN = fPage; }
+  const fN = fx ? Math.max(BF.findN || fPage, fPage) : shown.length;
+  const paged = fx ? shown.slice(0, fN) : shown;
+  const fLeft = fx ? Math.max(0, shown.length - paged.length) : 0;
+  const fMore = fLeft ? '<p class="find-more-w"><button type="button" class="btn alt find-more" id="findMore">Show ' + Math.min(fPage, fLeft) + ' more (' + fLeft + ' remaining)</button></p>' : '';
+  const fMonths = fx ? [...new Set(dated.filter(x => !past(x) || BF.past).flatMap(x => mcDays(x).map(k => k.slice(0, 7))))].filter(k => BF.past || k >= tm).sort() : [];
+  const fChips = fx ? '<div class="find-months" role="group" aria-label="Jump to a month"><button type="button" class="fm-chip" data-findmon="" aria-pressed="' + fAll + '">Upcoming</button>' + fMonths.map(k => { const [yy, mm] = k.split('-').map(Number); return '<button type="button" class="fm-chip" data-findmon="' + k + '" aria-pressed="' + (!fAll && !st.d && fMon === k) + '">' + MONL[mm - 1].slice(0, 3) + (yy !== today().getFullYear() ? ' ' + yy : '') + '</button>'; }).join('') + '</div>' : '';
   const gridBlock = o.mobileListFirst
     ? `<div class="mc-grid mc-grid-desk">${g}</div><details class="mc-mob-cal"><summary>📅 Month calendar grid (${mcLabel(st.m)})</summary><div class="mc-grid">${g}</div></details>`
     : `<div class="mc-grid">${g}</div>`;
-  return `<section class="mcal${o.mobileListFirst ? ' mcal-list-first' : ''}" data-mck="${esc(key)}" aria-label="${esc(o.label || 'Calendar')}">${o.top || ''}
-    <div class="mc-nav"><button type="button" class="mc-arrow" data-mcm="-1" aria-label="Previous month, ${mcLabel(mcAdd(st.m, -1))}">‹</button><h3 class="mc-title" aria-live="polite">${mcLabel(st.m)}</h3><button type="button" class="mc-arrow" data-mcm="1" aria-label="Next month, ${mcLabel(mcAdd(st.m, 1))}">›</button></div>
+  return `<section class="mcal${o.mobileListFirst ? ' mcal-list-first' : ''}${fx ? ' mcal-find' : ''}" data-mck="${esc(key)}" aria-label="${esc(o.label || 'Calendar')}">${o.top || ''}
+    ${fChips}
+    <div class="mc-nav${fx ? ' mc-nav-find' : ''}"><button type="button" class="mc-arrow" data-mcm="-1" aria-label="Previous month, ${mcLabel(mcAdd(st.m, -1))}">‹</button><h3 class="mc-title" aria-live="polite">${mcLabel(st.m)}</h3><button type="button" class="mc-arrow" data-mcm="1" aria-label="Next month, ${mcLabel(mcAdd(st.m, 1))}">›</button></div>
     ${st.m !== tm ? `<p class="mc-today"><button type="button" class="linkbtn" data-mcgo="${tm}">Back to this month</button></p>` : ''}
     ${gridBlock}
     <div class="mcl-list">${dayL ? `<div class="mc-lh"><h3>${esc(dayTxt)} <small>${dayL.length} event${dayL.length === 1 ? '' : 's'}</small></h3><button type="button" class="btn alt sm" data-mcd="${st.d}">Show all of ${MONL[m - 1]}</button></div>`
+      : fx ? `<div class="mc-lh"><h3>${fAll ? `${base.length} upcoming event${base.length === 1 ? '' : 's'}` : `${base.length} event${base.length === 1 ? '' : 's'} in ${mcLabel(fMon)}`}${base.length && upN < base.length ? ` <small>${base.length - upN} finished</small>` : ''}</h3>${paged.length < shown.length ? `<small class="find-showing">Showing ${paged.length} of ${shown.length}</small>` : ''}</div>`
       : `<div class="mc-lh"><h3>${inM.length ? `${inM.length} event${inM.length === 1 ? '' : 's'} in ${MONL[m - 1]}` : `No events in ${MONL[m - 1]}`}${inM.length && upN < inM.length ? ` <small>${inM.length - upN} finished</small>` : ''}</h3></div>`}
-      ${shown.map(row).join('')}
+      ${paged.map(row).join('')}
+      ${fMore}
       ${!inM.length ? `<p class="mc-jump">${nextM ? `<button type="button" class="btn gold" data-mcgo="${nextM}">Next events: ${mcLabel(nextM)} ›</button>` : ''}${prevM && !nextM ? `<button type="button" class="btn alt" data-mcgo="${prevM}">‹ Last events: ${mcLabel(prevM)}</button>` : ''}${!nextM && !prevM ? '<span class="note">No events match these filters.</span>' : ''}</p>`
         : nextM ? `<p class="mc-jump"><button type="button" class="btn alt" data-mcgo="${nextM}">Next: ${mcLabel(nextM)} ›</button></p>` : ''}</div></section>`;
 }
@@ -1797,7 +1832,7 @@ document.addEventListener('click', e => {
 function bindMcal(re){
   re = re || (() => { const y = scrollY; render(); scrollTo(0, y); });
   document.querySelectorAll('.mcal').forEach(w => { const st = MCAL[w.dataset.mck]; if (!st) return;
-    const go = m => { st.m = m; st.d = ''; re(); const t = $(`.mcal[data-mck="${CSS.escape(w.dataset.mck)}"] .mc-nav`); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({block: 'start'}); };
+    const go = m => { st.m = m; st.d = ''; if (w.classList.contains('mcal-find')) BF.findMon = m; re(); const t = $(`.mcal[data-mck="${CSS.escape(w.dataset.mck)}"] .mc-nav`); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({block: 'start'}); };
     w.querySelectorAll('[data-mcm]').forEach(b => b.onclick = () => go(mcAdd(st.m, +b.dataset.mcm)));
     w.querySelectorAll('[data-mcgo]').forEach(b => b.onclick = () => go(b.dataset.mcgo));
     w.querySelectorAll('[data-mcd]').forEach(b => b.onclick = () => { if (b.dataset.mcid) { const ev = BYID[b.dataset.mcid]; openShootFromCal(b.dataset.mcid, ev && isPast(ev)); return; } st.d = st.d === b.dataset.mcd ? '' : b.dataset.mcd; re(); const l = $(`.mcal[data-mck="${CSS.escape(w.dataset.mck)}"] .mcl-list`); if (l && st.d && l.getBoundingClientRect().top > innerHeight - 80) l.scrollIntoView({block: 'start', behavior: 'smooth'}); });
