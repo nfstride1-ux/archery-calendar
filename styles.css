@@ -2303,3 +2303,66 @@ body.myevents-page details.past-shoots .note a{color:#7dd3fc}
 .mcal-find .find-evlist .mcl-list .mc-lh h3{color:var(--night)}
 .find-filters-drawer .mc-st.has-mdrop{padding-right:10px}
 .find-filters-drawer .i-sts .m-drop-w,.find-filters-drawer .i-sts .m-drop{width:100%}
+
+/* ===== Settings: no poster banner; clean full-page range photo behind the whole page (owner 26 Dec 2026) ===== */
+html:has(body.settings-page){background-color:#09121e}
+body.settings-page{background-color:#09121e;background-image:linear-gradient(180deg,rgba(9,18,30,.62) 0%,rgba(9,18,30,.74) 45%,rgba(7,16,30,.84) 100%),url('img/settings-bg.jpg');background-repeat:no-repeat;background-position:center top;background-size:cover;background-attachment:fixed}
+body.settings-page .phead.settings-head{background:none;text-align:center;padding:30px 0 18px}
+body.settings-page .phead.settings-head h1{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.6)}
+body.settings-page .phead.settings-head p{color:#f1f6ff;margin:6px auto 0;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+body.settings-page .wrap.settings-wrap{max-width:1120px;padding-bottom:28px}
+body.settings-page .settings-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+body.settings-page .settings-card{background:rgba(255,255,255,.95);color:var(--ink);border:1px solid rgba(255,255,255,.7);border-radius:16px;padding:6px 20px 18px;box-shadow:0 12px 32px rgba(0,0,0,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);min-width:0}
+body.settings-page .settings-card > h2:first-child{margin-top:14px}
+body.settings-page .settings-card h2{color:var(--night)}
+body.settings-page .settings-card .note{color:#3b4a5c}
+body.settings-page .settings-card .list-check{background:#fff}
+/* the club-notification label is a flex row; in the narrower cards its note was squeezed into a side column */
+body.settings-page .settings-clubs label.chk{display:block}
+body.settings-page .settings-clubs label.chk input{float:left;margin:4px 8px 0 0}
+body.settings-page .site-foot{margin-top:20px}
+@media (min-width:900px){
+  body.settings-page .settings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  body.settings-page .phead.settings-head{padding:38px 0 22px}
+}
+@media (max-width:600px){
+  body.settings-page .settings-card{padding:4px 14px 14px;border-radius:14px}
+  body.settings-page .phead.settings-head{padding:22px 0 12px}
+  body.settings-page{background-attachment:scroll}
+}
+
+/* ===== Site-wide: clean full-page archery range photo instead of the top banner (owner 26 Dec 2026) ===== */
+html:has(body.fullbg-page){background-color:#09121e}
+body.fullbg-page{background-color:#09121e;background-image:linear-gradient(180deg,rgba(9,18,30,.60) 0%,rgba(9,18,30,.72) 45%,rgba(7,16,30,.84) 100%),url('img/site-bg.jpg');background-repeat:no-repeat;background-position:center top;background-size:cover;background-attachment:fixed}
+body.fullbg-page #view > .phead,
+body.fullbg-page #view .phead,
+body.fullbg-page .hero.home-hero{background:none;border-bottom:0}
+body.fullbg-page #view .phead{padding:30px 0 16px}
+body.fullbg-page #view .phead .split-img{display:none}
+body.fullbg-page #view .phead .split-row{display:block}
+body.fullbg-page #view .phead h1,
+body.fullbg-page #view .phead p{text-shadow:0 2px 12px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.6)}
+body.fullbg-page #view .phead h1{color:#fff}
+body.fullbg-page #view .phead p{color:#f1f6ff}
+body.fullbg-page .hero.home-hero::after{display:none}
+body.fullbg-page .hero.home-hero h1,body.fullbg-page .hero.home-hero .lead,body.fullbg-page .hero.home-hero .kicker{text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.6)}
+/* text that sits straight on the photo (not inside a card) */
+body.fullbg-page .find-ctry-bar .note,
+body.fullbg-page .news-tab > .wn-back,
+body.fullbg-page .news-tab h2.sec,
+body.fullbg-page .nm-wrap > p,
+body.fullbg-page .nm-wrap > .note,
+body.fullbg-page .wrap.cals > p.note,
+body.fullbg-page .fans > p,
+body.fullbg-page .fans .note{color:#eef4fc;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+body.fullbg-page .news-tab > .wn-back b{color:#fff}
+body.fullbg-page .wrap.cals > p.note a,body.fullbg-page .nm-wrap a:not(.btn){color:#9fd8ff}
+/* light panels keep dark text */
+body.fullbg-page:not([data-page=home]) .panel:not(.dark),body.fullbg-page:not([data-page=home]) .panel:not(.dark) h2,body.fullbg-page:not([data-page=home]) .panel:not(.dark) h3{color:var(--ink)}
+body.fullbg-page:not([data-page=home]) .panel:not(.dark) .note{color:var(--ink2,#475569)}
+body.fullbg-page .cards-page .panel h2.sec,body.fullbg-page .cards-page .panel li{color:var(--ink)}
+@media (max-width:600px){
+  body.fullbg-page{background-attachment:scroll}
+  body.fullbg-page #view .phead{padding:22px 0 12px}
+}
+body.fullbg-page .m-drop-l{color:#eef4fc;text-shadow:0 1px 6px rgba(0,0,0,.7)}
