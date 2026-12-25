@@ -176,7 +176,7 @@ function visible(x, anyState){
   return false;
 }
 const THEMES = {field:['🌲','Field'], '3d':['🦌','3D'], target:['🎯','Target'], indoor:['🏠','Indoor'], mixed:['🏹','Archery']};
-const GUIDE_PAGES = [['target-page', () => BF.disc === 'Target' && !BF.cat && !!PH.target], ['disc3d-page', () => BF.disc === '3D' && !BF.cat && !!PH['3d']], ['indoor-page', () => BF.disc === 'Indoor' && !BF.cat && !!PH.indoor], ['clout-page', () => BF.disc === 'Clout' && !BF.cat && !!PH.clout], ['coach-page', () => BF.cat === 'coaching' && !!PH.coach]];
+const GUIDE_PAGES = [['target-page', () => BF.disc === 'Target' && !BF.cat && !!PH.target], ['disc3d-page', () => BF.disc === '3D' && !BF.cat && !!PH['3d']], ['indoor-page', () => BF.disc === 'Indoor' && !BF.cat && !!PH.indoor], ['clout-page', () => BF.disc === 'Clout' && !BF.cat && !!PH.clout], ['coach-page', () => BF.cat === 'coaching' && !!PH.coach], ['club-page', () => BF.cat === 'club' && !!PH.club], ['youth-page', () => BF.cat === 'youth' && !!PH.youth], ['cometry-page', () => BF.cat === 'come_try' && !!PH.come_try]];
 const photo = t => PH[t === 'mixed' ? 'hero' : t] || PH.hero || {};
 const cHero = code => 'c_' + String(iIso(code) || '').toLowerCase();   // per-country hero key in img/credits.json (c_us, c_gb, c_dk…); falls back to the generic photo
 // ABA pages never show Archery Australia / World Archery team imagery: ABA events use their own bush / 3D animal photo set.
@@ -629,7 +629,7 @@ document.addEventListener('click', async ev => {
 function reminders(){
   const out = [], pl = n => `${n} day${n !== 1 ? 's' : ''}`;
   for (const id of Object.keys(S.saved)) {
-    const x = BYID[id]; if (!x || !x.start_date || isPast(x) || x.info_only) continue;
+    const x = BYID[id]; if (!x || !x.start_date || (x._intl ? iPast(x) : isPast(x)) || x.info_only) continue;
     const dt = daysTo(x.start_date), st = ST(id);
     for (const d of S.remindDays) if (dt <= d && dt >= 0) { out.push({key:`${id}:shoot:${d}`, x, when:dt, kind:'shoot', st, text: dt === 0 ? 'is TODAY' : `starts in ${pl(dt)}`}); break; }
     if (st === 'none' && x.entry_close_date) {           // enter-now reminder only while NOT entered
@@ -825,6 +825,12 @@ function vNews(arg){
     `<p class="wn-back"><a href="newsletter/">All newsletters</a> · <a href="#/whatsnew">What’s new on the site</a></p></div>`;
 }
 // The News tab opens the country being looked at: the country home page you came from, else your home country.
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.nav a[data-tab=browse]');
+  if (b) { resetBrowseFilters(); if ((location.hash || '').startsWith('#/browse')) { e.preventDefault(); render(); window.scrollTo(0, 0); } return; }
+  const h = e.target.closest && e.target.closest('.nav a[data-tab=home], .site-head .logo');
+  if (h) { const th = h.getAttribute('href') || '#/home'; if ((location.hash || '#/home').split('?')[0] === th) { e.preventDefault(); render(); window.scrollTo(0, 0); } }
+});
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-tab=news]'); if (a) a.setAttribute('href', '#/news/' + (curHomePage() || homeCode())); }, true);
 function bindNews(arg){
   const a = arg && (arg.toUpperCase() === 'WORLD' ? 'WORLD' : iso3of(arg)), b = $('#ctrySw'); if (!a || !b) return;   // flag button shows the country the news is for
@@ -894,9 +900,10 @@ function vHome(){
     ${spStrip()}
     ${pendStrip()}
     ${adSlot('banner')}
-    <h2 class="sec-h">Pick your discipline</h2>
-    <div class="types">${[['target','target'],['field','field'],['3d','3d'],['indoor','indoor'],['clout','clout']].map(([t, k]) => { const gp = PH[k] && PH[k].shape === 'poster'; return `<a class="type th-${t}${gp ? ' type-poster' : ''}" href="${auFind()}" ${t === 'coach' ? 'data-coach="1"' : `data-th="${t}"`} style="--img:url('${esc(gp ? PH[k].file : photo(t).sm)}');--pos:${esc(gp ? 'center' : (photo(t).pos || 'center'))}"><span class="type-name">${{target:'🎯 Target', field:'🌲 Field', '3d':'🦌 3D & ABA', indoor:'🏠 Indoor', clout:'🏹 Clout'}[t]}</span><span class="type-sub">${{field:'Bush courses, marked & unmarked', '3d':'Foam animals in the bush', target:'Outdoor ranges, 18–90 m', indoor:'18 m halls, 3-spot & Vegas', clout:'Long shots at a ground target'}[t]}</span></a>`; }).join('')}</div>
-    <div class="cats-row" aria-label="Club events, coaching and judging, youth and come & try">${['club', 'coaching', 'youth', 'come_try'].map(c => `<a class="cat-link cat-${c}" href="${c === 'club' ? '#/calendars/club-events' : auFind()}" data-cat="${c === 'club' ? '' : c}">${(k => PH[k] ? `<span class="cat-img" aria-hidden="true" style="background-image:url('${esc(k === 'coach' ? PH[k].file : PH[k].sm)}');background-position:${esc(k === 'coach' ? 'center' : (PH[k].pos || 'center'))}"></span>` : '')({club: 'us_field', coaching: 'coach', youth: 'youth', come_try: 'come_try'}[c])}<span class="ci" aria-hidden="true">${CATS[c][0]}</span><b>${CATS[c][2]}</b><span>${EV.filter(x => catOf(x) === c && visible(x) && !isPast(x)).length} coming up</span></a>`).join('')}</div>
+    <section class="panel home-quick" aria-label="Quick links">
+      <div class="hq-copy"><h2 class="sec-h">Explore events by discipline</h2><p class="note">Target, Field, 3D &amp; ABA, Indoor, Clout, Club events, Coaching &amp; judging, Youth training and Come &amp; try — all in Find events.</p></div>
+      <div class="hq-actions"><a class="btn gold" href="#/browse">Browse Find events →</a><a class="btn alt" href="#/calendars/aba">Calendars</a><a class="btn alt" href="#/near">Clubs near me</a></div>
+    </section>
     ${homeClubs()}
     <div class="two">
       <section><h2 class="sec-h">Reminders</h2>
@@ -908,7 +915,7 @@ function vHome(){
     ${seoAbout()}
     ${appVideoBox()}
     ${clubCta()}
-    <p class="center see-all"><a class="btn" href="${auFind()}" id="seeAll">See all events →</a></p>
+    <p class="center see-all"><a class="btn" href="#/browse" id="seeAll">Open Find events →</a></p>
   </div>`;
 }
 /* ---------- smart search: every word must match (AND); synonyms, state names/capitals, months, status; light typo tolerance ---------- */
@@ -999,9 +1006,37 @@ const matchQ = (x, Q) => (!Q.games || nameHasGames(x)) && (!Q.states.length || Q
   w === 'fita' ? !NOT_FITA.test(discTxt(x)) && wordHit(w, hay(x))
   : DISC_Q[w] && x.discipline ? DISC_Q[w].test(discTxt(x))
   : wordHit(w, hay(x)));
-let BF = {day:'', q:'', disc:'', cat:'', ost:'', scope:'all', state:'', club:'', clubId:'', mc:false, past:false, hist:false, hideClash:false, limit:60};
+let BF = {day:'', q:'', disc:'', cat:'', ost:'', scope:'all', state:'', ctry:'', club:'', clubId:'', mc:false, past:false, hist:false, hideClash:false, allEvents:false, filtersOpen:false, findMon:'', findN:0, limit:60};
 /* Disciplines listed on an event: 'Field, Target, 3D' -> [Field, Target, 3D]; 'Target (outdoor, 720)' -> [Target]; 'Target / Para' -> [Target, Para]. */
 const discsOf = x => [...new Set(String(x.discipline || '').replace(/\([^)]*\)/g, ' ').split(/[,/]/).map(t => t.trim().split(/\s+/)[0]).filter(Boolean))];
+const findDiscRe = {
+  Target: /\b(target|outdoor|720|1440|900|wa ?\d{3}|fita|qre)\b/i,
+  Field: /\bfield\b/i,
+  '3D': /\b(3d|3-d|aba|ibo|asa|bowhunter|animal)\b/i,
+  Indoor: /\b(indoor|18m|25m|vegas|3-spot)\b/i,
+  Clout: /\bclout\b/i
+};
+function matchFindDisc(x, d){
+  if (!d) return true;
+  if (discsOf(x).some(t => t.toLowerCase() === d.toLowerCase())) return true;
+  const re = findDiscRe[d];
+  return re ? re.test((x.discipline || '') + ' ' + (x.name || '')) : false;
+}
+function findHasSelection(){
+  return !!(BF.disc || BF.cat || (BF.q && BF.q.trim()) || BF.scope !== 'all' || BF.state || BF.ctry || BF.ost || BF.club || BF.clubId || BF.day || BF.past || BF.hist || BF.hideClash || BF.allEvents);
+}
+function resetBrowseFilters(){
+  Object.assign(BF, {day:'', q:'', disc:'', cat:'', ost:'', scope:'all', state:'', ctry:'', club:'', clubId:'', mc:false, past:false, hist:false, hideClash:false, allEvents:false, filtersOpen:false, findMon:'', findN:0, limit:60});
+}
+function browseCountryCode(arg){
+  if (arg) {
+    const u = String(decodeURIComponent(arg)).toUpperCase();
+    if (u === 'WORLD') return 'WORLD';
+    const c = iso3of(u);
+    if (c) return c;
+  }
+  return homeCode();
+}
 /* Banner above Find events results for a natural-language search: what was understood, with one-tap clear. */
 function smartBrowseBanner(P, relaxed, total){
   const chips = (P.chips || []).map(c => `<span class="chip ss-chip">${esc(c)}</span>`).join('');
@@ -1013,175 +1048,351 @@ function smartBrowseBanner(P, relaxed, total){
   }
   return h;
 }
-function vBrowse(){
-  setTitle('Find events');
-  // Club events have their own calendar (owner 10 Nov 2026). The Club events pill opens it; this page stays the main calendar.
-  if (BF.cat === 'club') BF.cat = '';
-  // Archery WA is the state body for Western Australia, not a national organisation (owner 10 Nov 2026).
-  // Its events stay on the calendar and open from the Western Australia state control.
-  if (AUS() && BF.scope === 'g:awa') { BF.scope = 'all'; if (!BF.state) BF.state = 'WA'; }
-  const grp = AUS() && BF.scope.startsWith('g:') ? BF.scope.slice(2) : null;
-  if (AUS() && grp && !GROUPS.some(g => g[0] === grp)) BF.scope = 'all';
-  // A chip always wins over Settings: ABA chip = every ABA event (only the page's own state filter applies).
-  // Picking a state on this page overrides 'My states' from Settings.
-  const SP = BF.q && typeof parseSmartSearch === 'function' ? parseSmartSearch(BF.q) : null, SM = !!(SP && SP.smart && !SP.nearMe);
-  const Q = BF.q ? parseQuery(SM ? SP.keywordQuery : BF.q) : null, qState = !!(Q && Q.states.length);
-  // A state named in the search (e.g. 'target sa') also overrides 'My states' from Settings.
-  const vis = grp ? EV.filter(x => inGrp(x, grp)) : Q ? EV.slice() : EV.filter(x => visible(x, !!BF.state || qState));   // a typed search looks at every event, whatever Settings hide
-  const scopes = AUS() ? [['all','All Australia'], ...GROUPS.filter(g => g[0] !== 'awa').map(g => ['g:' + g[0], {aa:'Archery Australia', aba:'ABA', taa:'TAA'}[g[0]]])] : [['all','All'], ['world','🌐 World'], ...S.countries.map(c => [c, CMAP[c] || c]), ...S.orgs.map(o => [o, (ORGS.find(x => x.id === o) || {}).name?.replace(/\s*\(.*\)/,'') || o])];
-  const discs = [...new Set(vis.filter(x => (BF.past || !isPast(x)) && isShoot(x) && !/^(meeting|judging|coaching)/i.test(x.discipline || '')).flatMap(discsOf))].sort();   // only disciplines with events to show
-  if (BF.disc && !discs.includes(BF.disc)) discs.push(BF.disc);   // never hide an active filter behind 'All disciplines'
-  let list = vis.filter(x => !x._ownerOnly);
-  if (BF.scope.startsWith('g:')) list = list.filter(x => inGrp(x, BF.scope.slice(2)));
-  else if (BF.scope === 'world') list = list.filter(x => x.world_level);
-  else if (BF.scope !== 'all') list = list.filter(x => x.country_code === BF.scope && !x.world_level && !['aba','archery-wa'].includes(x.org_id) || x.org_id === BF.scope);
-  if (BF.clubId) list = EV.filter(x => x.club_id === BF.clubId);
-  else if (BF.club) list = EV.filter(clubFilter(BF.club));
-  let stBase = list;
-  if (!BF.clubId && !BF.club && !Q) stBase = list.filter(x => clubOk(x, Q));
-  const stCount = {};
-  stBase.forEach(x => { if (x.state_code && (BF.past || !isPast(x))) stCount[x.state_code] = (stCount[x.state_code] || 0) + 1; });
-  if (BF.state && !BF.clubId) list = list.filter(x => x.state_code === BF.state);
-  const nHiddenClub = (BF.clubId || BF.club || Q) ? 0 : list.filter(x => !clubOk(x, Q) && (BF.past || !isPast(x))).length;
-  if (!BF.clubId && !BF.club && !Q) list = list.filter(x => clubOk(x, Q));
-  const active = [BF.day && `on ${esc(pd(BF.day).toLocaleDateString(LOC(), {weekday:'short', day:'numeric', month:'short', year:'numeric'}))}`, BF.q && `search “${esc(BF.q)}”`, BF.state && (STATES.find(s => s[0] === BF.state) || [, BF.state])[1], BF.disc && `discipline ${esc(BF.disc)}`, BF.cat && CATS[BF.cat] && CATS[BF.cat][2], BF.ost && OST[BF.ost] && OST[BF.ost][2], BF.club && CLUBF[BF.club], BF.clubId && CLUB[BF.clubId] && `club: ${esc(CLUB[BF.clubId].name)}`, BF.cat === 'club' && BF.mc && 'only my clubs', qState && `state from your search: ${Q.states.join(', ')}${!grp && !BF.state && S.states.length ? ' (overrides your Settings states)' : ''}`, !grp && !BF.state && !qState && S.states.length && AUS() && `your states in Settings (${S.states.join(', ')})`].filter(Boolean);
-  if (BF.day) list = list.filter(x => datable(x) && x.start_date <= BF.day && evEnd(x) >= BF.day);
-  if (BF.disc) list = list.filter(x => discsOf(x).includes(BF.disc));
-  const tc = typeCounts(list.filter(x => BF.past || !isPast(x)));
-  if (BF.cat) list = list.filter(x => catOf(x) === BF.cat);
-  if (BF.cat === 'club' && BF.mc) list = list.filter(x => followed().includes(x.club_id));
-  if (BF.ost) list = list.filter(x => x.org_status === BF.ost);
-  if (Q) list = list.filter(x => matchQ(x, Q));
-  // A search covers every shoot everywhere: overseas events (data/intl.json) join the results unless a state/club/group filter narrows to Australia.
-  if (Q && !grp && !BF.state && !qState && !BF.clubId && !BF.club && !BF.scope.startsWith('g:')) {
-    if (!INTL) loadIntl().then(() => { if ((location.hash || '').startsWith('#/browse') && BF.q) { const y = scrollY, a = document.activeElement && document.activeElement.id; BF.typing = a === 'q'; render(); BF.typing = false; scrollTo(0, y); const e = a && $('#' + a); if (e && e.setSelectionRange) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } } }).catch(() => {});
-    else { const have = new Set(list.map(x => x.id)); let ix = INTL.events.filter(x => !x._ownerOnly && !have.has(x.id) && matchQ(x, Q));
-      if (BF.day) ix = ix.filter(x => datable(x) && x.start_date <= BF.day && evEnd(x) >= BF.day);
-      if (BF.disc) ix = ix.filter(x => discsOf(x).includes(BF.disc));
-      if (BF.cat) ix = ix.filter(x => catOf(x) === BF.cat);
-      if (BF.ost) ix = ix.filter(x => x.org_status === BF.ost);
-      list = list.concat(ix); }
+function vBrowse(arg){
+  const cc = browseCountryCode(arg);
+  const isAU = cc === 'AUS', isWorld = cc === 'WORLD', isUSA = cc === 'USA';
+  const ctryName = isAU ? 'Australia' : isWorld ? 'World events' : iName(cc);
+  const ctryFlag = isAU ? flag('AU') : isWorld ? '🌐' : flag(iIso(cc));
+  const pastFn = x => x._intl ? iPast(x) : isPast(x);
+  setTitle(isAU ? 'Find events' : `Find events – ${ctryName}`);
+
+  if (!isAU && !INTL) {
+    loadIntl().then(() => { if ((location.hash || '').startsWith('#/browse')) render(); }).catch(() => {});
+    const lHead = pageHead('Find an event', `Loading ${ctryName} events…`, 'mixed');
+    return `${lHead}<div class="wrap find-flow"><p class="loading">Loading ${esc(ctryName)} events…</p></div>`;
   }
+
+  // Country pool for tile counts and filtering
+  const countryPool = isAU
+    ? EV.filter(x => !x._ownerOnly)
+    : isWorld
+      ? (INTL ? INTL.events : []).filter(x => !x._ownerOnly && ((x.country_code !== 'USA' && x.world_page !== false) || x.world_major))
+      : (INTL ? INTL.events : []).filter(x => !x._ownerOnly && x.country_code === cc);
+
+  const upBase = countryPool.filter(x => !pastFn(x) && !isHist(x) && x.status !== 'cancelled');
+  const upVisible = isAU ? upBase.filter(x => visible(x, false) && clubOk(x, null)) : upBase;
+
+  // LANDING STATE: Poster tiles grid with NO event list open yet (owner 25 Dec 2026)
+  if (!findHasSelection()) {
+    const head = pageHead('Find an event', `Pick a discipline or category in ${ctryName}. Use the gold flag button above to switch countries.`, 'mixed');
+    const discTiles = [
+      ['Target', 'target', '🎯 Target', 'Outdoor ranges, 18–90 m'],
+      ['Field', 'field', '🌲 Field', 'Bush courses, marked & unmarked'],
+      ['3D', '3d', isAU ? '🦌 3D & ABA' : '🦌 3D', 'Foam animals in the bush'],
+      ['Indoor', 'indoor', '🏠 Indoor', '18 m halls, 3-spot & Vegas'],
+      ['Clout', 'clout', '🏹 Clout', 'Long shots at a ground target']
+    ].map(([d, k, lbl, sub]) => {
+      const n = upVisible.filter(x => matchFindDisc(x, d)).length;
+      const ph = PH[k] || photo(k);
+      const isP = !!(ph && ph.shape === 'poster');
+      return `<button type="button" class="type th-${k}${isP ? ' type-poster' : ''} find-tile" data-ftile-disc="${esc(d)}" style="--img:url('${esc(isP ? ph.file : ph.sm)}');--pos:${esc(isP ? 'center' : (ph.pos || 'center'))}"><span class="type-name">${lbl}</span><span class="type-sub">${sub} · <b>${n} coming up</b></span></button>`;
+    });
+    const catTiles = [
+      ['club', 'club', '👥 Club events', 'Local club shoots & social days'],
+      ['coaching', 'coach', '🎓 Coaching & judging courses', 'Accreditation & official courses'],
+      ['youth', 'youth', '🧒 Youth training', 'Junior squads & youth sessions'],
+      ['come_try', 'come_try', '👋 Come & try', 'Beginner sessions & have-a-go days']
+    ].map(([c, k, lbl, sub]) => {
+      const n = upBase.filter(x => catOf(x) === c).length;
+      const ph = PH[k] || photo('mixed');
+      const isP = !!(ph && ph.shape === 'poster');
+      return `<button type="button" class="type find-tile find-tile-cat cat-${c}${isP ? ' type-poster' : ''}" data-ftile-cat="${esc(c)}" style="--img:url('${esc(isP ? ph.file : ph.sm)}');--pos:${esc(isP ? 'center' : (ph.pos || 'center'))}"><span class="type-name">${lbl}</span><span class="type-sub">${sub} · <b>${n} coming up</b></span></button>`;
+    });
+    return `${head}<div class="wrap find-flow find-landing">
+      <div class="find-mob-bar">
+        <label for="q" class="sr">Search events in ${esc(ctryName)}</label>
+        <input type="search" id="q" placeholder="Search ${esc(ctryName)} events, clubs, towns…" value="${esc(BF.q)}" aria-label="Search events in ${esc(ctryName)}" enterkeyhint="search">
+      </div>
+      <p class="find-ctry-bar" id="findCtryBar"><span class="find-ctry-pill">${ctryFlag} <b>${esc(ctryName)}</b></span><span class="note">${upVisible.length} upcoming event${upVisible.length === 1 ? '' : 's'} · tap any tile to browse</span></p>
+      <div class="types find-tiles" id="findTiles" aria-label="Disciplines and event categories">${discTiles.concat(catTiles, [(() => { const nSaved = mySavedEvents().filter(x => !(x._intl ? iPast(x) : isPast(x))).length; const ph = PH.my_events || photo('target'); const isP = !!(ph && ph.shape === 'poster'); return `<a class="type find-tile find-tile-cat cat-myevents${isP ? ' type-poster' : ''}" href="#/calendar" style="--img:url('${esc(isP ? ph.file : ph.sm)}');--pos:${esc(isP ? 'center' : (ph.pos || 'center'))}"><span class="type-name">★ My events</span><span class="type-sub">Your saved shoots, reminders &amp; calendar · <b>${nSaved} saved</b></span></a>`; })()]).join('')}</div>
+      <p class="center find-all-cta"><button type="button" class="btn alt" id="findBrowseAll">Browse all ${upVisible.length} upcoming ${esc(ctryName)} events →</button></p>
+    </div>`;
+  }
+
+  // EMBEDDED FILTERED VIEW (inside Find events)
+  if (isAU && BF.scope === 'g:awa') { BF.scope = 'all'; if (!BF.state) BF.state = 'WA'; }
+  const grp = isAU && BF.scope.startsWith('g:') ? BF.scope.slice(2) : null;
+  if (isAU && grp && !GROUPS.some(g => g[0] === grp)) BF.scope = 'all';
+
+  const SP = isAU && BF.q && typeof parseSmartSearch === 'function' ? parseSmartSearch(BF.q) : null;
+  const SM = !!(SP && SP.smart && !SP.nearMe);
+  const Q = isAU && BF.q ? parseQuery(SM ? SP.keywordQuery : BF.q) : null;
+  const qState = !!(Q && Q.states.length);
+
+  let vis = isAU
+    ? (grp ? countryPool.filter(x => inGrp(x, grp)) : Q ? countryPool.slice() : countryPool.filter(x => visible(x, !!BF.state || qState || BF.cat === 'club')))
+    : countryPool.slice();
+
+  const scopes = isAU
+    ? [['all', 'All Australia'], ...GROUPS.filter(g => g[0] !== 'awa').map(g => ['g:' + g[0], {aa:'Archery Australia', aba:'ABA', taa:'TAA'}[g[0]]])]
+    : isWorld
+      ? []
+      : [['all', `All ${ctryName}`], ...iOrgs(cc, countryPool)];
+
+  if (!isAU && BF.scope !== 'all' && !scopes.some(s => s[0] === BF.scope)) BF.scope = 'all';
+
+  const discs = isAU
+    ? [...new Set(vis.filter(x => (BF.past || !pastFn(x)) && isShoot(x) && !/^(meeting|judging|coaching)/i.test(x.discipline || '')).flatMap(discsOf))].sort()
+    : ['Target', 'Field', '3D', 'Indoor', 'Clout'].filter(d => vis.some(x => (BF.past || !pastFn(x)) && matchFindDisc(x, d)));
+  if (BF.disc && !discs.includes(BF.disc)) discs.push(BF.disc);
+
+  let list = vis;
+  if (isAU) {
+    if (BF.scope.startsWith('g:')) list = list.filter(x => inGrp(x, BF.scope.slice(2)));
+    else if (BF.scope === 'world') list = list.filter(x => x.world_level);
+    else if (BF.scope !== 'all') list = list.filter(x => x.country_code === BF.scope && !x.world_level && !['aba','archery-wa'].includes(x.org_id) || x.org_id === BF.scope);
+    if (BF.clubId) list = countryPool.filter(x => x.club_id === BF.clubId);
+    else if (BF.club) list = countryPool.filter(clubFilter(BF.club));
+  } else if (!isWorld && BF.scope !== 'all') {
+    list = list.filter(x => iOrgKey(x) === BF.scope);
+  }
+  if (isWorld && BF.ctry) list = list.filter(x => x.country_code === BF.ctry);
+
+  let stBase = list;
+  if (isAU && !BF.clubId && !BF.club && !Q && BF.cat !== 'club') stBase = list.filter(x => clubOk(x, Q));
+  const stCount = {};
+  stBase.forEach(x => {
+    const sc = isAU ? x.state_code : isUSA ? x.us_state : '';
+    if (sc && (BF.past || !pastFn(x))) stCount[sc] = (stCount[sc] || 0) + 1;
+  });
+  if (BF.state && !BF.clubId) list = list.filter(x => (isAU ? x.state_code : x.us_state) === BF.state);
+
+  const nHiddenClub = (isAU && !BF.clubId && !BF.club && !Q && BF.cat !== 'club') ? list.filter(x => !clubOk(x, Q) && (BF.past || !pastFn(x))).length : 0;
+  if (isAU && !BF.clubId && !BF.club && !Q && BF.cat !== 'club') list = list.filter(x => clubOk(x, Q));
+
+  const stateLabel = code => isAU ? ((STATES.find(s => s[0] === code) || [, code])[1]) : (US_ST[code] || code);
+  const scopeLabel = k => (scopes.find(x => x[0] === k) || [, k])[1];
+
+  const active = [
+    BF.day && `on ${esc(pd(BF.day).toLocaleDateString(LOC(), {weekday:'short', day:'numeric', month:'short', year:'numeric'}))}`,
+    BF.q && `search “${esc(BF.q)}”`,
+    BF.scope !== 'all' && esc(scopeLabel(BF.scope)),
+    BF.ctry && isWorld && esc(iName(BF.ctry)),
+    BF.state && esc(stateLabel(BF.state)),
+    BF.disc && `discipline ${esc(BF.disc)}`,
+    BF.cat && CATS[BF.cat] && CATS[BF.cat][2],
+    BF.ost && OST[BF.ost] && OST[BF.ost][2],
+    BF.club && CLUBF[BF.club],
+    BF.clubId && CLUB[BF.clubId] && `club: ${esc(CLUB[BF.clubId].name)}`
+  ].filter(Boolean);
+
+  if (BF.day) list = list.filter(x => datable(x) && x.start_date <= BF.day && evEnd(x) >= BF.day);
+  if (BF.disc) list = list.filter(x => matchFindDisc(x, BF.disc));
+  const tc = typeCounts(list.filter(x => BF.past || !pastFn(x)));
+  if (BF.cat) list = list.filter(x => catOf(x) === BF.cat);
+  if (isAU && BF.cat === 'club' && BF.mc) list = list.filter(x => followed().includes(x.club_id));
+  if (isAU && BF.ost) list = list.filter(x => x.org_status === BF.ost);
+
+  if (BF.q && BF.q.trim()) {
+    if (isAU && Q) list = list.filter(x => matchQ(x, Q));
+    else list = list.filter(x => iMatch(x, BF.q));
+  }
+
   let smartRelaxed = false;
-  if (SM) {
+  if (isAU && SM) {
     list = smartFilter(list, SP);
-    if (!list.some(x => !(x._intl ? iPast(x) : isPast(x))) && (SP.codes || SP.ranges.length)) {
+    if (!list.some(x => !pastFn(x)) && (SP.codes || SP.ranges.length)) {
       let alt = vis.filter(x => !x._ownerOnly);
       if (Q) alt = alt.filter(x => matchQ(x, Q));
-      if (INTL) { const have = new Set(alt.map(x => x.id)); alt = alt.concat(INTL.events.filter(x => !x._ownerOnly && !have.has(x.id) && (!Q || matchQ(x, Q)))); }
       alt = SP.codes ? smartPlaceOnly(alt, SP) : alt;
       if (alt.length) { list = alt; smartRelaxed = true; }
     }
   }
+
   const myD = myDated(), nClash = myD.length ? list.filter(x => !BF.past && !S.saved[x.id] && !S.entries[x.id] && clashes(x, myD).length).length : 0;
   if (BF.hideClash && myD.length) list = list.filter(x => S.saved[x.id] || S.entries[x.id] || !clashes(x, myD).length);
+
   let showPastNote = false;
   if (BF.hist) list = list.filter(x => isHist(x));
   else {
-    if (!Q) list = list.filter(x => !isHist(x));
-    if (!BF.past) { const up = list.filter(x => !isPast(x) || (Q && isHist(x))); if (!up.length && Q && list.length) showPastNote = true; else list = up; }
+    if (!BF.q.trim()) list = list.filter(x => !isHist(x));
+    if (!BF.past) {
+      const up = list.filter(x => !pastFn(x) || (BF.q.trim() && isHist(x)));
+      if (!up.length && BF.q.trim() && list.length) showPastNote = true;
+      else list = up;
+    }
   }
+
   const sk = x => x.book_anytime ? '9999-99' : x.start_date || '9999';
   const champQ = !!(Q && champQuery(Q.words));
   list.sort((a, b) => byChampThenDate(champQ, a, b, sk));
   const total = list.length;
   const undated = list.filter(x => !/^\d{4}-\d\d-\d\d$/.test(x.start_date || ''));
-  const stOpts = STATES.map(([c, n]) => [c, n, stCount[c] || 0]);
+
+  const stOpts = isAU
+    ? STATES.map(([c, n]) => [c, n, stCount[c] || 0])
+    : isUSA
+      ? Object.keys(stCount).sort((a, b) => (US_ST[a] || a).localeCompare(US_ST[b] || b)).map(c => [c, US_ST[c] || c, stCount[c] || 0])
+      : [];
+  const worldCtrs = isWorld
+    ? [...new Set(countryPool.filter(x => BF.past || !pastFn(x)).map(x => x.country_code).filter(Boolean))].sort((a, b) => iName(a).localeCompare(iName(b)))
+    : [];
+
   const browseRow = x => {
     const stt = ST(x.id);
     const stb = stt === 'paid' ? '<span class="b paid">✓$ Paid</span>' : stt === 'entered' ? '<span class="b ent">✓ Entered</span>' : '';
-    let place = x._intl ? [x.location, x.country_name].filter(Boolean).join(', ') : [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
-    if (x.host && place.toLowerCase().startsWith(String(x.host).toLowerCase())) place = place; else if (x.host) place = [x.host, place].filter(Boolean).join(' · ');
-    // Compact Find events cards (owner 25 Dec 2026): don't repeat the club name when the title already ends with it.
-    if (x.host && String(x.name || '').toLowerCase().includes(String(x.host).toLowerCase())) { const h = String(x.host).toLowerCase(); const pl = place.toLowerCase(); if (pl.startsWith(h)) { const rest = place.slice(String(x.host).length).replace(/^[\s,·]+/, ''); if (rest) place = rest; } }
-    return mcRow(Object.assign({}, x, {host: ''}), place, stb + catTag(x) + clubBadge(x) + clashBadge(x));
+    let place = x._intl
+      ? [x.location, x.us_state && US_ST[x.us_state] && !String(x.location || '').includes(US_ST[x.us_state]) ? US_ST[x.us_state] : '', isWorld ? x.country_name : ''].filter(Boolean).join(', ')
+      : [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
+    if (x.host && !place.toLowerCase().startsWith(String(x.host).toLowerCase())) place = [x.host, place].filter(Boolean).join(' · ');
+    if (x.host && String(x.name || '').toLowerCase().includes(String(x.host).toLowerCase())) {
+      const h = String(x.host).toLowerCase(), pl = place.toLowerCase();
+      if (pl.startsWith(h)) { const rest = place.slice(String(x.host).length).replace(/^[\s,·]+/, ''); if (rest) place = rest; }
+    }
+    return mcRow(Object.assign({}, x, {host: ''}), place, stb + catTag(x) + (isAU ? clubBadge(x) : '') + clashBadge(x));
   };
-  const head = pageHead('Find an event', 'Field, 3D, Target and Indoor events from the calendars you follow.', BF.cat === 'youth' && BF.scope !== 'g:aba' && PH.youth ? 'youth' : BF.cat === 'come_try' && PH.come_try ? 'come_try' : BF.scope === 'g:aba' ? abaKey(BF.disc === '3D' ? '3d' : 'field') : BF.cat === 'coaching' && PH.coach ? 'coach' : BF.disc === 'Field' && PH.field ? 'field' : {Field:'field','3D':'3d',Target:'target',Indoor:'indoor',Clout:'clout'}[BF.disc] || 'mixed');
-  const nMobFilters = [BF.scope !== 'all', !!BF.state, !!BF.disc, !!BF.cat, !!BF.ost, !!BF.club, !!BF.clubId, !!BF.past, !!BF.hist, !!BF.hideClash].filter(Boolean).length;
+
+  const ctxTitle = BF.cat && CATS[BF.cat] ? CATS[BF.cat][2] : BF.disc ? (BF.disc === '3D' && isAU ? '3D & ABA' : BF.disc) : 'All events';
+  const headPhoto = BF.cat === 'club' && PH.club ? 'club'
+    : BF.cat === 'youth' && BF.scope !== 'g:aba' && PH.youth ? 'youth'
+    : BF.cat === 'come_try' && PH.come_try ? 'come_try'
+    : BF.cat === 'coaching' && PH.coach ? 'coach'
+    : isAU && BF.scope === 'g:aba' ? abaKey(BF.disc === '3D' ? '3d' : 'field')
+    : BF.disc === 'Field' && PH.field ? 'field'
+    : {Field:'field','3D':'3d',Target:'target',Indoor:'indoor',Clout:'clout'}[BF.disc] || (isAU ? 'mixed' : PH[cHero(cc)] ? cHero(cc) : isUSA ? 'us_field' : '3d');
+  const head = pageHead(
+    BF.cat || BF.disc ? `${ctxTitle} – ${ctryName}` : `Find events – ${ctryName}`,
+    `${total} matching event${total === 1 ? '' : 's'} in ${ctryName}. Use Filters to narrow by organisation, state or discipline.`,
+    headPhoto
+  );
+
+  const nMobFilters = [BF.scope !== 'all', !!BF.state, !!BF.ctry, !!BF.disc, !!BF.cat, isAU && !!BF.ost, isAU && !!BF.club, isAU && !!BF.clubId, !!BF.past, !!BF.hist, !!BF.hideClash].filter(Boolean).length;
   const fOpen = !!BF.filtersOpen;
-  const orgHtml = `<section class="panel i-orgs" aria-labelledby="forgH"><h2 class="sec-h" id="forgH">Organisation</h2>
+
+  const orgHtml = scopes.length > 1 ? `<section class="panel i-orgs" aria-labelledby="forgH"><h2 class="sec-h" id="forgH">Organisation</h2>
     ${mDrop('Organisation', 'scope', scopes.map(([k, l]) => [k, l, BF.scope === k && !BF.club]))}
-    <div class="chips has-mdrop" role="group" aria-label="Organisation">${scopes.map(([k, l]) => `<button class="chip" data-scope="${esc(k)}" aria-pressed="${BF.scope === k && !BF.club}">${k === 'g:aba' ? abaLogo(32, 'chip-logo') : ''}${esc(l)}</button>`).join('')}</div></section>`;
-  const stHtml = AUS() ? `<section class="panel i-sts" aria-labelledby="fstH"><h2 class="sec-h" id="fstH">State</h2><p class="note">Western Australia includes Archery WA. Archery WA is the state body, so it is not listed with the organisations.</p>${stateChips('State', stOpts, BF.state, 'All states')}</section>` : '';
+    <div class="chips has-mdrop" role="group" aria-label="Organisation">${scopes.map(([k, l]) => `<button class="chip" data-scope="${esc(k)}" aria-pressed="${BF.scope === k && !BF.club}">${k === 'g:aba' ? abaLogo(32, 'chip-logo') : ''}${esc(l)}</button>`).join('')}</div></section>` : '';
+
+  const stHtml = (isAU || (isUSA && stOpts.length)) ? `<section class="panel i-sts" aria-labelledby="fstH"><h2 class="sec-h" id="fstH">${isUSA ? 'US State' : 'State'}</h2>${isAU ? '<p class="note">Western Australia includes Archery WA. Archery WA is the state body, so it is not listed with the organisations.</p>' : ''}${stateChips(isUSA ? 'US State' : 'State', stOpts, BF.state, 'All states')}</section>` : '';
+
+  const worldCtryHtml = isWorld && worldCtrs.length ? `<section class="panel" aria-labelledby="fwcH"><h2 class="sec-h" id="fwcH">Country</h2><label for="fCtry" class="sr">Country</label><select id="fCtry" aria-label="Country"><option value="">All countries</option>${worldCtrs.map(c => `<option value="${esc(c)}" ${BF.ctry === c ? 'selected' : ''}>${flag(iIso(c))} ${esc(iName(c))}</option>`).join('')}</select></section>` : '';
+
+  const fc = [];
+  if (BF.q) fc.push(['q', 'Search: “' + BF.q.trim() + '”']);
+  if (BF.scope !== 'all') fc.push(['scope', scopeLabel(BF.scope)]);
+  if (isWorld && BF.ctry) fc.push(['ctry', iName(BF.ctry)]);
+  if (BF.state) fc.push(['state', stateLabel(BF.state)]);
+  if (BF.disc) fc.push(['disc', BF.disc]);
+  if (BF.cat) fc.push(['cat', (CATS[BF.cat] || [, , BF.cat])[2]]);
+  if (isAU && BF.ost) fc.push(['ost', (OST[BF.ost] || [, , BF.ost])[2]]);
+  if (isAU && BF.club) fc.push(['club', CLUBF[BF.club] || BF.club]);
+  if (isAU && BF.clubId && CLUB[BF.clubId]) fc.push(['clubId', 'Club: ' + CLUB[BF.clubId].name]);
+  if (BF.day) fc.push(['day', 'On ' + pd(BF.day).toLocaleDateString(LOC(), {day: 'numeric', month: 'short'})]);
+  if (BF.past) fc.push(['past', 'Showing finished']);
+  if (BF.hist) fc.push(['hist', 'Historical']);
+  if (BF.hideClash) fc.push(['hideClash', 'Hiding clashes']);
+  if (isAU && !grp && !BF.state && !qState && S.states.length) fc.push(['sstates', 'Your states: ' + S.states.join(', ')]);
+
   return `${head}<div class="wrap find-flow">
+    <div class="find-back-bar">
+      <button type="button" class="btn alt find-back-btn" id="findBackTiles">← All categories</button>
+      <span class="find-ctx">${ctryFlag} ${esc(ctryName)}${ctxTitle ? ' · ' + esc(ctxTitle) : ''}</span>
+    </div>
     <div class="find-mob-bar">
-      <label for="q" class="sr">Search events</label>
-      <input type="search" id="q" placeholder="Search events, clubs, towns…" value="${esc(BF.q)}" aria-label="Search events" enterkeyhint="search">
+      <label for="q" class="sr">Search events in ${esc(ctryName)}</label>
+      <input type="search" id="q" placeholder="Search ${esc(ctryName)} events, clubs, towns…" value="${esc(BF.q)}" aria-label="Search events in ${esc(ctryName)}" enterkeyhint="search">
       <button type="button" id="findFilterToggle" class="btn alt find-filter-btn" aria-expanded="${fOpen}" aria-controls="findFiltersDrawer">⚙ Filters${nMobFilters ? ` <span class="ffb-cnt">${nMobFilters}</span>` : ''}</button>
     </div>
-    ${(() => { const fc = [];
-      if (BF.q) fc.push(['q', 'Search: “' + BF.q.trim() + '”']);
-      if (BF.scope !== 'all') fc.push(['scope', (scopes.find(x => x[0] === BF.scope) || [, BF.scope])[1]]);
-      if (BF.state) fc.push(['state', (STATES.find(s => s[0] === BF.state) || [, BF.state])[1]]);
-      if (BF.disc) fc.push(['disc', BF.disc]);
-      if (BF.cat) fc.push(['cat', (CATS[BF.cat] || [, , BF.cat])[2]]);
-      if (BF.ost) fc.push(['ost', (OST[BF.ost] || [, , BF.ost])[2]]);
-      if (BF.club) fc.push(['club', CLUBF[BF.club] || BF.club]);
-      if (BF.clubId && CLUB[BF.clubId]) fc.push(['clubId', 'Club: ' + CLUB[BF.clubId].name]);
-      if (BF.day) fc.push(['day', 'On ' + pd(BF.day).toLocaleDateString(LOC(), {day: 'numeric', month: 'short'})]);
-      if (BF.past) fc.push(['past', 'Showing finished']);
-      if (BF.hist) fc.push(['hist', 'Historical']);
-      if (BF.hideClash) fc.push(['hideClash', 'Hiding clashes']);
-      if (!grp && !BF.state && !qState && S.states.length && AUS()) fc.push(['sstates', 'Your states: ' + S.states.join(', ')]);
-      return fc.length ? `<div class="find-active" aria-label="Active filters">${fc.map(([k, l]) => `<button type="button" class="fa-chip" data-fx="${esc(k)}" aria-label="Remove filter: ${esc(l)}">${esc(l)} <span aria-hidden="true">✕</span></button>`).join('')}<button type="button" class="fa-clear" data-fx="all-clear">Clear all</button></div>` : ''; })()}
+    ${fc.length ? `<div class="find-active" aria-label="Active filters">${fc.map(([k, l]) => `<button type="button" class="fa-chip" data-fx="${esc(k)}" aria-label="Remove filter: ${esc(l)}">${esc(l)} <span aria-hidden="true">✕</span></button>`).join('')}<button type="button" class="fa-clear" data-fx="all-clear">Clear all</button></div>` : ''}
     <div id="findFiltersDrawer" class="find-filters-drawer${fOpen ? ' is-open' : ''}">
-      ${clubNotice()}${orgHtml}${typeSel(BF.cat, tc)}${BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}${stHtml}
+      ${isAU ? clubNotice() : ''}${orgHtml}${worldCtryHtml}${typeSel(BF.cat, tc)}${isAU && BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}${stHtml}
       <section class="panel find-more-filters" aria-label="More filters"><div class="filters">
-        <label for="ost" class="sr">Organisation status</label><select id="ost" aria-label="Organisation status"><option value="">All – any status</option>${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${BF.ost === k ? 'selected' : ''}>${v[0]} ${v[2]}</option>`).join('')}</select>
+        ${isAU ? `<label for="ost" class="sr">Organisation status</label><select id="ost" aria-label="Organisation status"><option value="">All – any status</option>${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${BF.ost === k ? 'selected' : ''}>${v[0]} ${v[2]}</option>`).join('')}</select>` : ''}
         <label for="disc" class="sr">Discipline</label><select id="disc" aria-label="Discipline"><option value="">All disciplines</option>${discs.map(d => `<option ${BF.disc === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
         <div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Show finished</label>
-        <label class="chk"><input type="checkbox" id="hist" ${BF.hist ? 'checked' : ''}> Show historical</label>
+        ${isAU ? `<label class="chk"><input type="checkbox" id="hist" ${BF.hist ? 'checked' : ''}> Show historical</label>` : ''}
         ${myD.length ? `<label class="chk hide-clash"><input type="checkbox" id="hideClash" ${BF.hideClash ? 'checked' : ''}> ⚠️ Hide clashes with my events${BF.hideClash ? '' : ` (${nClash})`}</label>` : ''}</div>
-        <p class="note"><a href="#/historical">Historical events</a> such as Brisbane 1982 and Delhi 2010 Commonwealth Games archery stay off the upcoming calendar.</p>
       </div></section>
     </div>
     <section class="panel i-cal" id="findCal" aria-labelledby="fcalH"><h2 class="sec-h" id="fcalH">Calendar</h2>
     <div class="browse"><div class="filters find-status-notes">
-      ${SM ? smartBrowseBanner(SP, smartRelaxed, total) : ''}${Q ? `<p class="qcount" id="qCount" aria-live="polite">${total ? `${total} event${total !== 1 ? 's' : ''} match “${esc(BF.q.trim())}”` : `No events match “${esc(BF.q.trim())}”.`} <a href="#/search?q=${esc(encodeURIComponent(BF.q.trim()))}" class="gs-all">Search every country, club and organisation →</a></p>` : ''}
+      ${SM ? smartBrowseBanner(SP, smartRelaxed, total) : ''}${BF.q.trim() ? `<p class="qcount" id="qCount" aria-live="polite">${total ? `${total} event${total !== 1 ? 's' : ''} match “${esc(BF.q.trim())}”` : `No events match “${esc(BF.q.trim())}”.`} <a href="#/search?q=${esc(encodeURIComponent(BF.q.trim()))}" class="gs-all">Search every country, club and organisation →</a></p>` : ''}
       ${showPastNote ? `<p class="note" id="pastNote">◷ No upcoming events match – showing finished events.</p>` : ''}
-      ${BF.clubId && CLUB[BF.clubId] ? `<p class="club-filter"><button type="button" class="chip" id="clubChipX" aria-pressed="true" aria-label="Remove club filter ${esc(CLUB[BF.clubId].name)}">Club: ${esc(CLUB[BF.clubId].name)} ✕</button></p>` : ''}
-      ${active.length && total ? `<p class="note" id="activeF">Filtered by: ${active.join(' · ')}</p><button type="button" class="btn gold f-back" id="clearF2">← Back to all events</button>` : ''}
+      ${isAU && BF.clubId && CLUB[BF.clubId] ? `<p class="club-filter"><button type="button" class="chip" id="clubChipX" aria-pressed="true" aria-label="Remove club filter ${esc(CLUB[BF.clubId].name)}">Club: ${esc(CLUB[BF.clubId].name)} ✕</button></p>` : ''}
       ${!total && active.length ? `<div class="empty">No events match: ${active.join(' · ')}. <button class="btn alt" id="clearF">✕ Clear filters</button></div>` : ''}
-</div></div>
-    ${champQ ? champStrip(list, browseRow) : ''}
-    ${monthCal('find-au', list, browseRow, {sig: [BF.q, BF.scope, BF.state, BF.disc, BF.cat, BF.ost, BF.club, BF.clubId, BF.mc, BF.past, BF.hideClash, BF.day].join('|'), cc: 'AUS', past: x => x._intl ? iPast(x) : isPast(x), label: 'Find events', mobileListFirst: true, findUx: true})}
-    <p class="note" id="countNote">${total} event${total !== 1 ? 's' : ''} on this calendar. Change ${AUS() ? 'states &amp; organisations' : 'countries &amp; bodies'} in <a href="#/settings">Settings</a>.${nHiddenClub ? ` <span id="clubOnlyNote">${nHiddenClub} club-only event${nHiddenClub !== 1 ? 's' : ''} (club championships, members only) hidden – add your club in <a href="#/clubs">My clubs</a> to see them.</span>` : ''}</p>
+    </div></div>
+    ${isAU && champQ ? champStrip(list, browseRow) : ''}
+    ${monthCal('find-' + cc.toLowerCase(), list, browseRow, {sig: [cc, BF.q, BF.scope, BF.ctry, BF.state, BF.disc, BF.cat, BF.ost, BF.club, BF.clubId, BF.mc, BF.past, BF.hideClash, BF.day].join('|'), cc: isWorld ? homeCode() : cc, past: pastFn, label: `Find events – ${ctryName}`, mobileListFirst: true, findUx: true})}
+    <p class="note" id="countNote">${total} event${total !== 1 ? 's' : ''} in ${esc(ctryName)}. ${isAU ? 'Change states &amp; organisations in <a href="#/settings">Settings</a>.' : 'Switch countries anytime using the gold flag button above.'}${nHiddenClub ? ` <span id="clubOnlyNote">${nHiddenClub} club-only event${nHiddenClub !== 1 ? 's' : ''} hidden – add your club in <a href="#/clubs">My clubs</a> to see them.</span>` : ''}</p>
     ${undated.length ? `<details class="mc-tba"><summary>Dates not published yet (${undated.length})</summary>${undated.map(browseRow).join('')}</details>` : ''}
     ${adSlot('feed')}</section></div>`;
 }
-function bindBrowse(){
+function bindBrowse(arg){
+  const cc = browseCountryCode(arg);
+  const mcalKey = 'find-' + cc.toLowerCase();
+  const q = $('#q');
+  if (q) {
+    q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(bindBrowse.t); BF.q = q.value; if (BF.q.trim()) BF.allEvents = true; render(); const n = $('#q'); if (n) n.blur(); } };
+    q.oninput = () => {
+      BF.q = q.value; gcSearch(q.value); clearTimeout(bindBrowse.t);
+      bindBrowse.t = setTimeout(() => {
+        if (!(location.hash || '').startsWith('#/browse')) return;
+        BF.typing = true; render(); BF.typing = false;
+        const n = $('#q'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+      }, 250);
+    };
+  }
+  document.querySelectorAll('[data-ftile-disc]').forEach(b => b.onclick = () => {
+    resetBrowseFilters();
+    BF.disc = b.dataset.ftileDisc;
+    render(); window.scrollTo(0, 0);
+  });
+  document.querySelectorAll('[data-ftile-cat]').forEach(b => b.onclick = () => {
+    resetBrowseFilters();
+    BF.cat = b.dataset.ftileCat;
+    render(); window.scrollTo(0, 0);
+  });
+  const ba = $('#findBrowseAll');
+  if (ba) ba.onclick = () => { resetBrowseFilters(); BF.allEvents = true; render(); window.scrollTo(0, 0); };
+  const bk = $('#findBackTiles');
+  if (bk) bk.onclick = () => { resetBrowseFilters(); render(); window.scrollTo(0, 0); };
+
   const ft = $('#findFilterToggle'), fd = $('#findFiltersDrawer');
   if (ft && fd) {
     ft.onclick = () => { BF.filtersOpen = !BF.filtersOpen; fd.classList.toggle('is-open', BF.filtersOpen); ft.setAttribute('aria-expanded', String(BF.filtersOpen)); if (BF.filtersOpen) { const first = fd.querySelector('select,button,input'); first && first.focus(); } };
     fd.addEventListener('keydown', e => { if (e.key === 'Escape' && BF.filtersOpen) { BF.filtersOpen = false; fd.classList.remove('is-open'); ft.setAttribute('aria-expanded', 'false'); ft.focus(); } });
   }
   const toCal = () => { const r = $('#findCal'); if (r) r.scrollIntoView({block: 'start', behavior: 'smooth'}); };
-  const q = $('#q'); q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(bindBrowse.t); BF.q = q.value; render(); const n = $('#q'); if (n) n.blur(); toCal(); } };
   const ssc = $('#ssClear'); if (ssc) ssc.onclick = () => { BF.q = ''; render(); };
-  q.oninput = () => { BF.q = q.value; gcSearch(q.value); clearTimeout(bindBrowse.t); bindBrowse.t = setTimeout(() => { if (!(location.hash || '').startsWith('#/browse')) return; BF.typing = true; render(); BF.typing = false; const n = $('#q'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); };
-  document.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => { BF.scope = b.dataset.scope; BF.club = ''; BF.clubId = ''; BF.disc = ''; render(); });
-  document.querySelectorAll('[data-pst]').forEach(b => b.onclick = () => { BF.state = b.dataset.pst; render(); toCal(); });
+  document.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => { BF.scope = b.dataset.scope; BF.club = ''; BF.clubId = ''; BF.findMon = ''; render(); });
+  document.querySelectorAll('[data-pst]').forEach(b => b.onclick = () => { BF.state = b.dataset.pst; BF.findMon = ''; render(); toCal(); });
   document.querySelectorAll('[data-clubf]').forEach(b => b.onclick = () => { BF.club = BF.club === b.dataset.clubf ? '' : b.dataset.clubf; render(); });
+  const fcSel = $('#fCtry'); if (fcSel) fcSel.onchange = e => { BF.ctry = e.target.value; BF.findMon = ''; render(); };
   bindClubNotice();
-  const clr = () => { Object.assign(BF, {day:'', q:'', disc:'', cat:'', ost:'', state:'', club:'', clubId:'', mc:false, limit:60}); if (S.states.length) { S.states = []; save(); } render(); };
+  const clr = () => { resetBrowseFilters(); if (S.states.length) { S.states = []; save(); } render(); window.scrollTo(0, 0); };
   ['#clearF', '#clearF2'].forEach(s => { const b = $(s); if (b) b.onclick = clr; });
   const cx = $('#clubChipX'); if (cx) cx.onclick = () => { BF.clubId = ''; render(); };
-  $('#disc').onchange = e => { BF.disc = e.target.value; render(); };
-  document.querySelectorAll('[data-tcat]').forEach(b => b.onclick = () => {
-    if (b.dataset.tcat === 'club') { location.hash = '#/calendars/club-events' + (BF.state ? '?st=' + BF.state : ''); return; }
-    BF.cat = b.dataset.tcat; render();
-  });
+  const ds = $('#disc'); if (ds) ds.onchange = e => { BF.disc = e.target.value; BF.findMon = ''; render(); };
+  document.querySelectorAll('[data-tcat]').forEach(b => b.onclick = () => { BF.cat = b.dataset.tcat; BF.findMon = ''; render(); });
   bindClubDrop(BF);
-  $('#ost').onchange = e => { BF.ost = e.target.value; render(); };
-  $('#past').onchange = e => { BF.past = e.target.checked; render(); };
+  const ost = $('#ost'); if (ost) ost.onchange = e => { BF.ost = e.target.value; render(); };
+  const past = $('#past'); if (past) past.onchange = e => { BF.past = e.target.checked; render(); };
   const hist = $('#hist'); if (hist) hist.onchange = e => { BF.hist = e.target.checked; if (BF.hist) BF.past = true; render(); };
   const hc = $('#hideClash'); if (hc) hc.onchange = e => { BF.hideClash = e.target.checked; render(); };
   bindMcal();
   const fm = $('#findMore'); if (fm) fm.onclick = () => { const pg = innerWidth <= 760 ? 15 : 24; BF.findN = (BF.findN || pg) + pg; const y = scrollY; render(); scrollTo(0, y); const nb = $('#findMore'); if (nb) nb.focus({preventScroll: true}); };
-  document.querySelectorAll('[data-findmon]').forEach(b => b.onclick = () => { BF.findMon = b.dataset.findmon || ''; const st = MCAL['find-au']; if (st) { st.d = ''; if (BF.findMon) st.m = BF.findMon; } const y = scrollY; render(); scrollTo(0, y); });
-  document.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { const k = b.dataset.fx; if (k === 'all-clear') { Object.assign(BF, {day:'', q:'', disc:'', cat:'', ost:'', state:'', club:'', clubId:'', mc:false, past:false, hist:false, hideClash:false, scope:'all'}); if (S.states.length) { S.states = []; save(); } render(); return; } if (k === 'q') BF.q = ''; else if (k === 'state') BF.state = ''; else if (k === 'disc') BF.disc = ''; else if (k === 'cat') { BF.cat = ''; BF.mc = false; } else if (k === 'ost') BF.ost = ''; else if (k === 'club') BF.club = ''; else if (k === 'clubId') BF.clubId = ''; else if (k === 'day') BF.day = ''; else if (k === 'scope') BF.scope = 'all'; else if (k === 'past') { BF.past = false; BF.hist = false; } else if (k === 'hist') BF.hist = false; else if (k === 'hideClash') BF.hideClash = false; else if (k === 'sstates') { S.states = []; save(); } render(); });
+  document.querySelectorAll('[data-findmon]').forEach(b => b.onclick = () => { BF.findMon = b.dataset.findmon || ''; const st = MCAL[mcalKey]; if (st) { st.d = ''; if (BF.findMon) st.m = BF.findMon; } const y = scrollY; render(); scrollTo(0, y); });
+  document.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => {
+    const k = b.dataset.fx;
+    if (k === 'all-clear') { resetBrowseFilters(); if (S.states.length) { S.states = []; save(); } render(); window.scrollTo(0, 0); return; }
+    if (k === 'q') BF.q = '';
+    else if (k === 'state') BF.state = '';
+    else if (k === 'ctry') BF.ctry = '';
+    else if (k === 'disc') BF.disc = '';
+    else if (k === 'cat') { BF.cat = ''; BF.mc = false; }
+    else if (k === 'ost') BF.ost = '';
+    else if (k === 'club') BF.club = '';
+    else if (k === 'clubId') BF.clubId = '';
+    else if (k === 'day') BF.day = '';
+    else if (k === 'scope') BF.scope = 'all';
+    else if (k === 'past') { BF.past = false; BF.hist = false; }
+    else if (k === 'hist') BF.hist = false;
+    else if (k === 'hideClash') BF.hideClash = false;
+    else if (k === 'sstates') { S.states = []; save(); }
+    BF.findMon = '';
+    render();
+  });
 }
-
 function myEntry(x){
   const s = ST(x.id), en = S.entries[x.id] || {};
   return `<div class="myent" id="myEntry"><h2 class="sec">My entry</h2>
@@ -1551,13 +1762,14 @@ function vCalendar(){
   const done = x => endMs(x) <= Date.now(), byEnd = (a, b) => endMs(a) - endMs(b) || ((a.start_date || '') < (b.start_date || '') ? -1 : 1);
   const split = L => [L.filter(x => !done(x)), L.filter(done).sort(byEnd)];
   const up = mine.filter(x => !done(x)), past = mine.filter(done).sort(byEnd), [mUp, mPast] = split(inMonth);
-  return `${pageHead('My events', 'Your saved events, month by month.', 'target')}<div class="wrap narrow"><a class="btn gold block mcc-quick" href="#/cards">🪪 My membership cards${MCD.list.length ? ` (${MCD.list.length})` : ''}</a>  <div class="calnav"><button id="pm" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button id="nm" aria-label="Next month">›</button></div>
+  return `${pageHead('My events', 'Your saved events, month by month.', PH.my_events ? 'my_events' : 'target')}<div class="wrap narrow"><a class="btn gold block mcc-quick" href="#/cards">🪪 My membership cards${MCD.list.length ? ` (${MCD.list.length})` : ''}</a>  <div class="calnav"><button id="pm" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button id="nm" aria-label="Next month">›</button></div>
   <div class="grid">${g}</div>
   ${CD && CD.slice(0, 7) === iso(first).slice(0, 7) ? dayPanel(CD, byDay[CD] || []) : ''}
   ${clashPairsHtml()}
   <div class="legend"><span class="b lg-day">club logo</span><span class="b lg-day">✓ entered</span><span class="b lg-day">✓$ entered + paid</span><span class="b lg-today">□ today</span>${followed().length ? '<span class="b lg-day"><span class="fdot lg" aria-hidden="true"></span> your clubs</span>' : ''}</div><p class="note">Tap any day to see events from your clubs. Tap a finished day to see the results.</p>
   ${inMonth.length ? `${mUp.length ? `<details class="past-shoots"><summary><h2 class="sec-h">Next to come in ${MONL[m]} (${mUp.length})</h2></summary><div class="mcl-list">${mUp.map(x => mcRow(x, [x.location, x.state || x.country_name].filter(Boolean).join(', '), ST(x.id) === 'paid' ? '<span class="b paid">✓$ Paid</span>' : ST(x.id) === 'entered' ? '<span class="b ent">✓ Entered</span>' : '')).join('')}</div></details>` : ''}
   ${mPast.length ? `<details class="past-shoots"><summary><h2 class="sec-h">Past in ${MONL[m]} (${mPast.length})</h2></summary><div class="mcl-list">${mPast.map(x => mcRow(x, [x.location, x.state || x.country_name].filter(Boolean).join(', '), (ST(x.id) === 'paid' ? '<span class="b paid">✓$ Paid</span>' : ST(x.id) === 'entered' ? '<span class="b ent">✓ Entered</span>' : '') + '<span class="b past">Finished</span>')).join('')}</div></details>` : ''}` : `<p class="note">Nothing saved in ${MONL[m]}. Use the arrows to change month.</p>`}
+  ${myEntriesPanel()}
   ${up.length ? `<button class="btn block" id="icsAll">▦ Export all to phone calendar (.ics)</button>` : `<div class="empty">Nothing saved yet. Tap ☆ on events in <a href="#/browse">Find events</a>.</div>`}</div>`;
 }
 function bindCalendar(){
@@ -1570,6 +1782,17 @@ function bindCalendar(){
   const a = $('#icsAll'); if (a) a.onclick = () => downloadIcs(mySavedEvents().filter(x => x && x.start_date && !isPast(x)), 'my-archery-shoots');
 }
 
+function myEntriesPanel(){
+  const ids = Object.keys(S.saved).filter(id => BYID[id] && !BYID[id].info_only);
+  const by = st => ids.filter(id => ST(id) === st).map(id => BYID[id]);
+  const pastOf = x => x._intl ? iPast(x) : isPast(x);
+  const paid = by('paid'), ent = by('entered').filter(x => !pastOf(x)), todo = by('none').filter(x => !pastOf(x));
+  const tot = {}; paid.forEach(x => { const e = S.entries[x.id]; const v = e && parseFloat(e.amount); if (!isNaN(v)) tot[e.currency || 'AUD'] = (tot[e.currency || 'AUD'] || 0) + v; });
+  const totTxt = Object.keys(tot).length ? Object.entries(tot).map(([c, v]) => `${c} ${v.toFixed(2)}`).join(' + ') : '';
+  const byDate = (a, b) => (a.entry_close_date || a.start_date || '9') < (b.entry_close_date || b.start_date || '9') ? -1 : 1;
+  const buckets = [['☐ Still to enter', todo, 'ent-todo'], ['$ Entered – still to pay', ent, 'ent-pay'], ['✓$ Entered + paid', paid, 'ent-paid']].map(([h, L, k]) => `<h3>${h} (${L.length})</h3>${L.length ? `<div class="mcl-list">${L.slice().sort(byDate).map(x => { const e = S.entries[x.id] || {}; const extra = k === 'ent-paid' ? `<span class="b paid">$ Paid${e.amount ? ' ' + esc(e.currency || 'AUD') + ' ' + esc(e.amount) : ''}</span>` : k === 'ent-pay' ? '<span class="b ent">✓ Entered</span>' : '<span class="b">☐ To enter</span>'; return mcRow(x, [x.location, x.state || x.country_name].filter(Boolean).join(', '), extra); }).join('')}</div>` : `<p class="note">${k === 'ent-todo' ? 'Nothing waiting. 👍' : k === 'ent-pay' ? 'Nothing to pay.' : 'Tick “I’ve entered” and “I’ve paid” on any event to track it here.'}</p>`}`).join('');
+  return `<details class="past-shoots my-entries-sec" id="myEntriesSec"><summary><h2 class="sec-h">Entries &amp; payments (${ids.length}${totTxt ? ' · ' + esc(totTxt) : ''})</h2></summary><div class="panel dark"><div class="kicker">Total entry fees recorded</div><div class="big">${totTxt || '—'}</div></div>${buckets}</details>`;
+}
 function vEntries(){
   setTitle('Entries & payments');
   const ids = Object.keys(S.saved).filter(id => BYID[id] && !BYID[id].info_only);
@@ -3633,7 +3856,7 @@ function iso3of(cc){
   const x = INTL && INTL.events.find(e => e.iso2 === cc || e.country_code === cc); return x ? x.country_code : '';
 }
 const homeCode = () => S.homeCountry || (() => { try { return sessionStorage.getItem(GEO3) || ''; } catch { return ''; } })() || 'AUS';
-const homeHash = c => !c || c === 'AUS' ? '#/home' : c === 'WORLD' ? '#/intl/WORLD' : '#/home/' + c;
+const homeHash = c => !c || c === 'AUS' || c === 'WORLD' ? '#/home' : '#/home/' + c;
 const LOC = () => ({USA: 'en-US', CAN: 'en-CA', AUS: 'en-AU', NZL: 'en-NZ'})[homeCode()] || 'en-GB';
 const SUN_WEEK = ['USA', 'CAN', 'MEX', 'JPN', 'KOR', 'BRA', 'PHI', 'TPE'];
 const VTZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
@@ -3664,7 +3887,7 @@ async function geoLand(){
 function setHomeLinks(){
   const c = homeCode(), h = homeHash(c);
   document.querySelectorAll('.nav a[data-tab=home], .site-head .logo').forEach(a => a.setAttribute('href', h));
-  const fe = $('.nav a[data-tab=browse]'); if (fe) fe.setAttribute('href', c === 'WORLD' ? '#/intl/WORLD' : '#/browse');   // other countries: Find events opens on their own events (owner 2 Nov 2026)
+  const fe = $('.nav a[data-tab=browse]'); if (fe) fe.setAttribute('href', '#/browse');   // unified Find events follows the gold country switcher (owner 25 Dec 2026)
   const ca = $('.nav a[data-tab=calendars]'); if (ca) ca.setAttribute('href', c === 'AUS' || c === 'WORLD' ? '#/calendars/aba' : '#/calendars/' + c);   // Calendars follows the country (owner 2 Nov 2026)
   const b = $('#ctrySw'); if (b) { const cur = pageCtry() || c; b.innerHTML = `<span class="ctry-flag" aria-hidden="true">${cur === 'AUS' ? flag('AU') : cur === 'WORLD' ? '🌐' : flag(iIso(cur))}</span><span class="pl ctry-name">${esc(cur === 'AUS' ? 'Australia' : iName(cur))}</span><span class="ctry-caret" aria-hidden="true">▾</span>`; b.setAttribute('aria-label', `Country: ${cur === 'AUS' ? 'Australia' : iName(cur)}. Change country`); }
 }
@@ -3686,7 +3909,7 @@ function ctryMenu(){
   document.body.appendChild(m);
   m.style.top = (r.bottom + scrollY + 6) + 'px'; m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + 'px';
   b.setAttribute('aria-expanded', 'true'); const f = m.querySelector('[aria-checked=true]') || m.querySelector('button'); f && f.focus();
-  m.onclick = e => { const t = e.target.closest('[data-cm]'); if (!t) return; S.homeCountry = t.dataset.cm; save(); m.remove(); b.setAttribute('aria-expanded', 'false'); CM = null; setHomeLinks(); location.hash = homeHash(S.homeCountry); if (location.hash === homeHash(S.homeCountry)) softRenderForce(); };
+  m.onclick = e => { const t = e.target.closest('[data-cm]'); if (!t) return; S.homeCountry = t.dataset.cm; save(); m.remove(); b.setAttribute('aria-expanded', 'false'); CM = null; resetBrowseFilters(); setHomeLinks(); const curH = (location.hash || '').split('?')[0]; if (curH === '#/browse' || curH.startsWith('#/browse/') || curH === '#/intl' || curH.startsWith('#/intl/')) { if (curH !== '#/browse') location.hash = '#/browse'; else render(); } else { const nh = homeHash(S.homeCountry); if (location.hash === nh) softRenderForce(); else location.hash = nh; } };
   m.onkeydown = e => { if (e.key === 'Escape') { m.remove(); b.setAttribute('aria-expanded', 'false'); b.focus(); } };
   setTimeout(() => document.addEventListener('click', function off(e){ if (!m.contains(e.target) && e.target !== b && !b.contains(e.target)) { m.remove(); b.setAttribute('aria-expanded', 'false'); } if (!document.body.contains(m)) document.removeEventListener('click', off); }), 0);
 }
@@ -3707,7 +3930,7 @@ function vCountryHome(code){
   if (!INTL) { loadIntl().then(() => { if (curHomePage() === code) softRenderForce(); }).catch(() => {}); return hero.replace('NEXTCARD', '').replace('SPHERO', spHero(String(iIso(code) || code).toLowerCase(), 'home')) + '<div class="wrap"><p class="loading">Loading events…</p></div>'; }
   const all = INTL.events.filter(x => x.country_code === code), up = all.filter(x => !iPast(x) && x.status !== 'cancelled').sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
   const maj = up.filter(isMajor), nReg = up.filter(x => entryUrl(x)).length, orgs = [...new Set(up.map(x => x.source_name || x.org).filter(Boolean))];
-  const mine = Object.keys(S.saved).map(id => BYID[id]).filter(x => x && x.country_code === code && !iPast(x)).sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
+  const mine = mySavedEvents().filter(x => !(x._intl ? iPast(x) : isPast(x))).sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
   const majNext = maj.find(x => x.start_date);
   const nx = mine[0] || majNext;
   const next = nx ? `<a class="next-card" href="#/shoot/${esc(encodeURIComponent(nx.id))}"><span class="kicker">${mine[0] ? 'Your next event' : 'Next major event'}</span>${bigCd(nx)}
@@ -3725,14 +3948,14 @@ function vCountryHome(code){
     ${newsCard(code)}
     ${spStrip(cc)}
     ${up.length ? '' : `<section class="panel iempty"><h2 class="sec-h">No upcoming events in ${the}${esc(nm)} yet</h2><p>Run a club or tournament there? Send it in and we'll add it.</p><p class="iacts"><a class="btn gold" href="#/submit?country=OTHER">➕ Submit an event</a> <a class="btn alt" href="#/intl/WORLD">🌐 World events</a></p></section>`}
-    ${disc.length ? `<h2 class="sec-h">Pick your discipline</h2><div class="types">${disc.map(d => `<a class="type${d.ph ? '' : ' type-plain'}${d.ph && /-guide\.jpg/.test(d.ph.file || '') ? ' type-poster' : ''}" href="#/intl/${esc(code)}" data-chd="${esc(d.lbl)}" style="${d.ph ? `--img:url('${esc(/-guide\.jpg/.test(d.ph.file || '') ? d.ph.file : d.ph.sm)}');--pos:${esc(/-guide\.jpg/.test(d.ph.file || '') ? 'center' : (d.ph.pos || 'center'))}` : ''}"><span class="type-name">${esc(d.lbl)}</span><span class="type-sub">${d.n} coming up${d.by.length ? ' · ' + esc(d.by.join(', ')) : ''}</span></a>`).join('')}</div>` : ''}
-    ${up.filter(x => catOf(x) === 'club').length ? `<p class="center"><a class="chip" href="#/intl/${esc(code)}?club=1">👥 Club events <small>${up.filter(x => catOf(x) === 'club').length}</small></a></p>` : ''}
-    ${up.length ? `<section id="chMaj"><h2 class="sec-h">Calendar</h2><p class="note">${maj.length ? `${maj.length} of these are majors or championships. They are marked on the calendar.` : 'No major events listed yet.'}</p>${monthCal('ch-' + code, up, x => mcRow(x, [x.location, x.us_state && US_ST[x.us_state] && !String(x.location || '').includes(US_ST[x.us_state]) && US_ST[x.us_state]].filter(Boolean).join(', '), isMajor(x) ? '<span class="b world">🏆 Major</span>' : ''), {sig: String(up.length) + (up[0] ? up[0].id : ''), cc: code, past: iPast, label: nm + ' calendar'})}</section>` : ''}
-    ${sts.length ? `<h2 class="sec-h">By state</h2><div class="chips" role="group" aria-label="Events by US state">${sts.map(([s, n]) => `<a class="chip" href="#/intl/USA" data-chst="${s}">${esc(US_ST[s] || s)} <small>${n}</small></a>`).join('')}</div>` : ''}
+    <section class="panel home-quick" aria-label="Quick links">
+      <div class="hq-copy"><h2 class="sec-h">Explore ${esc(nm)} events</h2><p class="note">Browse Target, Field, 3D, Indoor, Clout, Club events, Coaching &amp; judging, Youth training and Come &amp; try in Find events.</p></div>
+      <div class="hq-actions"><a class="btn gold" href="#/browse">Open Find events →</a><a class="btn alt" href="#/calendar">★ My events (${mine.length})</a></div>
+    </section>
     ${iClubsPanel(code)}
     ${appVideoBox()}
     ${clubCta()}
-    <p class="center see-all"><a class="btn" href="#/intl/${esc(code)}">See all ${esc(nm)} events →</a></p>
+    <p class="center see-all"><a class="btn" href="#/browse">Open Find events →</a></p>
   </div>`;
 }
 function bindCountryHome(code){
@@ -3861,7 +4084,7 @@ function vNotFound(kind, id){
 }
 function bindNotFound(){ const f = $('#nfSearch'); if (!f) return; f.onsubmit = e => { e.preventDefault(); gsGo($('#nfq').value); }; }
 /* Friendly aliases for links people type or share. */
-const ROUTE_ALIAS = {find: '#/browse', events: '#/browse', international: '#/intl', world: '#/intl/world', 'my-events': '#/calendar', myevents: '#/calendar', 'whats-new': '#/whatsnew', newsletter: '#/news', updates: '#/whatsnew', nearme: '#/near', 'near-me': '#/near', nearby: '#/near', 'clubs-near-me': '#/near'};
+const ROUTE_ALIAS = {find: '#/browse', events: '#/browse', international: '#/intl', world: '#/intl/world', 'my-events': '#/calendar', myevents: '#/calendar', my: '#/calendar', entries: '#/calendar', 'whats-new': '#/whatsnew', newsletter: '#/news', updates: '#/whatsnew', nearme: '#/near', 'near-me': '#/near', nearby: '#/near', 'clubs-near-me': '#/near'};
 const KNOWN_PAGES = ['home', 'browse', 'shoot', 'calendar', 'entries', 'settings', 'advertise', 'credits', 'privacy', 'fans', 'account', 'admin', 'cards', 'fix', 'submit', 'calendars', 'club', 'clubs', 'contact', 'intl', 'import', 'whatsnew', 'near', 'search', 'news', 'historical'];
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 function vHistorical(){
@@ -3887,12 +4110,12 @@ function render(){
   if (ROUTE_ALIAS[p]) { location.replace(ROUTE_ALIAS[p] + (h0.includes('?') ? '?' + h0.split('?')[1] : '')); return; }
   document.querySelectorAll('.nav a, #navMoreMenu a').forEach(a => { const on = a.dataset.tab === (p || 'home') || (p === 'shoot' && a.dataset.tab === ((BYID[decodeURIComponent(arg || '')] || {})._intl ? 'intl' : 'browse')); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); { const mb = $('#navMoreBtn'); if (mb) mb.classList.toggle('on', ['news','entries','fans','settings','cards','admin'].includes(p)); } { const me = $('#navMyEv'); if (me) { const on = p === 'calendar'; me.classList.toggle('on', on); on ? me.setAttribute('aria-current', 'page') : me.removeAttribute('aria-current'); } }
   document.body.dataset.page = p || 'home';
-  if (p === 'browse') { const fc = findCountry(arg); if (fc) { v.innerHTML = vIntl(fc, true); bindIntl(fc); } else { v.innerHTML = vBrowse(); bindBrowse(); } }
+  if (p === 'browse') { v.innerHTML = vBrowse(arg); bindBrowse(arg); }
   else if (p === 'shoot') { const id = decodeURIComponent(arg || ''); if (S.clubNew[id]) { delete S.clubNew[id]; save(); }
     if (typeof pcIsPrivateId === 'function' && pcIsPrivateId(id)) { v.innerHTML = vShoot(id); bindShoot(id); }
     else if (!BYID[id] && !INTL) { v.innerHTML = '<div class="wrap"><p class="loading">Loading event…</p></div>'; loadIntl().then(() => { if (location.hash.split('?')[0] === h) render(); }).catch(() => { if (location.hash.split('?')[0] === h) { v.innerHTML = vShoot(id); } }); }
     else { v.innerHTML = vShoot(id); bindShoot(id); if (typeof selfBind === 'function') selfBind(id); if (typeof wxFill === 'function') wxFill(); } }
-  else if (p === 'calendar') { v.innerHTML = vCalendar(); bindCalendar(); if (typeof wxFill === 'function') wxFill(); }
+  else if (p === 'calendar') { if (!INTL && Object.keys(S.saved).concat(Object.keys(S.entries)).some(id => !BYID[id])) loadIntl().then(() => { if ((location.hash || '').startsWith('#/calendar')) render(); }).catch(() => {}); v.innerHTML = vCalendar(); bindCalendar(); if (typeof wxFill === 'function') wxFill(); }
   else if (p === 'entries') v.innerHTML = vEntries();
   else if (p === 'settings') { v.innerHTML = vSettings(); bindSettings(); if (arg === 'clubs') setTimeout(() => { const c = $('#clubs'); c && c.scrollIntoView(); }, 30); }
   else if (p === 'advertise') v.innerHTML = vAdvertise();
@@ -3929,8 +4152,10 @@ function render(){
     v.querySelectorAll('[data-coach]').forEach(a => a.onclick = () => { BF.cat = 'coaching'; BF.disc = ''; BF.scope = 'all'; });
     bindIntlMenu(); bindClubNotice(); const ya = $('#ycAll'); if (ya) ya.onclick = () => { Object.assign(BF, {club: S.myClubs.length ? 'mine' : 'watch', q: '', cat: '', disc: '', state: '', limit: 60}); };
     $('#heroSearch').onsubmit = e => { e.preventDefault(); gsGo($('#hq').value); }; }
-  document.body.classList.toggle('field-page', p === 'browse' && !findCountry(arg) && BF.disc === 'Field' && !BF.cat && !!PH.field);   // Field guide as the Field page background
-  GUIDE_PAGES.forEach(([cls, on]) => document.body.classList.toggle(cls, p === 'browse' && !findCountry(arg) && on()));   // matching discipline guide as each discipline page background
+  const inFindEmb = p === 'browse' && findHasSelection();
+  document.body.classList.toggle('field-page', inFindEmb && BF.disc === 'Field' && !BF.cat && !!PH.field);
+  GUIDE_PAGES.forEach(([cls, on]) => document.body.classList.toggle(cls, inFindEmb && on()));
+  document.body.classList.toggle('myevents-page', p === 'calendar' && !!PH.my_events);
   bindNotFound(); bindCards(v); bindMcal(); updateNav(); updateCardsNav();
 }
 /* ---------- instant publishing (owner 14 Oct 2026) ----------

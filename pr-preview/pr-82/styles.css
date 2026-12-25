@@ -2053,3 +2053,43 @@ body[data-page=browse] .find-flow .mc-rb .badges:empty{display:none}
   body[data-page=browse] .find-flow .mc-row{padding:9px 6px}
   body[data-page=browse] .find-flow .mc-rb > .mc-rm:first-of-type{display:none}
 }
+
+/* ===== PR #82 v2: Tile-first Find events (all 9 posters), country switcher, clean Home & 5-tab mobile nav ===== */
+body.club-page,body.youth-page,body.cometry-page,body.myevents-page{background-color:#09121e;background-repeat:no-repeat;background-position:center top;background-size:cover;background-attachment:fixed}
+body.club-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/club-guide.jpg')}
+body.youth-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/youth-guide.jpg')}
+body.cometry-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/come-try-guide.jpg')}
+body.myevents-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/my-events-guide.jpg')}
+
+.find-tiles{margin:10px 0 18px}
+button.type.find-tile{appearance:none;border:0;text-align:left;cursor:pointer;font-family:inherit;color:#fff;width:100%}
+button.type.find-tile:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+.find-tile .type-sub b{color:#38bdf8;font-weight:700}
+
+.find-ctry-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 12px}
+.find-ctry-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#eff6ff;border:1.5px solid #1d4ed8;color:#0b3d91;font-size:14px}
+.find-ctry-bar .note{margin:0}
+.find-all-cta{margin:12px 0 24px}
+.find-all-cta .btn{min-height:48px;max-width:100%;white-space:normal;text-align:center;border:2px solid #1d4ed8;color:#0b3d91;background:#fff;font-weight:800}
+.find-all-cta .btn:hover{background:#dbeafe}
+
+.find-back-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 6px}
+.find-back-btn{min-height:44px;padding:8px 14px;border:1.5px solid #1d4ed8;color:#0b3d91;background:#fff;font-weight:800;border-radius:999px}
+.find-back-btn:hover{background:#dbeafe}
+.find-ctx{font-size:14.5px;font-weight:700;color:#0d1b2a;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1}
+
+.home-quick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:16px 0}
+.home-quick .hq-copy{flex:1 1 280px}
+.home-quick .hq-copy .sec-h{margin:0 0 4px}
+.home-quick .hq-copy .note{margin:0}
+.home-quick .hq-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.home-quick .hq-actions .btn{min-height:44px;display:inline-flex;align-items:center}
+
+/* 5-tab mobile nav fits cleanly at 390px with zero truncation and zero overflow */
+@media (max-width:760px){
+  .head-row .nav{overflow-x:visible!important;justify-content:space-between;gap:2px;padding:2px 0 6px!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .head-row .nav a{font-size:13px;padding:6px 8px;min-height:40px;min-width:0;flex:0 1 auto}
+}
+@media (max-width:410px){
+  .head-row .nav a{font-size:12.5px;padding:6px 7px}
+}
