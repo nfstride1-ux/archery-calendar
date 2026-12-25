@@ -2303,3 +2303,33 @@ body.myevents-page details.past-shoots .note a{color:#7dd3fc}
 .mcal-find .find-evlist .mcl-list .mc-lh h3{color:var(--night)}
 .find-filters-drawer .mc-st.has-mdrop{padding-right:10px}
 .find-filters-drawer .i-sts .m-drop-w,.find-filters-drawer .i-sts .m-drop{width:100%}
+
+/* ===== Dedicated club pages (owner 26 Dec 2026): "if its a dedicated page to this archery club we should add there home page
+   to the background and use there logo for calendars etc. not just this club but all of them" =====
+   #/calendars/club/<id> (and old #/club/<id>): the club's own homepage capture fills the page behind everything (fallback: clean range photo),
+   under a deep navy scrim so text and calendar cells stay crisp. The club's real logo heads the page. */
+body.club-brand-page{background-color:#09121e;background-image:linear-gradient(180deg,rgba(9,18,30,.62) 0%,rgba(11,29,58,.74) 45%,rgba(9,18,30,.84) 100%),var(--club-bg);background-repeat:no-repeat;background-position:center top;background-size:cover;background-attachment:fixed}
+body.club-brand-page main{background:transparent}
+.club-brand-top{display:flex;align-items:center;gap:18px;padding:26px 4px 14px;color:#fff}
+.club-brand-logo{flex:none;display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:20px;background:#fff;padding:8px;box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 3px rgba(255,198,41,.85)}
+.club-brand-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.club-brand-top .club-brand-ini{width:96px;height:96px}
+.cbt-txt{min-width:0}
+.cbt-kicker{margin:0 0 2px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#ffc629;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.club-brand-top h1{margin:0;font-size:clamp(30px,4.6vw,52px);font-weight:800;text-transform:uppercase;line-height:1.05;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6);overflow-wrap:anywhere}
+.cbt-sub{margin:6px 0 0;color:#eef5ff;font-size:16px;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+body.club-brand-page .club-cal > .note,
+body.club-brand-page .club-cal > p.note{color:#e3edfb;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+body.club-brand-page .club-cal > .note a,
+body.club-brand-page .club-cal > p.note a{color:#9fd4ff}
+body.club-brand-page .club-cal .panel{background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.club-brand-page .club-cal .mcal{background:rgba(255,255,255,.95);border-radius:16px;padding:12px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+body.club-brand-page .club-cal details.mc-tba{background:rgba(255,255,255,.95);border-radius:12px;padding:6px 12px}
+@media (max-width:720px){
+  body.club-brand-page{background-attachment:scroll}
+  .club-brand-top{gap:12px;padding:18px 2px 10px}
+  .club-brand-logo{width:76px;height:76px;border-radius:16px;padding:6px}
+  .club-brand-top .club-brand-ini{width:72px;height:72px}
+  .cbt-sub{font-size:14px}
+  body.club-brand-page .club-cal .mcal{padding:6px}
+}
