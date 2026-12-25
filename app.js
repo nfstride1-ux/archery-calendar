@@ -126,10 +126,15 @@ async function boot(){
 {
   const mb = $('#navMoreBtn'), mm = $('#navMoreMenu');
   if (mb && mm) {
+    // The menu lives on <body> and is position:fixed, so the header's overflow-x:clip (which iPhone Safari also applies vertically) can never cut it off.
+    if (mm.parentElement !== document.body) document.body.appendChild(mm);
+    const placeMore = () => { const r = mb.getBoundingClientRect(); mm.style.position = 'fixed'; mm.style.top = (r.bottom + 8) + 'px'; const w = mm.offsetWidth || 200; mm.style.left = Math.max(8, Math.min(r.right - w, innerWidth - w - 8)) + 'px'; mm.style.right = 'auto'; };
     const closeMore = () => { mm.hidden = true; mb.setAttribute('aria-expanded', 'false'); };
-    mb.onclick = e => { e.stopPropagation(); const open = mm.hidden; mm.hidden = !open; mb.setAttribute('aria-expanded', String(open)); if (open) { const first = mm.querySelector('a:not([hidden])'); first && first.focus(); } };
+    mb.onclick = e => { e.stopPropagation(); const open = mm.hidden; if (open) placeMore(); mm.hidden = !open; mb.setAttribute('aria-expanded', String(open)); if (open) { const first = mm.querySelector('a:not([hidden])'); first && first.focus({preventScroll: true}); } };
     mm.addEventListener('click', e => { if (e.target.closest('a,button')) closeMore(); });
-    document.addEventListener('click', e => { if (!mm.hidden && !e.target.closest('.nav-more-wrap')) closeMore(); });
+    document.addEventListener('click', e => { if (!mm.hidden && !e.target.closest('.nav-more-wrap') && !mm.contains(e.target)) closeMore(); });
+    window.addEventListener('resize', () => { if (!mm.hidden) placeMore(); });
+    window.addEventListener('scroll', () => { if (!mm.hidden) placeMore(); }, {passive: true});
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { closeMore(); mb.focus(); } });
     window.addEventListener('hashchange', closeMore);
   }
@@ -1077,9 +1082,9 @@ function vBrowse(arg){
     const head = pageHead('Find an event', `Pick a discipline or category in ${ctryName}. Use the gold flag button above to switch countries.`, 'mixed');
     const discTiles = [
       ['Target', 'target', '🎯 Target', 'Outdoor ranges, 18–90 m'],
+      ['Indoor', 'indoor', '🏠 Indoor', '18 m halls, 3-spot & Vegas'],
       ['Field', 'field', '🌲 Field', 'Bush courses, marked & unmarked'],
       ['3D', '3d', isAU ? '🦌 3D & ABA' : '🦌 3D', 'Foam animals in the bush'],
-      ['Indoor', 'indoor', '🏠 Indoor', '18 m halls, 3-spot & Vegas'],
       ['Clout', 'clout', '🏹 Clout', 'Long shots at a ground target']
     ].map(([d, k, lbl, sub]) => {
       const n = upVisible.filter(x => matchFindDisc(x, d)).length;

@@ -2114,3 +2114,7 @@ body.myevents-page details.past-shoots .note a{color:#7dd3fc}
 /* Find events embedded views on a dark guide poster: "Clear all" link readable on the dark background */
 :is(body.field-page,body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page,body.club-page,body.youth-page,body.cometry-page) .fa-clear{color:#dceafa}
 :is(body.field-page,body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page,body.club-page,body.youth-page,body.cometry-page) .fa-clear:hover{color:#ffffff}
+
+/* More ▾ menu is moved to <body> and positioned fixed (app.js) so the header's overflow-x:clip cannot clip it on iPhone Safari */
+.nav-more-menu{position:fixed;z-index:1001}
+.ctry-menu{z-index:1001}
