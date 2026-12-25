@@ -2041,3 +2041,15 @@ body.coach-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgb
 .mcal-find .find-months{order:1}
 .mcal-find .mcl-list{order:2}
 .mcal-find .mc-mob-cal{order:3}
+
+/* Find events: tighter cards. Location/state and discipline share one line; the calendar note sits under the list. */
+body[data-page=browse] .find-flow #fcalH{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+body[data-page=browse] .find-flow #findCal > #countNote{margin:12px 0 0;font-size:13px}
+body[data-page=browse] .find-flow .mc-rb{flex-flow:row wrap;align-items:baseline;column-gap:12px;row-gap:1px}
+body[data-page=browse] .find-flow .mc-rn{flex:1 0 100%}
+body[data-page=browse] .find-flow .mc-rb .badges{flex:1 0 100%}
+body[data-page=browse] .find-flow .mc-rb .badges:empty{display:none}
+@media (min-width:761px){
+  body[data-page=browse] .find-flow .mc-row{padding:9px 6px}
+  body[data-page=browse] .find-flow .mc-rb > .mc-rm:first-of-type{display:none}
+}
