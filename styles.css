@@ -1772,3 +1772,395 @@ a.st-b{text-decoration:none}
 .ss-understood .ss-label{font-weight:700;opacity:.8}
 .ss-understood .ss-chip{background:#1d4ed8;color:#fff;border-color:#1d4ed8;cursor:default}
 .ss-understood .ss-clear{cursor:pointer}
+
+
+/* ===== UX Audit Stage 1 & 2 + WCAG 2.2 AA ===== */
+html{scroll-padding-top:84px}
+a,button,input,select,textarea,summary,[tabindex]{scroll-margin-top:88px}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:2px!important;box-shadow:0 0 0 5px rgba(13,27,42,.85)}
+input[type=text],input[type=email],input[type=search],input[type=url],input[type=tel],input[type=date],input[type=file],select,textarea{border-color:#64748b}
+input[type=checkbox]{width:24px;height:24px;min-width:24px;min-height:24px;accent-color:#1d4ed8;cursor:pointer}
+.priv{color:#334155!important}
+.crumb,.cta-mail,.foot-small a,.site-foot .foot-grid a{min-height:24px;display:inline-flex;align-items:center}
+
+/* Single-row desktop header & zero mobile overflow */
+.site-head{overflow-x:clip}
+.head-row{display:flex;align-items:center;gap:8px;min-height:60px;flex-wrap:nowrap}
+.head-row .logo{flex:none;white-space:nowrap;min-height:36px;order:0}
+.head-row .nav{display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow:visible;order:1!important;flex-basis:auto!important;margin:0!important;padding:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+.head-row .nav a{padding:7px 9px;font-size:14px;min-height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.head-actions{display:flex;align-items:center;gap:5px;flex:none;margin-left:auto;order:2}
+.head-actions .acct-btn{margin-left:0!important;padding:6px 9px;font-size:13px!important;min-height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.site-head .myev-btn::before{content:none!important}
+.nav-more-wrap{position:relative;flex:none}
+.nav-more-btn{background:rgba(255,255,255,.12);color:#f1f5f9;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;min-height:36px;min-width:44px;font:600 13px/1.2 var(--body);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
+.nav-more-btn:hover,.nav-more-btn.on{background:#1d4ed8;color:#fff;border-color:#38bdf8}
+.nav-more-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:#0d1b2a;border:1.5px solid rgba(56,189,248,.55);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(9,18,30,.5);z-index:120;display:flex;flex-direction:column;gap:2px}
+.nav-more-menu[hidden]{display:none!important}
+.nav-more-menu a{display:flex;align-items:center;gap:8px;color:#f1f5f9;text-decoration:none;font-weight:600;font-size:14.5px;min-height:44px;padding:9px 12px;border-radius:8px;white-space:nowrap}
+.nav-more-menu a:hover,.nav-more-menu a.on{background:#1d4ed8;color:#fff}
+.nav-more-menu a[hidden]{display:none!important}
+@media (max-width:960px){
+  .head-row{flex-wrap:wrap;gap:4px 6px;padding:6px 0 4px}
+  .head-row .nav{order:3!important;flex:1 0 100%!important;overflow-x:auto!important;scrollbar-width:none;margin:0!important;padding:2px 0 4px!important}
+  .head-row .nav::-webkit-scrollbar{display:none}
+  .head-row .nav a{font-size:13.5px;padding:6px 10px;min-height:36px}
+  .head-actions{gap:4px}
+  .head-actions .acct-btn{padding:5px 8px;font-size:12px!important;min-height:32px;min-width:30px}
+  .head-actions .acct-btn .pl{display:none}
+  .nav-more-btn{padding:5px 8px;font-size:12px;min-height:32px;min-width:36px}
+}
+@media (max-width:440px){
+  .site-head .wrap{padding:0 8px}
+  .site-head .logo{font-size:13px;gap:4px;letter-spacing:0}
+  .site-head .logo-mark{width:20px;height:20px}
+  .head-actions{gap:3px}
+  .head-actions .acct-btn{padding:4px 6px;font-size:11.5px!important;min-height:30px;min-width:28px}
+  .nav-more-btn{padding:4px 7px;font-size:11.5px;min-height:30px;min-width:32px}
+}
+
+/* Stage 1 #1: Homepage "This weekend & coming up" live events */
+.home-upcoming{margin:20px 0 22px;padding:18px 20px;border-top:3px solid #1d4ed8}
+.hu-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hu-head .sec-h{margin:0}
+.hu-links{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700}
+.hu-saved{color:#1e40af;text-decoration:none;background:#e0e9ff;padding:6px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.hu-all{color:#1d4ed8;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.hu-all:hover{text-decoration:underline}
+.hu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hu-row{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:var(--ink);text-decoration:none;min-height:68px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.hu-row:hover{border-color:#1d4ed8;box-shadow:0 4px 14px rgba(29,78,216,.12);transform:translateY(-1px)}
+.hu-date{flex:none;width:48px;text-align:center;background:#0d1b2a;color:#fff;border-radius:10px;padding:6px 4px;line-height:1}
+.hu-date b{display:block;font-family:var(--disp);font-size:23px;font-weight:800;color:var(--gold)}
+.hu-date small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:2px;color:#e2e8f0}
+.hu-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.hu-title{font-size:15px;line-height:1.25;color:var(--ink)}
+.hu-meta{font-size:13px;color:var(--muted);line-height:1.35}
+.hu-row .badges{margin-top:3px}
+@media (max-width:760px){
+  .home-upcoming{margin:14px 0 18px;padding:14px}
+  .hu-list{grid-template-columns:1fr;gap:8px}
+}
+
+/* Stage 1 #2: Mobile Find events above the fold + Filters drawer + no overlapping FABs */
+.find-mob-bar{display:flex;align-items:center;gap:8px;margin:12px 0 10px}
+.find-mob-bar input[type=search]{flex:1;min-width:0;min-height:44px}
+.find-filter-btn{display:none;flex:none;white-space:nowrap;min-height:44px;min-width:44px;padding:8px 14px;border:1.5px solid #1d4ed8;color:#1d4ed8;background:#fff}
+.ffb-cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:800;margin-left:4px}
+.mc-mob-cal{display:none}
+.chip,.btn,.mc-arrow{min-height:36px;min-width:36px}
+@media (max-width:760px){
+  .chip,.btn,.mc-arrow{min-height:44px;min-width:44px}
+  body[data-page=browse] .phead{padding:14px 0 12px}
+  body[data-page=browse] .phead h1{font-size:28px}
+  body[data-page=browse] .phead p{font-size:13.5px;margin-top:2px}
+  body[data-page=browse] #findCal{padding:12px}
+  body[data-page=browse] #findCal > .sec-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+  body[data-page=browse] #countNote{margin:0 0 8px;font-size:13px}
+  .find-filter-btn{display:inline-flex;align-items:center;justify-content:center}
+  .find-filters-drawer{display:none}
+  .find-filters-drawer.is-open{display:block;margin-bottom:12px}
+  .mcal-list-first .mc-grid-desk{display:none}
+  .mcal-list-first .mc-mob-cal{display:block;margin:8px 0 12px;border:1.5px solid #94a3b8;border-radius:10px;background:#f8fafc;padding:10px 12px}
+  .mcal-list-first .mc-mob-cal summary{cursor:pointer;font-weight:700;font-size:14.5px;color:#1d4ed8;min-height:32px;display:flex;align-items:center}
+  .mcal-list-first .mc-mob-cal[open] .mc-grid{margin-top:10px}
+  .mcal-list-first{display:flex;flex-direction:column}
+  .mcal-list-first .mc-nav{order:1}
+  .mcal-list-first .mc-today{order:2}
+  .mcal-list-first .mcl-list{order:3}
+  .mcal-list-first .mc-mob-cal{order:4}
+  /* Hide floating + and ? FABs on mobile (+ is in header, Help is in More menu) so they never overlap list rows or focused controls */
+  .fab-add,#hbBtn{display:none!important}
+}
+
+/* Stage 2 #3: Sign-in spam hint & resend button */
+.spam-hint{background:#eef3fb;border-left:3px solid #1d4ed8;padding:10px 12px;border-radius:8px;color:#0f172a;margin:10px 0}
+.otp-actions{margin:10px 0 6px}
+
+/* ===== Visual Facelift + Header Spacing & Country Pill Fixes ===== */
+.site-head .wrap{max-width:1280px;padding:0 16px}
+.site-head .head-row{column-gap:12px;gap:12px}
+.head-row .logo{font-size:21px;gap:8px;letter-spacing:.03em}
+.head-row .logo-mark{width:26px;height:26px}
+.head-row .nav{flex:0 1 auto;min-width:0;gap:2px}
+.head-row .nav a{padding:7px 9px;font-size:13.5px}
+.head-actions{gap:6px;flex:none;margin-left:auto}
+.head-actions .acct-btn{gap:5px;padding:6px 10px;font-size:13px!important}
+.ctry-sw{gap:6px}
+.ctry-sw .ctry-flag{display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;letter-spacing:.03em;line-height:1;background:rgba(13,27,42,.12);padding:2px 5px;border-radius:5px}
+.ctry-sw .ctry-name{display:inline-block}
+.ctry-sw .ctry-caret{font-size:11px;line-height:1;opacity:.85}
+.ctry-menu button{display:flex;align-items:center;gap:8px}
+.ctry-menu .ctry-flag{display:inline-flex;align-items:center;justify-content:center;min-width:22px;font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1;background:rgba(13,27,42,.08);padding:3px 5px;border-radius:5px;color:var(--night)}
+@media (max-width:1220px){
+  .site-head .head-row{column-gap:8px;gap:8px}
+  .head-row .logo{font-size:18.5px;gap:6px}
+  .head-row .logo-mark{width:23px;height:23px}
+  .head-row .nav a{padding:6px 7px;font-size:13px;min-width:30px}
+  .head-actions{gap:4px}
+  .head-actions .acct-btn{padding:5px 8px;font-size:12.5px!important;gap:4px}
+  .nav-more-btn{padding:5px 8px;font-size:12.5px;min-width:40px}
+}
+@media (max-width:1060px){
+  .head-row{flex-wrap:wrap;gap:4px 6px;padding:6px 0 4px}
+  .head-row .nav{order:3!important;flex:1 0 100%!important;overflow-x:auto!important;scrollbar-width:none;margin:0!important;padding:2px 0 4px!important}
+  .head-row .nav::-webkit-scrollbar{display:none}
+  .head-row .nav a{font-size:13.5px;padding:6px 10px;min-height:36px}
+  .head-actions{gap:4px}
+  .head-actions .acct-btn{padding:5px 8px;font-size:12px!important;min-height:32px;min-width:30px}
+  .nav-more-btn{padding:5px 8px;font-size:12px;min-height:32px;min-width:36px}
+}
+@media (max-width:960px){
+  .head-actions .acct-btn .pl{display:none}
+}
+
+/* Hero scrim, top breathing room & Next Event glass card polish (navy + gold, WCAG 2.2 AA >= 4.5:1) */
+.hero,.phead,.dhero{background:linear-gradient(104deg,rgba(9,18,30,.94) 0%,rgba(9,18,30,.82) 48%,rgba(9,18,30,.46) 100%),linear-gradient(180deg,rgba(9,18,30,.36) 0%,rgba(9,18,30,.12) 45%,rgba(9,18,30,.72) 100%),var(--img) var(--pos,center 35%)/cover no-repeat,var(--night)}
+.hero{padding:76px 0 112px}
+.hero h1,.hero .lead,.hero .kicker{text-shadow:0 2px 14px rgba(9,18,30,.55)}
+.next-card{background:rgba(13,27,42,.74);border:1px solid rgba(255,198,41,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(9,18,30,.42);transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.next-card:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(13,27,42,.84);box-shadow:0 16px 38px rgba(9,18,30,.52)}
+@media (max-width:720px){
+  .hero{padding:44px 0 96px}
+}
+
+/* Discipline tiles: smooth hover zoom, strong WCAG 2.2 AA bottom scrim, clean spacing */
+.types{gap:16px}
+.type{position:relative;isolation:isolate;min-height:200px;padding:18px 18px 16px;gap:4px;background:var(--night);border:1px solid rgba(13,27,42,.16);box-shadow:0 4px 16px rgba(15,23,42,.12);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.type::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) var(--pos,center)/cover no-repeat;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.type::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,18,30,.12) 0%,rgba(9,18,30,.58) 46%,rgba(9,18,30,.94) 100%)}
+.type:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.22);border-color:rgba(255,198,41,.68)}
+.type:hover::before{transform:scale(1.06)}
+.type.type-plain{background:var(--night)}
+.type.type-plain::before{background:linear-gradient(135deg,#0b3d91 0%,#0d1b2a 100%)}
+.type.type-plain::after{background:linear-gradient(180deg,rgba(255,198,41,.06) 0%,rgba(9,18,30,.48) 100%)}
+.type-name{font-size:30px;letter-spacing:.02em;line-height:1.05;text-shadow:0 2px 8px rgba(9,18,30,.65)}
+.type-sub{font-size:13.5px;line-height:1.38;color:#f1f5f9;text-shadow:0 1px 4px rgba(9,18,30,.7)}
+@media (prefers-reduced-motion:reduce){
+  .type,.type::before,.next-card{transition:none!important}
+  .type:hover,.type:hover::before,.next-card:hover{transform:none!important}
+}
+
+/* ===== Field guide poster: bigger discipline tiles + Field page background (owner 25 Dec 2026) ===== */
+/* Bigger, portrait-friendly tiles: 2 across on desktop, 1 across on phones, so the 3:4 Field guide is legible. */
+.types{grid-template-columns:repeat(2,minmax(0,420px));justify-content:center;gap:22px}
+.types .type{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;padding:0;overflow:hidden;background:var(--night)}
+.types .type::before{position:relative;inset:auto;z-index:0;display:block;width:100%;aspect-ratio:3/4;background:var(--img) var(--pos,center)/cover no-repeat;background-color:var(--night)}
+.types .type::after{display:none}
+.types .type-poster::before{background-size:contain;background-position:center;background-color:#050b16}
+.types .type-poster:hover::before{transform:none}
+.types .type-name{display:block;padding:16px 20px 0;font-size:34px}
+.types .type-sub{display:block;padding:4px 20px 18px;font-size:15px}
+.types .type-plain::before{background:linear-gradient(135deg,#0b3d91 0%,#0d1b2a 100%)}
+@media (max-width:720px){
+  .types{grid-template-columns:1fr;gap:16px}
+  .types .type{min-height:0;padding:0}
+  .types .type-name{font-size:30px;padding:14px 16px 0}
+  .types .type-sub{font-size:14px;padding:3px 16px 16px}
+}
+
+/* Field guide poster in the Field page header, shown whole (3:4), also on phones */
+.phead.split.poster{background:linear-gradient(100deg,#09121e 0%,#13243a 100%)}
+.split-row:has(> .split-img.poster){grid-template-columns:minmax(0,1fr) minmax(260px,400px)}
+.split-img.poster{justify-self:end;width:100%;max-width:400px;border-color:rgba(255,198,41,.45)}
+.split-img.poster img{aspect-ratio:3/4;object-fit:contain;background:#050b16}
+@media (max-width:720px){
+  .phead.split.poster .split-img.poster{display:block;margin:14px auto 0;max-width:340px}
+  .phead.split.poster .split-row{display:block}
+}
+
+/* Field page background: the Field guide poster, fixed, under a royal-navy readability scrim */
+body.field-page{background-color:#09121e;background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/field-guide.jpg');background-repeat:no-repeat;background-position:center top;background-size:cover;background-attachment:fixed}
+body.field-page .seo-hero{background:linear-gradient(100deg,rgba(9,18,30,.92) 0%,rgba(13,27,42,.84) 55%,rgba(19,36,58,.78) 100%)}
+body.field-page .seo-crumbs,body.field-page .seo-crumbs a,body.field-page .seo-crumbs [aria-current],body.field-page .seo-crumbs li+li::before{color:#e2e8f0}
+body.field-page .seo-note,body.field-page .seo-wrap > details,body.field-page .seo-wrap > details summary{color:#e2e8f0}
+body.field-page .seo-wrap > h2,body.field-page .seo-wrap > p,body.field-page main > .wrap > h2{color:#f1f5f9}
+.seo-hero .field-guide-fig{margin:0;justify-self:end;width:100%;max-width:400px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,198,41,.45);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.seo-hero .field-guide-fig img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#050b16}
+.seo-hero.field-guide .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,400px);gap:28px;align-items:center}
+@media (max-width:720px){
+  .seo-hero.field-guide .wrap{grid-template-columns:1fr;gap:16px}
+  .seo-hero .field-guide-fig{justify-self:center;max-width:340px}
+}
+
+/* Discipline guide posters for Target, 3D & ABA, Indoor, Clout and Coach & Judge Courses: same treatment as the Field guide (owner 25 Dec 2026) */
+body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page{background-color:#09121e;background-repeat:no-repeat;background-position:center top;background-size:cover;background-attachment:fixed}
+body.target-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/target-guide.jpg')}
+body.disc3d-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/3d-guide.jpg')}
+body.indoor-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/indoor-guide.jpg')}
+body.clout-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/clout-guide.jpg')}
+body.coach-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/coach-guide.jpg')}
+:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-hero{background:linear-gradient(100deg,rgba(9,18,30,.92) 0%,rgba(13,27,42,.84) 55%,rgba(19,36,58,.78) 100%)}
+:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-crumbs,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-crumbs a,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-crumbs [aria-current],:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-crumbs li+li::before{color:#e2e8f0}
+:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-note,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-wrap > details,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-wrap > details summary{color:#e2e8f0}
+:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-wrap > h2,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-wrap > p,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) main > .wrap > h2{color:#f1f5f9}
+
+/* Coaching & judging courses card: the Coach & Judge Courses guide poster, shown whole (3:4) (owner 25 Dec 2026) */
+.cat-link.cat-coaching .cat-img{aspect-ratio:3/4;height:auto;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#07152e}
+
+/* ===== Find events overhaul (owner 25 Dec 2026): compact top bar, Filters closed by default everywhere, month chips, paged list, compact phone cards ===== */
+.find-filter-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.find-filters-drawer{display:none}
+.find-filters-drawer.is-open{display:block;margin-bottom:12px}
+.find-mob-bar{margin:10px 0 8px}
+.find-active{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.fa-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border-radius:999px;border:1.5px solid #1d4ed8;background:#eff6ff;color:#0b3d91;font:700 14px var(--body);cursor:pointer}
+.fa-chip span{font-size:13px}
+.fa-chip:hover{background:#dbeafe}
+.fa-clear{min-height:44px;padding:6px 10px;border:0;background:none;color:#1d4ed8;font:700 14px var(--body);text-decoration:underline;cursor:pointer}
+.find-months{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:4px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.fm-chip{flex:0 0 auto;min-height:44px;min-width:44px;padding:6px 16px;border-radius:999px;border:1.5px solid #1d4ed8;background:#fff;color:#0b3d91;font:700 15px var(--body);cursor:pointer}
+.fm-chip[aria-pressed=true]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.fm-chip:hover{background:#dbeafe}
+.fm-chip[aria-pressed=true]:hover{background:#1e40af}
+.mcal-find .mc-nav-find{display:none}
+.mcal-find .mc-today{display:none}
+.mcal-find .mc-jump{display:none}
+.find-showing{display:block;font-weight:600;color:#334155;margin-top:2px}
+.find-more-w{text-align:center;margin:14px 0 6px}
+.find-more{min-height:48px;min-width:220px;border:2px solid #1d4ed8;color:#0b3d91;background:#fff;font-weight:800}
+.find-more:hover{background:#dbeafe}
+@media (max-width:760px){
+  body[data-page=browse] .find-flow .mc-row{gap:10px;padding:8px 4px;align-items:center;min-height:44px}
+  body[data-page=browse] .find-flow .mc-rd{width:46px;border-radius:8px;padding:3px 0}
+  body[data-page=browse] .find-flow .mc-rd b{font-size:20px}
+  body[data-page=browse] .find-flow .mc-rd small{font-size:11.5px}
+  body[data-page=browse] .find-flow .mc-rn{font-size:16px;line-height:1.22}
+  body[data-page=browse] .find-flow .mc-rb{gap:1px}
+  body[data-page=browse] .find-flow .mc-rm{font-size:13.5px;line-height:1.3}
+  body[data-page=browse] .find-flow .mc-rb > .mc-rm:first-of-type{display:none}
+  body[data-page=browse] .find-flow .mc-rb .badges{margin-top:2px}
+  body[data-page=browse] .find-flow .mc-rb .badges:empty{display:none}
+}
+/* Desktop Find events: the month grid sits in the same closed-by-default "Month calendar grid" section as on phones, so the event list starts straight after the month chips */
+.mcal-find .mc-grid-desk{display:none}
+.mcal-find .mc-mob-cal{display:block;margin:4px 0 12px;border:1.5px solid #94a3b8;border-radius:10px;background:#f8fafc;padding:10px 12px}
+.mcal-find .mc-mob-cal summary{cursor:pointer;font-weight:700;font-size:14.5px;color:#1d4ed8;min-height:44px;display:flex;align-items:center}
+.mcal-find .mc-mob-cal[open] .mc-grid{margin-top:10px}
+.mcal-find{display:flex;flex-direction:column}
+.mcal-find .find-months{order:1}
+.mcal-find .mcl-list{order:2}
+.mcal-find .mc-mob-cal{order:3}
+
+/* Find events: tighter cards. Location/state and discipline share one line; the calendar note sits under the list. */
+body[data-page=browse] .find-flow #fcalH{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+body[data-page=browse] .find-flow #findCal > #countNote{margin:12px 0 0;font-size:13px}
+body[data-page=browse] .find-flow .mc-rb{flex-flow:row wrap;align-items:baseline;column-gap:12px;row-gap:1px}
+body[data-page=browse] .find-flow .mc-rn{flex:1 0 100%}
+body[data-page=browse] .find-flow .mc-rb .badges{flex:1 0 100%}
+body[data-page=browse] .find-flow .mc-rb .badges:empty{display:none}
+@media (min-width:761px){
+  body[data-page=browse] .find-flow .mc-row{padding:9px 6px}
+  body[data-page=browse] .find-flow .mc-rb > .mc-rm:first-of-type{display:none}
+}
+
+/* ===== PR #82 v2: Tile-first Find events (all 9 posters), country switcher, clean Home & 5-tab mobile nav ===== */
+body.club-page,body.youth-page,body.cometry-page,body.myevents-page{background-color:#09121e;background-repeat:no-repeat;background-position:center top;background-size:cover;background-attachment:fixed}
+body.club-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/club-guide.jpg')}
+body.youth-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/youth-guide.jpg')}
+body.cometry-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/come-try-guide.jpg')}
+body.myevents-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/my-events-guide.jpg')}
+
+.find-tiles{margin:10px 0 18px}
+button.type.find-tile{appearance:none;border:0;text-align:left;cursor:pointer;font-family:inherit;color:#fff;width:100%}
+button.type.find-tile:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+.find-tile .type-sub b{color:#38bdf8;font-weight:700}
+
+.find-ctry-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 12px}
+.find-ctry-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#eff6ff;border:1.5px solid #1d4ed8;color:#0b3d91;font-size:14px}
+.find-ctry-bar .note{margin:0}
+.find-all-cta{margin:12px 0 24px}
+.find-all-cta .btn{min-height:48px;max-width:100%;white-space:normal;text-align:center;border:2px solid #1d4ed8;color:#0b3d91;background:#fff;font-weight:800}
+.find-all-cta .btn:hover{background:#dbeafe}
+
+.find-back-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 6px}
+.find-back-btn{min-height:44px;padding:8px 14px;border:1.5px solid #1d4ed8;color:#0b3d91;background:#fff;font-weight:800;border-radius:999px}
+.find-back-btn:hover{background:#dbeafe}
+.find-ctx{font-size:14.5px;font-weight:700;color:#0d1b2a;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1}
+
+.home-quick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:16px 0}
+.home-quick .hq-copy{flex:1 1 280px}
+.home-quick .hq-copy .sec-h{margin:0 0 4px}
+.home-quick .hq-copy .note{margin:0}
+.home-quick .hq-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.home-quick .hq-actions .btn{min-height:44px;display:inline-flex;align-items:center}
+
+/* 5-tab mobile nav fits cleanly at 390px with zero truncation and zero overflow */
+@media (max-width:760px){
+  .head-row .nav{overflow-x:visible!important;justify-content:space-between;gap:2px;padding:2px 0 6px!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .head-row .nav a{font-size:13px;padding:6px 8px;min-height:40px;min-width:0;flex:0 1 auto}
+}
+@media (max-width:410px){
+  .head-row .nav a{font-size:12.5px;padding:6px 7px}
+}
+
+/* ===== My events on the dark My Events poster: crisp light text + frosted navy dropdown cards (owner 26 Dec 2026) ===== */
+body.myevents-page .calnav b{color:#ffffff}
+body.myevents-page .grid .h{color:#dceafa}
+body.myevents-page .wrap.narrow > p.note,
+body.myevents-page .wrap.narrow > .note{color:#dceafa}
+body.myevents-page .wrap.narrow > p.note a{color:#7dd3fc}
+body.myevents-page details.past-shoots{background:rgba(8,24,52,.90);border:1.5px solid rgba(82,184,255,.35);border-radius:14px;color:#fff;padding:4px 14px;margin:12px 0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.myevents-page details.past-shoots > summary{color:#ffffff;min-height:48px;display:flex;align-items:center;gap:6px;padding:6px 0}
+body.myevents-page details.past-shoots > summary::before{color:#7dd3fc}
+body.myevents-page details.past-shoots > summary h2.sec-h,
+body.myevents-page details.past-shoots > summary .sec-h{color:#ffffff;margin:0}
+body.myevents-page details.past-shoots[open]{padding-bottom:12px}
+body.myevents-page details.past-shoots .mcl-list{background:#ffffff;border-radius:10px;padding:2px 10px;margin-top:8px}
+body.myevents-page details.past-shoots h3{color:#ffffff;margin:14px 0 6px}
+body.myevents-page details.past-shoots .note{color:#dceafa}
+body.myevents-page details.past-shoots .note a{color:#7dd3fc}
+
+/* Find events embedded views on a dark guide poster: "Clear all" link readable on the dark background */
+:is(body.field-page,body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page,body.club-page,body.youth-page,body.cometry-page) .fa-clear{color:#dceafa}
+:is(body.field-page,body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page,body.club-page,body.youth-page,body.cometry-page) .fa-clear:hover{color:#ffffff}
+
+/* More ▾ menu is moved to <body> and positioned fixed (app.js) so the header's overflow-x:clip cannot clip it on iPhone Safari */
+.nav-more-menu{position:fixed;z-index:1001}
+.ctry-menu{z-index:1001}
+
+/* Find events filters: Organisation and State are dropdowns on desktop too, side by side at the top of the drawer. */
+@media (min-width:721px){
+ .find-filters-drawer .m-drop-w{display:block;margin:6px 0 10px;width:100%}
+ .find-filters-drawer .m-drop-l{display:block;font-weight:800;font-size:17px;margin:0 0 6px}
+ .find-filters-drawer .m-drop{display:block;width:100%;min-height:52px;padding:10px 44px 10px 14px;font:700 18px/1.3 var(--body);border-radius:12px}
+ .find-filters-drawer .chips.has-mdrop{display:none}
+ .find-filters-drawer .mc-st.has-mdrop>.chip,.find-filters-drawer .mc-st.has-mdrop>.mc-st-l{display:none}
+ .find-filters-drawer .i-orgs,.find-filters-drawer .i-sts{display:inline-block;vertical-align:top;width:calc(50% - 8px);box-sizing:border-box}
+ .find-filters-drawer .i-sts{margin-left:12px}
+}
+
+/* Find events embedded views: month calendar grid first, event list collapsed underneath (owner 26 Dec 2026). */
+.mcal-find .mc-nav-find{display:flex}
+.mcal-find .mc-today{display:block}
+.mcal-find .mc-grid{display:grid}
+.mcal-find .mc-mob-cal{display:none}
+.mcal-find .find-months{order:0}
+.mcal-find .mc-nav{order:1}
+.mcal-find .mc-today{order:2}
+.mcal-find .mc-grid{order:3}
+.mcal-find .find-evlist{order:4;margin:12px 0 8px;border:1.5px solid #3b82f6;border-radius:12px;background:rgba(8,20,48,.72);padding:4px 12px 8px}
+.mcal-find .find-evlist>summary{cursor:pointer;font-weight:800;font-size:17px;color:#fff;min-height:48px;display:flex;align-items:center;list-style:none}
+.mcal-find .find-evlist>summary::-webkit-details-marker{display:none}
+.mcal-find .find-evlist>summary::before{content:'▸';display:inline-block;margin-right:8px;color:#f5c542}
+.mcal-find .find-evlist[open]>summary::before{content:'▾'}
+.mcal-find .find-evlist .mcl-list{order:0}
+
+/* Find events: all months shown one under another (owner 26 Dec 2026). */
+.mcal-allmonths .find-months-stack{display:flex;flex-direction:column;gap:18px}
+.mcal-allmonths .find-month{scroll-margin-top:90px}
+.mcal-allmonths .find-month-title{margin:4px 0 8px;text-align:center}
+.mcal-allmonths .find-month-title small{font-size:.6em;font-weight:700;opacity:.75;margin-left:6px}
+.mcal-allmonths .find-day-panel{margin-top:10px;border:2px solid #f5c542;border-radius:12px;padding:8px 10px;background:rgba(8,20,48,.85);color:#fff}
+.mcal-allmonths .find-day-panel .mc-lh h3{color:#fff}
+.mcal-allmonths .fm-chip.fm-year{background:#0b1f4b;color:#f5c542;border-color:#f5c542}
+.mcal-allmonths .find-evlist{margin-top:16px}
+.mcal-allmonths .find-day-panel{background:#fff;color:var(--night)}
+.mcal-allmonths .find-day-panel .mc-lh h3{color:var(--night)}
+.mcal-allmonths .find-day-panel .mc-row{color:var(--night)}
+.mcal-allmonths .find-day-panel .mc-rn,.mcal-allmonths .find-day-panel .mc-rm{color:var(--night)}
+.mcal-find .find-evlist[open] .mcl-list{background:#fff;color:var(--night);border-radius:10px;padding:6px 8px;margin-top:6px}
+.mcal-find .find-evlist .mcl-list .mc-row,.mcal-find .find-evlist .mcl-list .mc-rn,.mcal-find .find-evlist .mcl-list .mc-rm{color:var(--night)}
+.mcal-find .find-evlist .mcl-list .mc-lh h3{color:var(--night)}
+.find-filters-drawer .mc-st.has-mdrop{padding-right:10px}
+.find-filters-drawer .i-sts .m-drop-w,.find-filters-drawer .i-sts .m-drop{width:100%}
