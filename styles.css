@@ -2059,7 +2059,7 @@ body.club-page,body.youth-page,body.cometry-page,body.myevents-page{background-c
 body.club-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/club-guide.jpg')}
 body.youth-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/youth-guide.jpg')}
 body.cometry-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/come-try-guide.jpg')}
-body.myevents-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/my-events-guide.jpg')}
+body.myevents-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/my-events-bg.jpg')}
 
 .find-tiles{margin:10px 0 18px}
 button.type.find-tile{appearance:none;border:0;text-align:left;cursor:pointer;font-family:inherit;color:#fff;width:100%}
