@@ -277,6 +277,26 @@ def foot_links():
 <div><h3>Explore</h3><a href="{CTRY_INDEX()}">Events by country</a><a href="/organisers/aba/">ABA shoots</a><a href="/organisers/archery-wa/">Archery WA calendar</a><a href="/#/browse">Find events (app)</a><a href="/newsletter/">Newsletter</a><a href="/#/submit">Submit an event</a><a href="/#/privacy">Privacy &amp; disclaimer</a></div>
 </div><div class="wrap foot-small"><b>Dates come from organisers&rsquo; public calendars; always check with the organiser.</b> Visits are counted anonymously, and we use Microsoft Clarity to see how the site is used; typed details are hidden (<a href="/#/privacy">privacy</a>).</div></footer>'''
 NAMECOUNT = collections.Counter([x['name'] for x in EVS] + [(x['name'], x.get('start_date')) for x in EVS])
+# Discipline guide posters (owner 25 Dec 2026): discipline pages and their state subpages show the matching guide
+# as the page background and, whole, beside the heading. Same treatment as the Field guide.
+GUIDES = {
+ 'field': ('field-page', 'field-guide', 'Archery Calendars Field Archery discipline guide over a sunlit bushland Field course with 20cm, 40cm, 60cm, and 80cm faces, division distances, and basic Field rules'),
+ '3d': ('disc3d-page', '3d-guide', 'Archery Calendars 3D & ABA Archery discipline guide over an Australian bush course with archers, 3D foam animals, moulded vital rings, scoring and typical unmarked distance ranges'),
+ 'indoor': ('indoor-page', 'indoor-guide', 'Archery Calendars Indoor Archery discipline guide with two indoor archers in a hall, WA 40 cm, Vegas 3-spot and IFAA blue and white faces, and indoor formats at a glance'),
+ 'target': ('target-page', 'target-guide', 'Archery Calendars Target Archery discipline guide with two archers shooting at square rubber butts marked 50 m and 70 m, target faces, and divisions, distances and faces'),
+}
+def guide_for(path):
+    m = re.fullmatch(r'/australia/(?:[a-z-]+/)?(field|3d|indoor|target)/', path or '')
+    return GUIDES[m.group(1)] if m else None
+def guide_body_class(path):
+    g = guide_for(path)
+    return f' class="{g[0]}"' if g else ''
+def guide_hero(path, kicker, h1):
+    g = guide_for(path)
+    if not g: return f'<section class="seo-hero"><div class="wrap"><p class="kicker">{esc(kicker)}</p><h1>{esc(h1)}</h1></div></section>'
+    return (f'<section class="seo-hero field-guide"><div class="wrap"><div class="seo-hero-txt"><p class="kicker">{esc(kicker)}</p><h1>{esc(h1)}</h1></div>'
+            f'<figure class="field-guide-fig"><img src="/img/disc/{g[1]}.jpg" width="1080" height="1440" alt="{esc(g[2])}"></figure></div></section>')
+
 def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='website', nav_on=None):
     can = SITE + path
     ldt = ''.join(jsonld_tag(o) for o in ld if o)
@@ -311,14 +331,14 @@ def shell(title, desc, path, h1, body, ld, kicker=BRAND, robots=None, og_type='w
 {ldt}
 {CLARITY}
 </head>
-<body data-page="seo">
+<body data-page="seo"{guide_body_class(path)}>
 <a class="skip" href="#view">Skip to content</a>
 <header class="site-head"><div class="wrap head-row">
 <a class="logo" href="/" aria-label="Archery Calendars home"><span class="logo-mark" aria-hidden="true"></span><span>Archery<b>Calendars</b></span></a>
 <nav class="nav" aria-label="Main"><a href="/#/home">Home</a><a href="/#/browse">Find events</a><a href="/australia/"{' class="on"' if (nav_on or ('australia' if path.startswith('/australia') else 'countries' if path.startswith('/countries') else '')) == 'australia' else ''}>Australia</a><a href="{CTRY_INDEX()}"{' class="on"' if (nav_on or ('countries' if path.startswith('/countries') else '')) == 'countries' else ''}>Countries</a><a href="/#/near">Near me</a><a href="/newsletter/">Newsletter</a></nav>
 </div></header>
 <main id="view" tabindex="-1">
-<section class="seo-hero"><div class="wrap"><p class="kicker">{esc(kicker)}</p><h1>{esc(h1)}</h1></div></section>
+{guide_hero(path, kicker, h1)}
 <div class="wrap seo-wrap">
 {body}
 </div>
