@@ -123,6 +123,17 @@ async function boot(){
   if (bare && S.homeCountry && S.homeCountry !== 'AUS') history.replaceState(null, '', homeHash(S.homeCountry));
   route(); setHomeLinks(); window.addEventListener('hashchange', () => { geoLand.moved = true; setHomeLinks(); }, {once: false});
   { const sw = $('#ctrySw'); if (sw) sw.onclick = ctryMenu; }
+{
+  const mb = $('#navMoreBtn'), mm = $('#navMoreMenu');
+  if (mb && mm) {
+    const closeMore = () => { mm.hidden = true; mb.setAttribute('aria-expanded', 'false'); };
+    mb.onclick = e => { e.stopPropagation(); const open = mm.hidden; mm.hidden = !open; mb.setAttribute('aria-expanded', String(open)); if (open) { const first = mm.querySelector('a:not([hidden])'); first && first.focus(); } };
+    mm.addEventListener('click', e => { if (e.target.closest('a,button')) closeMore(); });
+    document.addEventListener('click', e => { if (!mm.hidden && !e.target.closest('.nav-more-wrap')) closeMore(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { closeMore(); mb.focus(); } });
+    window.addEventListener('hashchange', closeMore);
+  }
+}
   if (!S.homeCountry) geoLand().catch(() => {});   // deep links too (e.g. #/fans), so country-aware pages follow the visitor's country
   setTimeout(() => loadIntl().then(j => { considerGenerated(j && j.generated); setHomeLinks(); }).catch(() => {}), 2500); window.LIVEP = Promise.all([loadLiveSubs(), loadClubApi()]).then(([n, k]) => loadOverrides().then(m => { if (n || k || m) softRender(); })); cardsLoad().catch(() => {});
   if (Object.keys(S.saved).concat(Object.keys(S.entries)).some(id => !BYID[id])) loadIntl().then(() => { const y = scrollY; render(); scrollTo(0, y); }).catch(() => {}); checkReminders(); setInterval(checkReminders, 60 * 60 * 1000);
@@ -570,10 +581,19 @@ function regRead(p){
 }
 const regFirstUrl = L => (L.find(o => o.url) || {}).url || null;
 /* Event page: one clean block, a button or line per method. */
-function regSection(x){
-  const hasPay = !!payBox(x), L = regOf(x).filter(o => !(hasPay && o.m === 'bank')); if (!L.length) return '';
+function regSection(x, primaryUrl = ''){
+  const normU = u => String(u || '').trim().replace(/\/+$/, '').toLowerCase();
+  const pNorm = normU(primaryUrl);
+  const hasPay = !!payBox(x);
+  const L = regOf(x).filter(o => !(hasPay && o.m === 'bank')).filter(o => !(pNorm && (REG_M[o.m] || REG_M.other).kind === 'url' && normU(safeHttp(o.url)) === pNorm));
+  if (!L.length) return '';
+  let usedPrimaryBtn = !!pNorm;
   const row = o => { const d = REG_M[o.m] || REG_M.other, note = o.note ? `<p class="note">${esc(o.note)}</p>` : '';
-    if (d.kind === 'url' && safeHttp(o.url)) return `<li><a class="btn gold block" href="${esc(safeHttp(o.url))}" target="_blank" rel="noopener">${o.wa ? '↗ Enter via World Archery' : o.m === 'website' || o.m === 'online_form' ? '↗ Register online' : `↗ Register on ${esc(d.label)}`}</a>${o.m === 'website' || o.m === 'online_form' ? `<p class="note">${esc(d.label)}</p>` : ''}${note}</li>`;
+    if (d.kind === 'url' && safeHttp(o.url)) {
+      const lbl = o.wa ? '↗ Enter via World Archery' : o.m === 'website' || o.m === 'online_form' ? '↗ Register online' : `↗ Register on ${esc(d.label)}`;
+      if (!usedPrimaryBtn) { usedPrimaryBtn = true; return `<li><a class="btn gold block" href="${esc(safeHttp(o.url))}" target="_blank" rel="noopener">${lbl}</a>${o.m === 'website' || o.m === 'online_form' ? `<p class="note">${esc(d.label)}</p>` : ''}${note}</li>`; }
+      return `<li><a href="${esc(safeHttp(o.url))}" target="_blank" rel="noopener">${lbl}</a>${note}</li>`;
+    }
     if (d.kind === 'url') return `<li><b>${esc(d.label)}</b>${note}</li>`;
     if (d.kind === 'contact') return !(o.href || o.email) ? `<li><b>✉ Contact${o.name ? ' ' + esc(o.name) : ''}</b>${note}</li>` : `<li><a class="btn alt block" href="${esc(o.href || 'mailto:' + o.email + '?subject=' + encodeURIComponent('Entry: ' + x.name))}">✉ Email ${esc(o.name || o.email)}</a><p class="note">${esc(o.email)}${o.phone && o.phone_src === 'flyer' ? ' · ' + esc(o.phone) + ' (from the flyer)' : ''}</p>${note}</li>`;
     if (d.kind === 'bank') return `<li class="reg-bank"><b>💳 Bank transfer</b>${note}</li>`;
@@ -826,8 +846,8 @@ const HELP_ORGS = {USA: 'USA Archery, NASP, NFAA, IBO and the Archery Shooters A
 function seoAbout(){
   const slug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   return `<section class="panel seo-about"><h2 class="sec-h">About Archery Calendars</h2>
-    <p>Archery Calendars lists archery events in Australia in one calendar: field, 3D, target and indoor shoots from Archery Australia, the ABA (Australian Bowhunters Association), Archery WA and clubs. It also covers the USA, Denmark, New Zealand, Canada and more. It is free, and every event links to the organiser's entry page and flyer.</p>
-    <p class="seo-chips">${STATES.map(z => `<a class="chip" href="/australia/${slug(z[1])}/">${esc(z[1])}</a>`).join('')}<a class="chip" href="/australia/">All of Australia</a><a class="chip" href="/organisers/aba/">ABA shoots</a><a class="chip" href="/organisers/archery-wa/">Archery WA calendar</a><a class="chip" href="/organisers/taa/">Traditional Archery Australia</a><a class="chip" href="/countries/">Events in other countries</a></p></section>`;
+    <p>Archery Calendars lists archery events in Australia in one calendar: field, 3D, target and indoor events from Archery Australia, the ABA (Australian Bowhunters Association), Archery WA and clubs. It also covers the USA, Denmark, New Zealand, Canada and more. It is free, and every event links to the organiser's entry page and flyer.</p>
+    <p class="seo-chips">${STATES.map(z => `<a class="chip" href="/australia/${slug(z[1])}/">${esc(z[1])}</a>`).join('')}<a class="chip" href="/australia/">All of Australia</a><a class="chip" href="/organisers/aba/">ABA events</a><a class="chip" href="/organisers/archery-wa/">Archery WA calendar</a><a class="chip" href="/organisers/taa/">Traditional Archery Australia</a><a class="chip" href="/countries/">Events in other countries</a></p></section>`;
 }
 function helpAbout(){
   let c = ''; try { const [, p, a] = (location.hash || '').split('?')[0].split('/'); if (p === 'home' && !a) return ''; if ((p === 'home' || p === 'intl') && a) c = iso3of(decodeURIComponent(a)) || ''; } catch {}
@@ -837,6 +857,19 @@ function helpAbout(){
   let nm = ''; try { nm = iName(c); } catch {} if (!nm || nm === c) return '';
   const the = /^(United|Netherlands)/.test(nm) ? 'the ' : '', o = HELP_ORGS[c];
   return `<p>Archery Calendars puts archery events from around ${the}${esc(nm)} (and overseas) in one place${o ? `, including events from ${esc(o)}` : ''}. It's free.</p><p>Tap any event for dates, venue, entry details and the flyer.</p>`;
+}
+function homeUpcomingHtml(savedCount){
+  const pool = uniqueEvents(EV.filter(x => !x._ownerOnly && !isHist(x) && !isPast(x) && !x.cancelled && x.status !== 'cancelled' && !onHold(x) && visible(x) && /^\d{4}-\d\d-\d\d$/.test(x.start_date || '')))
+    .sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
+  const items = pool.slice(0, 6);
+  const rows = items.map(x => {
+    const p = pd(x.start_date);
+    const place = [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
+    const dTo = daysTo(x.start_date);
+    const soon = dTo <= 0 ? '<span class="b soon">Today</span>' : dTo <= 3 ? '<span class="b soon">This weekend</span>' : cdBadge(x);
+    return `<a class="hu-row" href="#/shoot/${esc(encodeURIComponent(x.id))}"><span class="hu-date" aria-hidden="true"><b>${p.getDate()}</b><small>${MONL[p.getMonth()].slice(0, 3)}</small></span><span class="hu-body"><b class="hu-title">${esc(x.name)}</b><span class="hu-meta">📅 ${esc(range(x))}${place ? ' · 📍 ' + esc(place) : ''}${x.discipline ? ' · 🏹 ' + esc(x.discipline) : ''}</span><span class="badges">${soon}${catTag(x)}</span></span></a>`;
+  }).join('');
+  return `<section class="panel home-upcoming" aria-labelledby="homeUpH"><div class="hu-head"><h2 class="sec-h" id="homeUpH">This weekend &amp; coming up</h2><div class="hu-links">${savedCount ? `<a class="hu-saved" href="#/calendar">★ ${savedCount} saved</a>` : ''}<a class="hu-all" href="${auFind()}">See all events →</a></div></div>${rows ? `<div class="hu-list">${rows}</div>` : '<p class="note">No upcoming events match your current Settings filters. <a href="#/browse">Browse all events</a>.</p>'}</section>`;
 }
 function vHome(){
   setTitle('Archery Calendars');
@@ -855,7 +888,7 @@ function vHome(){
       <span class="nm">${esc(next.name)}</span><span>${esc(range(next))}</span><span class="st">${ST_TXT[ST(next.id)]}</span></a>` : ''}
   </div>${credit('mixed')}${spHero('', 'home')}</section>
   <div class="wrap home-wrap">${spRails('')}
-    <div class="stats four"><a class="stat" href="#/calendar"><b>${up.length}</b><span>★ My events</span></a><a class="stat" href="#/entries"><b>${nEnt}</b><span>✓ Entered</span></a><a class="stat" href="#/entries"><b>${nTodo}</b><span>☐ To enter</span></a><a class="stat" href="#/entries"><b>${nPay}</b><span>$ To pay</span></a></div>
+    ${homeUpcomingHtml(up.length)}
     ${newsCard('AUS')}
     ${spStrip()}
     ${pendStrip()}
@@ -1060,31 +1093,48 @@ function vBrowse(){
     return mcRow(x, place, stb + catTag(x) + clubBadge(x) + clashBadge(x));
   };
   const head = pageHead('Find an event', 'Field, 3D, Target and Indoor events from the calendars you follow.', BF.cat === 'youth' && BF.scope !== 'g:aba' && PH.youth ? 'youth' : BF.cat === 'come_try' && PH.come_try ? 'come_try' : BF.scope === 'g:aba' ? abaKey(BF.disc === '3D' ? '3d' : 'field') : BF.disc === 'Field' && !['g:aa', 'g:awa'].includes(BF.scope) ? 'aba_field' : {Field:'field','3D':'3d',Target:'target',Indoor:'indoor'}[BF.disc] || 'mixed');
+  const nMobFilters = [BF.scope !== 'all', !!BF.state, !!BF.disc, !!BF.cat, !!BF.ost, !!BF.club, !!BF.clubId, !!BF.past, !!BF.hist, !!BF.hideClash].filter(Boolean).length;
+  const fOpen = !!BF.filtersOpen;
   const orgHtml = `<section class="panel i-orgs" aria-labelledby="forgH"><h2 class="sec-h" id="forgH">Organisation</h2>
     ${mDrop('Organisation', 'scope', scopes.map(([k, l]) => [k, l, BF.scope === k && !BF.club]))}
     <div class="chips has-mdrop" role="group" aria-label="Organisation">${scopes.map(([k, l]) => `<button class="chip" data-scope="${esc(k)}" aria-pressed="${BF.scope === k && !BF.club}">${k === 'g:aba' ? abaLogo(32, 'chip-logo') : ''}${esc(l)}</button>`).join('')}</div></section>`;
   const stHtml = AUS() ? `<section class="panel i-sts" aria-labelledby="fstH"><h2 class="sec-h" id="fstH">State</h2><p class="note">Western Australia includes Archery WA. Archery WA is the state body, so it is not listed with the organisations.</p>${stateChips('State', stOpts, BF.state, 'All states')}</section>` : '';
-  return `${head}<div class="wrap find-flow">${clubNotice()}${orgHtml}${typeSel(BF.cat, tc)}${BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}${stHtml}
+  return `${head}<div class="wrap find-flow">
+    <div class="find-mob-bar">
+      <label for="q" class="sr">Search events</label>
+      <input type="search" id="q" placeholder="Search events, clubs, towns…" value="${esc(BF.q)}" aria-label="Search events" enterkeyhint="search">
+      <button type="button" id="findFilterToggle" class="btn alt find-filter-btn" aria-expanded="${fOpen}" aria-controls="findFiltersDrawer">⚙ Filters${nMobFilters ? ` <span class="ffb-cnt">${nMobFilters}</span>` : ''}</button>
+    </div>
+    <div id="findFiltersDrawer" class="find-filters-drawer${fOpen ? ' is-open' : ''}">
+      ${clubNotice()}${orgHtml}${typeSel(BF.cat, tc)}${BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}${stHtml}
+      <section class="panel find-more-filters" aria-label="More filters"><div class="filters">
+        <label for="ost" class="sr">Organisation status</label><select id="ost" aria-label="Organisation status"><option value="">All – any status</option>${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${BF.ost === k ? 'selected' : ''}>${v[0]} ${v[2]}</option>`).join('')}</select>
+        <label for="disc" class="sr">Discipline</label><select id="disc" aria-label="Discipline"><option value="">All disciplines</option>${discs.map(d => `<option ${BF.disc === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
+        <div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Show finished</label>
+        <label class="chk"><input type="checkbox" id="hist" ${BF.hist ? 'checked' : ''}> Show historical</label>
+        ${myD.length ? `<label class="chk hide-clash"><input type="checkbox" id="hideClash" ${BF.hideClash ? 'checked' : ''}> ⚠️ Hide clashes with my events${BF.hideClash ? '' : ` (${nClash})`}</label>` : ''}</div>
+        <p class="note"><a href="#/historical">Historical events</a> such as Brisbane 1982 and Delhi 2010 Commonwealth Games archery stay off the upcoming calendar.</p>
+      </div></section>
+    </div>
     <section class="panel i-cal" id="findCal" aria-labelledby="fcalH"><h2 class="sec-h" id="fcalH">Calendar</h2>
-    <div class="browse"><div class="filters"><input type="search" id="q" placeholder="Try “March Japan”, “Denmark in July”, or a club/town…" value="${esc(BF.q)}" aria-label="Search events" enterkeyhint="search">
+    <div class="browse"><div class="filters find-status-notes">
       ${SM ? smartBrowseBanner(SP, smartRelaxed, total) : ''}${Q ? `<p class="qcount" id="qCount" aria-live="polite">${total ? `${total} event${total !== 1 ? 's' : ''} match “${esc(BF.q.trim())}”` : `No events match “${esc(BF.q.trim())}”.`} <a href="#/search?q=${esc(encodeURIComponent(BF.q.trim()))}" class="gs-all">Search every country, club and organisation →</a></p>` : ''}
-      <label for="ost" class="sr">Organisation status</label><select id="ost" aria-label="Organisation status"><option value="">All – any status</option>${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${BF.ost === k ? 'selected' : ''}>${v[0]} ${v[2]}</option>`).join('')}</select>
-      <label for="disc" class="sr">Discipline</label><select id="disc" aria-label="Discipline"><option value="">All disciplines</option>${discs.map(d => `<option ${BF.disc === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
-      <div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Show finished</label>
-      <label class="chk"><input type="checkbox" id="hist" ${BF.hist ? 'checked' : ''}> Show historical</label>
-      ${myD.length ? `<label class="chk hide-clash"><input type="checkbox" id="hideClash" ${BF.hideClash ? 'checked' : ''}> ⚠️ Hide clashes with my events${BF.hideClash ? '' : ` (${nClash})`}</label>` : ''}</div>
-      <p class="note"><a href="#/historical">Historical events</a> such as Brisbane 1982 and Delhi 2010 Commonwealth Games archery stay off the upcoming calendar.</p>
       ${showPastNote ? `<p class="note" id="pastNote">◷ No upcoming events match – showing finished events.</p>` : ''}
       ${BF.clubId && CLUB[BF.clubId] ? `<p class="club-filter"><button type="button" class="chip" id="clubChipX" aria-pressed="true" aria-label="Remove club filter ${esc(CLUB[BF.clubId].name)}">Club: ${esc(CLUB[BF.clubId].name)} ✕</button></p>` : ''}
       ${active.length && total ? `<p class="note" id="activeF">Filtered by: ${active.join(' · ')}</p><button type="button" class="btn gold f-back" id="clearF2">← Back to all events</button>` : ''}
       ${!total && active.length ? `<div class="empty">No events match: ${active.join(' · ')}. <button class="btn alt" id="clearF">✕ Clear filters</button></div>` : ''}
       <p class="note" id="countNote">${total} event${total !== 1 ? 's' : ''} on this calendar. Change ${AUS() ? 'states &amp; organisations' : 'countries &amp; bodies'} in <a href="#/settings">Settings</a>.${nHiddenClub ? ` <span id="clubOnlyNote">${nHiddenClub} club-only event${nHiddenClub !== 1 ? 's' : ''} (club championships, members only) hidden – add your club in <a href="#/clubs">My clubs</a> to see them.</span>` : ''}</p></div></div>
     ${champQ ? champStrip(list, browseRow) : ''}
-    ${monthCal('find-au', list, browseRow, {sig: [BF.q, BF.scope, BF.state, BF.disc, BF.cat, BF.ost, BF.club, BF.clubId, BF.mc, BF.past, BF.hideClash, BF.day].join('|'), cc: 'AUS', past: x => x._intl ? iPast(x) : isPast(x), label: 'Find events'})}
+    ${monthCal('find-au', list, browseRow, {sig: [BF.q, BF.scope, BF.state, BF.disc, BF.cat, BF.ost, BF.club, BF.clubId, BF.mc, BF.past, BF.hideClash, BF.day].join('|'), cc: 'AUS', past: x => x._intl ? iPast(x) : isPast(x), label: 'Find events', mobileListFirst: true})}
     ${undated.length ? `<details class="mc-tba"><summary>Dates not published yet (${undated.length})</summary>${undated.map(browseRow).join('')}</details>` : ''}
     ${adSlot('feed')}</section></div>`;
 }
 function bindBrowse(){
+  const ft = $('#findFilterToggle'), fd = $('#findFiltersDrawer');
+  if (ft && fd) {
+    ft.onclick = () => { BF.filtersOpen = !BF.filtersOpen; fd.classList.toggle('is-open', BF.filtersOpen); ft.setAttribute('aria-expanded', String(BF.filtersOpen)); if (BF.filtersOpen) { const first = fd.querySelector('select,button,input'); first && first.focus(); } };
+    fd.addEventListener('keydown', e => { if (e.key === 'Escape' && BF.filtersOpen) { BF.filtersOpen = false; fd.classList.remove('is-open'); ft.setAttribute('aria-expanded', 'false'); ft.focus(); } });
+  }
   const toCal = () => { const r = $('#findCal'); if (r) r.scrollIntoView({block: 'start', behavior: 'smooth'}); };
   const q = $('#q'); q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(bindBrowse.t); BF.q = q.value; render(); const n = $('#q'); if (n) n.blur(); toCal(); } };
   const ssc = $('#ssClear'); if (ssc) ssc.onclick = () => { BF.q = ''; render(); };
@@ -1338,7 +1388,7 @@ function vShoot(id){
     ${flyerCard(x)}
     ${lineTimesBox(x)}
     ${ifaaVideoBox(x)}
-    ${regSection(x)}
+    ${regSection(x, regU)}
     ${payBox(x)}
     <section class="panel"><h2 class="sec">Event details</h2><dl class="kv">
       <dt>When</dt><dd>${esc(range(x))}${I ? `<br><span class="note">Dates are local to the venue${tzTxt ? ' (' + esc(tzTxt) + ')' : ''}.</span>` : ''}${x.date_note ? '<br><span class="note">⚠ Dates differ between sources – see the note above.</span>' : ''}</dd>
@@ -1713,10 +1763,13 @@ function monthCal(key, list, row, o = {}){
   const base = dayL || inM, upN = base.filter(x => !past(x)).length;
   // The next event to happen shows first; each one drops to the bottom, in the order it finishes, once it's done (owner 20 Nov 2026).
   const shown = dayL ? base : [...base.filter(x => !past(x)), ...base.filter(past)];
-  return `<section class="mcal" data-mck="${esc(key)}" aria-label="${esc(o.label || 'Calendar')}">${o.top || ''}
+  const gridBlock = o.mobileListFirst
+    ? `<div class="mc-grid mc-grid-desk">${g}</div><details class="mc-mob-cal"><summary>📅 Month calendar grid (${mcLabel(st.m)})</summary><div class="mc-grid">${g}</div></details>`
+    : `<div class="mc-grid">${g}</div>`;
+  return `<section class="mcal${o.mobileListFirst ? ' mcal-list-first' : ''}" data-mck="${esc(key)}" aria-label="${esc(o.label || 'Calendar')}">${o.top || ''}
     <div class="mc-nav"><button type="button" class="mc-arrow" data-mcm="-1" aria-label="Previous month, ${mcLabel(mcAdd(st.m, -1))}">‹</button><h3 class="mc-title" aria-live="polite">${mcLabel(st.m)}</h3><button type="button" class="mc-arrow" data-mcm="1" aria-label="Next month, ${mcLabel(mcAdd(st.m, 1))}">›</button></div>
     ${st.m !== tm ? `<p class="mc-today"><button type="button" class="linkbtn" data-mcgo="${tm}">Back to this month</button></p>` : ''}
-    <div class="mc-grid">${g}</div>
+    ${gridBlock}
     <div class="mcl-list">${dayL ? `<div class="mc-lh"><h3>${esc(dayTxt)} <small>${dayL.length} event${dayL.length === 1 ? '' : 's'}</small></h3><button type="button" class="btn alt sm" data-mcd="${st.d}">Show all of ${MONL[m - 1]}</button></div>`
       : `<div class="mc-lh"><h3>${inM.length ? `${inM.length} event${inM.length === 1 ? '' : 's'} in ${MONL[m - 1]}` : `No events in ${MONL[m - 1]}`}${inM.length && upN < inM.length ? ` <small>${inM.length - upN} finished</small>` : ''}</h3></div>`}
       ${shown.map(row).join('')}
@@ -2448,6 +2501,7 @@ const acctHidden = () => `<input type="hidden" name="account_email" value="${esc
 const counts = () => ({saved: Object.keys(S.saved).length, ent: Object.keys(S.entries).length});
 /* First visit to the sign-in page on a phone: small dismissible sheet with the how-to video (once only; not on desktop; not when already installed). */
 function appVidPopup(){
+  if (document.body.dataset.page === 'account' || (location.hash || '').startsWith('#/account')) return;
   const K = 'archcal.appVidSeen';
   try { if (localStorage.getItem(K)) return; } catch { return; }
   if (!matchMedia('(max-width:640px)').matches || !(navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches)) return;
@@ -2527,7 +2581,7 @@ function spShow(){
       <li><span class="sp-ic">${SP_IC.cal}</span>Your own calendar of the events you care about</li>
       <li><span class="sp-ic">${SP_IC.pin}</span>Events near you, and wherever you travel</li>
       <li><span class="sp-ic">${SP_IC.rec}</span>A record of your entries and what you spend</li>
-      <li><span class="sp-ic">${SP_IC.plan}</span>A plan for your whole year of shoots</li></ul>
+      <li><span class="sp-ic">${SP_IC.plan}</span>A plan for your whole year of events</li></ul>
     <p class="sp-voice">Always know what's coming up, all in one place.</p>
     <form id="spF" data-clarity-mask="true" novalidate>
       <label class="sr" for="spEm">Your email</label>
@@ -2590,14 +2644,17 @@ function vAccount(){
   if (!AUTH.user) return `${head}<div class="wrap narrow">${msg}
     <section class="panel"><h2 class="sec">Sign in or create an account</h2>
     ${window.SUPABASE_GOOGLE && !AUTH.sent ? `<button class="btn gold block g-first" id="google" type="button"><b>G</b>&nbsp; Continue with Google</button><p class="note">One tap with your Google account – no code to type. You stay signed in on this device until you sign out.</p><div class="or"><span>or use your email</span></div>` : ''}
-    ${AUTH.sent ? `<div class="okbox" role="status">✉ <b>Check your email.</b> We sent a sign-in email to <b>${esc(AUTH.sent)}</b>.${isStandalone() ? ' <b>Use the code from the email to sign in here</b> – the link in the email opens in your browser, not in this app.' : ' Type the code from it below, or tap the link in it <b>in this browser on this device</b>.'} It works once and expires in an hour.</div>
-      <form id="otpf" data-clarity-mask="true" novalidate><label for="otp">Enter the code from the email</label>
+    ${AUTH.sent ? `<div class="okbox" role="status">✉ <b>Check your email.</b> We sent a sign-in code to <b>${esc(AUTH.sent)}</b>.${isStandalone() ? ' <b>Use the code from the email to sign in here</b> – the link in the email opens in your browser, not in this app.' : ' Type or paste the code from it below, or tap the link in it <b>in this browser on this device</b>.'} It works once and expires in an hour.</div>
+      <p class="note spam-hint">📂 <b>Don’t see it?</b> Check your <b>Spam, Junk or Promotions</b> folder (emails arrive from Archery Calendars / Supabase) and wait up to a minute.</p>
+      <form id="otpf" data-clarity-mask="true" novalidate><label for="otp">Enter or paste the code from the email</label>
       <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" required placeholder="••••••" class="otp-in">
       <button class="btn gold block" type="submit">✓ Sign in with code</button></form>
-      <p class="note">No email? Check junk, or <button type="button" class="linkbtn" id="again">send it again</button> (or use a different email).</p>`
+      <div class="otp-actions"><button type="button" class="btn alt block" id="resendOtp">↻ Resend code</button></div>
+      <p class="note">Wrong address? <button type="button" class="linkbtn" id="again">Use a different email</button>.</p>`
       : `${isStandalone() ? '<p class="okbox hint-app" role="note">📱 <b>Use the code from the email to sign in here.</b> The link in the email opens in your browser, not in this app.</p>' : ''}<form id="signin" data-clarity-mask="true" novalidate><label for="em">Email</label><input id="em" type="email" autocomplete="email" required placeholder="you@example.com">
       <button class="btn gold block" type="submit">✉ Email me a sign-in code</button></form>
-      <p class="note">No password. We email you a code (and a link). New here? The same email creates your account.</p>`}
+      <p class="note">No password. We email you a code (and a link). New here? The same email creates your account.</p>
+      <p class="note spam-hint">📂 Tip: if the email doesn’t arrive within a minute, check your <b>Spam or Junk</b> folder and double-check your email spelling.</p>`}
     ${window.SUPABASE_GOOGLE && AUTH.sent ? `<div class="or"><span>or</span></div><button class="btn alt block" id="google" type="button"><b>G</b>&nbsp; Continue with Google</button>` : ''}
     </section>
     <section class="panel"><h2 class="sec">What an account does</h2><ul class="ticks">
@@ -2646,12 +2703,16 @@ function cardsAcctPanel(){
 function bindAccount(){
   const busy = (b, t) => { if (b) { b.disabled = true; b.dataset.t = b.textContent; b.textContent = t; } };
   const f = $('#signin');
+  const emailTypo = em => { const m = em.match(/@(gmaill|gnail|gmial|hotmial|hotmal|yaho|outlok)\.(com|com\.au)$/i); if (!m) return ''; const fix = {gmaill:'gmail',gnail:'gmail',gmial:'gmail',hotmial:'hotmail',hotmal:'hotmail',yaho:'yahoo',outlok:'outlook'}[m[1].toLowerCase()]; return fix ? em.replace(/@[^@]+$/, '@' + fix + '.' + m[2]) : ''; };
   if (f) f.onsubmit = async e => { e.preventDefault(); const em = $('#em').value.trim().toLowerCase(), b = f.querySelector('button');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { AUTH.msg = 'Please enter a valid email address.'; return softRenderForce(); }
+    const typo = emailTypo(em);
+    if (typo && AUTH.typoWarned !== em) { AUTH.typoWarned = em; AUTH.msg = `Did you mean ${typo}? Check the spelling and tap again if ${em} is right.`; return softRenderForce(); }
+    AUTH.typoWarned = '';
     busy(b, 'Sending…'); AUTH.msg = '';
     const {error} = await AUTH.client.auth.signInWithOtp({email: em, options: {emailRedirectTo: redirectUrl(), shouldCreateUser: true}});
-    if (error) AUTH.msg = /rate|seconds/i.test(error.message) ? 'Too many sign-in emails – please wait a minute and try again.' : error.message; else setSent(em);
-    softRenderForce(); if (AUTH.sent) { toast('✉ Sign-in email sent – check your inbox'); const o = $('#otp'); if (o) { o.scrollIntoView({block: 'center'}); o.focus({preventScroll: true}); } } };
+    if (error) AUTH.msg = /rate|seconds/i.test(error.message) ? 'Too many sign-in emails – please wait a minute and try again.' : error.message; else { setSent(em); AUTH.resendUntil = Date.now() + 60000; }
+    softRenderForce(); if (AUTH.sent) { toast('✉ Sign-in code sent – check your inbox (and Spam/Junk)'); const o = $('#otp'); if (o) { o.scrollIntoView({block: 'center'}); o.focus({preventScroll: true}); } } };
   const of = $('#otpf');
   if (of) of.onsubmit = async e => { e.preventDefault(); const tok = $('#otp').value.replace(/\D/g, ''), b = of.querySelector('button');
     if (tok.length < 6) { AUTH.msg = 'Enter the code from the email.'; return softRenderForce(); }
@@ -2659,7 +2720,23 @@ function bindAccount(){
     const {error} = await AUTH.client.auth.verifyOtp({email: AUTH.sent, token: tok, type: 'email'});
     if (error) { AUTH.msg = /expired|invalid/i.test(error.message) ? 'That code didn’t work – it may have expired or been used already. Check the newest email, or send a new one.' : /rate|seconds/i.test(error.message) ? 'Too many tries – please wait a minute and try again.' : error.message; return softRenderForce(); }
     await AUTH.chain; setSent(''); toast('✓ Signed in'); location.hash = '#/account'; softRenderForce(); };
-  const ag = $('#again'); if (ag) ag.onclick = () => { setSent(''); AUTH.msg = ''; softRenderForce(); };
+  const rs = $('#resendOtp');
+  if (rs) {
+    const tickResend = () => {
+      const rem = Math.ceil(((AUTH.resendUntil || 0) - Date.now()) / 1000);
+      if (rem > 0) { rs.disabled = true; rs.textContent = `↻ Resend code (${rem}s)`; setTimeout(() => { if ($('#resendOtp') === rs) tickResend(); }, 1000); }
+      else { rs.disabled = false; rs.textContent = '↻ Resend code'; }
+    };
+    tickResend();
+    rs.onclick = async () => {
+      if (!AUTH.sent) return;
+      rs.disabled = true; rs.textContent = 'Sending…'; AUTH.msg = '';
+      const {error} = await AUTH.client.auth.signInWithOtp({email: AUTH.sent, options: {emailRedirectTo: redirectUrl(), shouldCreateUser: true}});
+      if (error) { AUTH.msg = /rate|seconds/i.test(error.message) ? 'Too many sign-in emails – please wait a minute and try again.' : error.message; softRenderForce(); }
+      else { AUTH.resendUntil = Date.now() + 60000; toast('✉ New sign-in code sent – check your inbox & Spam/Junk'); tickResend(); }
+    };
+  }
+  const ag = $('#again'); if (ag) ag.onclick = () => { setSent(''); AUTH.resendUntil = 0; AUTH.msg = ''; softRenderForce(); };
   const g = $('#google'); if (g) g.onclick = async () => { const {error} = await AUTH.client.auth.signInWithOAuth({provider: 'google', options: {redirectTo: redirectUrl()}}); if (error) { AUTH.msg = error.message; softRenderForce(); } };
   const my = $('#mergeYes'), mn = $('#mergeNo');
   if (my) my.onclick = async () => { busy(my, 'Adding…'); await AUTH.sync.link(AUTH.user, 'merge'); AUTH.ask = false; toast('✓ Added to your account'); softRenderForce(); };
@@ -3769,7 +3846,7 @@ function route(){
 function render(){
   const h0 = location.hash || '#/home', h = h0.split('?')[0], HQ = new URLSearchParams(h0.split('?')[1] || ''), [, p, arg] = h.split('/'), v = $('#view');
   if (ROUTE_ALIAS[p]) { location.replace(ROUTE_ALIAS[p] + (h0.includes('?') ? '?' + h0.split('?')[1] : '')); return; }
-  document.querySelectorAll('.nav a').forEach(a => { const on = a.dataset.tab === (p || 'home') || (p === 'shoot' && a.dataset.tab === ((BYID[decodeURIComponent(arg || '')] || {})._intl ? 'intl' : 'browse')); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); { const me = $('#navMyEv'); if (me) { const on = p === 'calendar'; me.classList.toggle('on', on); on ? me.setAttribute('aria-current', 'page') : me.removeAttribute('aria-current'); } }
+  document.querySelectorAll('.nav a, #navMoreMenu a').forEach(a => { const on = a.dataset.tab === (p || 'home') || (p === 'shoot' && a.dataset.tab === ((BYID[decodeURIComponent(arg || '')] || {})._intl ? 'intl' : 'browse')); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); { const mb = $('#navMoreBtn'); if (mb) mb.classList.toggle('on', ['news','entries','fans','settings','cards','admin'].includes(p)); } { const me = $('#navMyEv'); if (me) { const on = p === 'calendar'; me.classList.toggle('on', on); on ? me.setAttribute('aria-current', 'page') : me.removeAttribute('aria-current'); } }
   document.body.dataset.page = p || 'home';
   if (p === 'browse') { const fc = findCountry(arg); if (fc) { v.innerHTML = vIntl(fc, true); bindIntl(fc); } else { v.innerHTML = vBrowse(); bindBrowse(); } }
   else if (p === 'shoot') { const id = decodeURIComponent(arg || ''); if (S.clubNew[id]) { delete S.clubNew[id]; save(); }
@@ -3783,11 +3860,12 @@ function render(){
   else if (p === 'credits') v.innerHTML = vCredits();
   else if (p === 'privacy') v.innerHTML = vPrivacy();
   else if (p === 'fans') { v.innerHTML = vFans(); bindFans(); }
-  else if (p === 'account') { v.innerHTML = vAccount(); const aw = v.querySelector('.wrap.narrow'), ap = aw && AUTH.user ? aw.querySelector('section.panel') : null;
-    if (aw) aw.insertAdjacentHTML('afterbegin', cardsAcctPanel()); bindAccount(); setTimeout(appVidPopup, 700); }
+  else if (p === 'account') { v.innerHTML = vAccount(); const aw = v.querySelector('.wrap.narrow'), sp = aw ? aw.querySelector('section.panel') : null;
+    if (sp) sp.insertAdjacentHTML('afterend', cardsAcctPanel()); else if (aw) aw.insertAdjacentHTML('beforeend', cardsAcctPanel());
+    bindAccount(); }
   else if (p === 'admin') { v.innerHTML = vAdmin(); bindAdmin(); if (location.hash.split('?')[0] === '#/admin/scores') bindAdmScores(); if (location.hash.split('?')[0] === '#/admin/calendars' && typeof bulkAdminBind === 'function') bulkAdminBind(); }
   else if (p === 'cards') { v.innerHTML = vCards(); bindMCards(); }
-  else if ((p === 'fix' || p === 'submit') && !/(?:^|[?&])f?sent=1/.test(location.search) && !(p === 'submit' && (SUBDONE.sid || SUBDONE.upd)) && subGate()) { v.innerHTML = vSubGate(p === 'fix' || arg === 'fix', p === 'submit' && arg === 'bulk'); bindSubGate(); }
+  else if (p === 'submit' && arg === 'bulk' && subGate()) { v.innerHTML = vSubGate(false, true); bindSubGate(); }
   else if (p === 'submit' && arg === 'bulk' && typeof bulkView === 'function') { v.innerHTML = bulkView(); bulkBind(); }
   else if (p === 'fix' || (p === 'submit' && arg === 'fix')) { v.innerHTML = vFix(decodeURIComponent(p === 'fix' ? (arg || '') : (h.split('/')[3] || ''))); bindFix(); }
   else if (p === 'submit') { v.innerHTML = vSubmit(HQ.get('country')); bindSubmit(); }
@@ -3979,7 +4057,7 @@ function vAdmin(){
   if (location.hash.split('?')[0] === '#/admin/scores') return vAdmScores(head);
   const inst = new Map((ADM.subs || []).map(s => [String(s.email).toLowerCase(), s]));
   const reqs = (ADM.reqs || []).filter(q => q.status === 'pending' && !(inst.get(q.email) || {}).instant);
-  const reqHtml = `<section class="panel adm-reqs"><h2 class="sec">People asking to add shoots (${reqs.length})</h2>${reqs.length ? reqs.map(q => `<div class="adm-req" data-rid="${esc(q.id)}"><div><b>${esc(q.name || '(no name)')}</b>${q.role ? ' · ' + esc(q.role) : ''}<br>${esc(q.club || '')}<br><span class="note">${esc(q.email)} · ${q.source === 'email' ? '✉️ email' : '📝 form'} · ${esc(new Date(q.created_at).toLocaleDateString(LOC()))}</span>${q.note ? `<br><span class="note">${esc(q.note)}</span>` : ''}</div>
+  const reqHtml = `<section class="panel adm-reqs"><h2 class="sec">People asking to add events (${reqs.length})</h2>${reqs.length ? reqs.map(q => `<div class="adm-req" data-rid="${esc(q.id)}"><div><b>${esc(q.name || '(no name)')}</b>${q.role ? ' · ' + esc(q.role) : ''}<br>${esc(q.club || '')}<br><span class="note">${esc(q.email)} · ${q.source === 'email' ? '✉️ email' : '📝 form'} · ${esc(new Date(q.created_at).toLocaleDateString(LOC()))}</span>${q.note ? `<br><span class="note">${esc(q.note)}</span>` : ''}</div>
       <div class="adm-btns row"><button class="btn gold" data-ract="approve">✓ Approve</button><button class="btn alt" data-ract="delete">✕ Delete</button></div></div>`).join('') : '<p class="note">No one waiting. 🎉</p>'}<p><a href="#/admin/approved">Approved people (${(ADM.subs || []).length}) · add someone →</a></p><p><a href="#/admin/scores">Self-reported scores · remove entries →</a></p></section>`;
   const rows = ADM.rows.filter(r => ADM.tab === 'all' || r.status === ADM.tab);
   const tabs = ['pending', 'live', 'rejected', 'all'].map(t => `<button type="button" class="btn sm ${ADM.tab === t ? 'gold' : 'alt'}" data-atab="${t}">${t[0].toUpperCase() + t.slice(1)} (${t === 'all' ? ADM.rows.length : ADM.rows.filter(r => r.status === t).length})</button>`).join(' ');
@@ -3995,7 +4073,7 @@ function vAdmin(){
       <div class="row adm-btns">${r.status !== 'live' ? `<button class="btn gold sm" data-act="live">${uid ? '✓ Approve update' : '✓ Approve'}</button>` : `<a class="btn alt sm" href="#/shoot/${uid ? esc(encodeURIComponent(uid)) : 'sub-' + esc(r.id)}">${uid ? 'View event' : 'View live'}</a>`}${uid && r.applied_at && r.status === 'live' ? `<button class="btn alt sm" data-act="undo">↩ Undo update</button>` : r.status !== 'rejected' ? `<button class="btn alt sm" data-act="rejected">✕ Reject</button>` : ''}${uid ? '' : `<button class="btn alt sm" data-act="edit">✏️ Edit</button>`}<button class="btn alt sm" data-act="delete">🗑 Delete</button>
       <label class="chk adm-inst"><input type="checkbox" data-inst="${esc(em)}" data-club="${esc(r.club)}" data-name="${esc(r.submitter_name || '')}" ${s && s.instant ? 'checked' : ''}> Instant-approve ${esc(em)}</label></div></div></article>`; };
   return `${head}<div class="wrap adm"><section class="panel"><p>${tabs} <button type="button" class="btn sm alt" id="admReload">↻ Reload</button></p>${ADM.err ? `<p class="err" role="alert">${esc(ADM.err)}</p>` : ''}</section>
-    ${reqHtml}<h2 class="sec">Shoots sent in</h2>
+    ${reqHtml}<h2 class="sec">Events sent in</h2>
     ${rows.length ? rows.map(one).join('') : '<p class="empty">Nothing here.</p>'}</div>`;
 }
 function vAdmApproved(head){
@@ -4260,8 +4338,8 @@ function vSubmit(country){
   const f = (id, lab, inp, hint = '', req = true) => `<div class="fld" data-f="${id}"><label for="${id}">${lab}${req ? ' <span class="req" aria-hidden="true">*</span>' : ' <span class="opt">(optional)</span>'}</label>${inp}${hint ? `<p class="hint" id="${id}_h">${hint}</p>` : ''}<p class="err" id="${id}_e" role="alert"></p></div>`;
   const ap = subApproved();
   return `${head}<div class="wrap narrow sub">${subTabs('new')}
-  <section class="panel sub-intro"><p class="sub-lead"><b>Just send your flyer.</b> That's all we need. We read it and build your event card for you.</p>
-    <p class="note sub-mode" id="s_mode">${ap ? '✓ You’re an approved submitter, so your events go live straight away.' : 'We check each flyer and put it on the calendar, usually within 48 hours. Approved clubs go live straight away.'}</p><p class="note">Want to write to us, or send your club logo so it shows on your events? Use <a href="contact/">Message us / club logo</a>.</p></section>
+  <section class="panel sub-intro"><h2 class="sr">Send your flyer</h2><p class="sub-lead"><b>Just send your flyer — no sign-in needed.</b> We read it and build your event card for you.</p>
+    <p class="note sub-mode" id="s_mode">${ap ? '✓ You’re an approved submitter, so your events go live straight away.' : 'We check each flyer and put it on the calendar, usually within 48 hours. Approved clubs go live straight away.'}</p>${!AUTH.user && AUTH.on ? '<p class="note">Have an approved club account? <a href="#/account">Sign in</a> to publish straight away.</p>' : ''}<p class="note">Want to write to us, or send your club logo so it shows on your events? Use <a href="contact/">Message us / club logo</a>.</p></section>
   <form id="subForm" data-clarity-mask="true" class="panel sub-form" method="POST" enctype="multipart/form-data" action="${esc(SITE.formEndpoint || '')}" novalidate>
     <input type="hidden" name="_subject" value="New flyer – Archery Calendar"><input type="hidden" name="known_club" value="">${acctHidden()}<input type="hidden" name="submission_id" value=""><input type="hidden" name="submission_status" value="email only (not saved to database)"><input type="hidden" name="flyer_stored" value="">
     <input type="hidden" name="_template" value="table">
@@ -4271,7 +4349,7 @@ function vSubmit(country){
     ${f('s_file', 'Your flyer', `<input id="s_file" name="attachment" type="file" accept=".pdf,application/pdf,image/*,.heic,.heif">`, `A photo, screenshot or PDF. Big photos are shrunk automatically. <span id="s_file_n" class="note"></span>`)}
     ${f('s_flink', '…or a link to it', `<input id="s_flink" name="flyer_link" type="url" maxlength="300" placeholder="https://" inputmode="url">`, 'e.g. your website or Facebook post.', false)}
     ${fpPanel()}<input type="hidden" name="start_time" id="s_time"><input type="hidden" name="payment_details" id="s_paytxt">
-    <div id="s_email_w" ${ap ? 'hidden' : ''}>${f('s_email', 'Your email', `<input id="s_email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email">`, 'So we can reply if we have a question.')}</div>
+    <div id="s_email_w" ${ap ? 'hidden' : ''}>${f('s_email', 'Your email', `<input id="s_email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email">`, 'Optional — only if you want us to reply with a question.', false)}</div>
     <details class="sub-more" id="s_more"><summary>Add details (optional)</summary>
     <p class="hint">Anything you leave out, we take from the flyer.</p>
     <div class="vcard me-card" id="s_mecard" hidden><div><span id="s_me_txt"></span></div><div class="me-btns"><button type="button" class="btn sm" id="s_me_edit">✏️ Change</button><button type="button" class="btn alt sm" id="s_me_clr">Not you? Clear</button></div></div>
@@ -4374,7 +4452,7 @@ function bindSubmit(){
       : file.size > MAX_MB * 1048576 ? (isPdf ? `That PDF is ${(file.size / 1048576).toFixed(1)} MB (limit ${MAX_MB} MB). Upload a JPG or screenshot of the flyer instead, or paste a link.` : 'That photo is still too big – try a screenshot.')
       : file.size > FS_TOTAL_MB * 1048576 ? 'That file is too big to send.' : '');
     add('s_flink', fl && !isUrl(fl) ? 'Use a full link starting with https://' : '');
-    const em = val('s_email'); add('s_email', ap ? '' : !em ? 'Add your email so we can reply.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? '' : 'That email doesn’t look right.');
+    const em = val('s_email'); add('s_email', ap || !em ? '' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? '' : 'That email doesn’t look right.');
     const ph = ap ? '' : val('s_phone'); add('s_phone', !ph || /^[+()\d\s.-]{7,20}$/.test(ph) ? '' : `Use digits only, ${K().phone}.`);
     add('s_end', val('s_end') && val('s_start') && val('s_end') < val('s_start') ? 'The end date is before the start date.' : '');
     add('s_regm', regRead('sr').list.length ? regRead('sr').err : '');
@@ -4507,6 +4585,7 @@ function bindSubmit(){
     g('fp_fly').innerHTML = f && !FP.pdf ? `<img src="${esc(FP.url)}" alt="Your flyer">` : f ? `<span class="fp-ic" aria-hidden="true">📄</span><figcaption>${esc(f.name)}</figcaption>`
       : `<span class="fp-ic" aria-hidden="true">🔗</span><figcaption><a href="${esc(link)}" target="_blank" rel="noopener">Open your flyer link ↗</a></figcaption>`;
     box.hidden = false; fpList(); fpCard();
+    if (!AUTH.user) { g('fp_only').checked = true; fpStatus('Flyer ready — tap Send flyer below and we’ll add the details for you.'); fpList(); fpCard(); upd(); return; }
     if (!f) { fpStatus('We can’t read a flyer from a link automatically. Fill in each line marked Check this.'); upd(); return; }
     FP.busy = true; fpStatus('Reading your flyer…'); upd();
     const id = ++FP.reqId, res = await fpRead(f); if (id !== FP.reqId) return; FP.busy = false;
