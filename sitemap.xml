@@ -16,10 +16,16 @@
   </url>
   <url>
     <loc>https://archerycalendars.com/newsletter/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://archerycalendars.com/img/newsletter-archery-range-galston-gorge-2022.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://archerycalendars.com/newsletter/merry-christmas-january-2027-major-events/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://archerycalendars.com/newsletter/archery-australia-2027-national-squads/</loc>

@@ -617,6 +617,7 @@ def llms():
         for c in ('USA', 'DEN', 'NZL', 'CAN', 'GBR'):
             if c in COUNTRY_SET: L.append(f'- [Archery events in {("the " if CTRY[c]["name"] in ("United States", "United Arab Emirates", "Netherlands") else "") + CTRY[c]["name"]}]({SITE}/countries/{slug(CTRY[c]["name"])}/)')
     L += [f'- [Newsletter]({SITE}/newsletter/): event news and results round-ups',
+          f'- [Merry Christmas and Major January 2027 Archery Events]({SITE}/newsletter/merry-christmas-january-2027-major-events/): Christmas greeting and the major international and Australian shoots in January 2027',
           f'- [Archery Australia names its 2027 National Squads, including a new Paralympic Development Squad]({SITE}/newsletter/archery-australia-2027-national-squads/): Archery Australia’s 2027 National Squads for recurve, compound and Paralympic archery',
           f'- [Archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032]({SITE}/newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/): archery confirmed for Amdavad 2030, recommended for Brisbane 2032, with Delhi 2010 ranking round scores by country',
           f'- [Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup]({SITE}/newsletter/australia-asia-cup-hangzhou-compound-gold-2026/): compound men\'s individual and team gold for Australia at Asia Cup stage 3 in Hangzhou, 21 November 2026',

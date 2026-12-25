@@ -709,11 +709,14 @@ function appVideoBox(){
 }
 // Latest news: one-line cards linking to newsletter issues (static pages under /newsletter/), newest first. Update NEWS when a new issue goes up.
 // where: which home pages show the card (AUS = Australian home, otherwise the country's home page by code).
+// global: the story is for every visitor, so every country home shows it, not only the countries in where.
 // current: home Latest news cards, on the Australian home and every other country home, show only this batch.
+// Each new batch replaces the previous one. Set current:true on the new articles and take it off the old ones.
 // The Newsletter list (/newsletter/) and the News tab still list every issue. Do not delete an old article.
 const NEWS = [
-  {url: 'newsletter/archery-australia-2027-national-squads/', date: 'Sat 19 Dec 2026', title: 'Archery Australia names its 2027 National Squads, including a new Paralympic Development Squad', where: ['AUS'], current: true, plain: true},
-  {url: 'newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/', date: 'Sat 19 Dec 2026', title: 'Archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032', where: ['AUS', 'IND', 'CAN', 'MAS', 'NZL', 'RSA', 'SGP', 'GBR'], current: true},
+  {url: 'newsletter/merry-christmas-january-2027-major-events/', date: 'Fri 25 Dec 2026', title: 'Merry Christmas and Major January 2027 Archery Events', where: ['AUS'], current: true, plain: true, global: true},
+  {url: 'newsletter/archery-australia-2027-national-squads/', date: 'Sat 19 Dec 2026', title: 'Archery Australia names its 2027 National Squads, including a new Paralympic Development Squad', where: ['AUS'], plain: true},
+  {url: 'newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/', date: 'Sat 19 Dec 2026', title: 'Archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032', where: ['AUS', 'IND', 'CAN', 'MAS', 'NZL', 'RSA', 'SGP', 'GBR']},
   {url: 'newsletter/australia-asia-cup-hangzhou-compound-gold-2026/', date: 'Tue 15 Dec 2026', title: 'Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup', where: ['AUS']},
   {url: 'newsletter/rio-indoor-250-2026-results/', date: 'Wed 9 Dec 2026', title: 'Rio Indoor 250: D\u2019Almeida wins on home turf as Brazil sweeps the recurve women\u2019s podium', where: ['AUS']},
   {url: 'newsletter/oliver-hicks-barebow-indoor-world-record-2026/', date: 'Wed 9 Dec 2026', title: 'Hicks breaks the indoor barebow world record with 578', where: ['AUS'], plain: true},
@@ -784,7 +787,7 @@ function newsForHome(n, code){
 }
 const newsItems = code => {
   const c = code || 'AUS';
-  return NEWS.filter(n => n.where.includes(c) || (n.current && n.url === CWG_NEWS)).map(n => newsForHome(n, c));
+  return NEWS.filter(n => n.global || n.where.includes(c) || (n.current && n.url === CWG_NEWS)).map(n => newsForHome(n, c));
 };
 /* News tab (owner 3 Nov 2026): the newsletters for the country the home page is set to (the flag button), newest first.
    World events shows every issue. A country with none yet says so and links to all issues. */
