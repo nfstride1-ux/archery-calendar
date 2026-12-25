@@ -176,6 +176,7 @@ function visible(x, anyState){
   return false;
 }
 const THEMES = {field:['🌲','Field'], '3d':['🦌','3D'], target:['🎯','Target'], indoor:['🏠','Indoor'], mixed:['🏹','Archery']};
+const GUIDE_PAGES = [['target-page', () => BF.disc === 'Target' && !BF.cat && !!PH.target], ['disc3d-page', () => BF.disc === '3D' && !BF.cat && !!PH['3d']], ['indoor-page', () => BF.disc === 'Indoor' && !BF.cat && !!PH.indoor], ['clout-page', () => BF.disc === 'Clout' && !BF.cat && !!PH.clout], ['coach-page', () => BF.cat === 'coaching' && !!PH.coach]];
 const photo = t => PH[t === 'mixed' ? 'hero' : t] || PH.hero || {};
 const cHero = code => 'c_' + String(iIso(code) || '').toLowerCase();   // per-country hero key in img/credits.json (c_us, c_gb, c_dk…); falls back to the generic photo
 // ABA pages never show Archery Australia / World Archery team imagery: ABA events use their own bush / 3D animal photo set.
@@ -407,10 +408,10 @@ function setTitle(t){ document.title = t === 'Archery Calendars' ? 'Archery Cale
 /* Banners: wide photos fill the banner (with a per-photo focal point, credits.json "pos"); group photos ("layout":"split")
    sit beside the text at their full 16:9 frame so nobody's face is cut off. */
 function heroOpen(cls, p){
-  return p.layout === 'split' ? `<section class="${cls} split${p.keep || p.shape === 'wide' ? ' keep' : ''}${p.shape === 'wide' ? ' wide' : ''}"><div class="wrap split-row"><div class="split-txt">`
+  return p.layout === 'split' ? `<section class="${cls} split${p.keep || p.shape === 'wide' ? ' keep' : ''}${p.shape === 'wide' ? ' wide' : p.shape === 'poster' ? ' poster' : ''}"><div class="wrap split-row"><div class="split-txt">`
     : `<section class="${cls}" style="--img:url('${esc(p.file)}');--pos:${esc(p.pos || 'center 35%')}"><div class="wrap">`;
 }
-const heroClose = p => p.layout === 'split' ? `</div><figure class="split-img${p.shape === 'portrait' ? ' tall' : p.shape === 'wide' ? ' wide' : ''}">${p.webp ? `<picture><source type="image/webp" srcset="${esc(p.webp)}">` : ''}<img src="${esc(p.file)}" onerror="this.closest('figure').remove()" alt="${esc(p.alt || p.title || '')}" style="object-position:${esc(p.shape === 'portrait' ? 'center' : (p.pos || 'center'))}" width="${p.shape === 'portrait' ? 960 : p.shape === 'wide' ? 2000 : 1600}" height="${p.shape === 'portrait' ? 1200 : p.shape === 'wide' ? 875 : 900}">${p.webp ? '</picture>' : ''}</figure></div></section>` : `</div></section>`;
+const heroClose = p => p.layout === 'split' ? `</div><figure class="split-img${p.shape === 'portrait' ? ' tall' : p.shape === 'wide' ? ' wide' : p.shape === 'poster' ? ' poster' : ''}">${p.webp ? `<picture><source type="image/webp" srcset="${esc(p.webp)}">` : ''}<img src="${esc(p.file)}" onerror="this.closest('figure').remove()" alt="${esc(p.alt || p.title || '')}" style="object-position:${esc(p.shape === 'portrait' ? 'center' : (p.pos || 'center'))}" width="${p.shape === 'portrait' ? 960 : p.shape === 'wide' ? 2000 : p.shape === 'poster' ? 1080 : 1600}" height="${p.shape === 'portrait' ? 1200 : p.shape === 'wide' ? 875 : p.shape === 'poster' ? 1440 : 900}">${p.webp ? '</picture>' : ''}</figure></div></section>` : `</div></section>`;
 const srcTxt = v => /^correction/i.test(v) ? v : 'from ' + v;
 function pageHead(title, sub, t = 'mixed'){
   const p = (t === 'youth' || t === 'come_try') ? Object.assign({keep: true}, PH[t] || photo('mixed')) : photo(t);
@@ -894,7 +895,7 @@ function vHome(){
     ${pendStrip()}
     ${adSlot('banner')}
     <h2 class="sec-h">Pick your discipline</h2>
-    <div class="types">${['field','3d','target','indoor'].map(t => `<a class="type th-${t}" href="${auFind()}" data-th="${t}" style="--img:url('${esc(photo(t === 'field' ? 'aba_field' : t).sm)}');--pos:${esc(photo(t === 'field' ? 'aba_field' : t).pos || 'center')}"><span class="type-name">${THEMES[t][0]} ${THEMES[t][1]}</span><span class="type-sub">${{field:'Bush courses, marked & unmarked', '3d':'Foam animals in the bush', target:'Outdoor ranges, 18–90 m', indoor:'18 m halls, 3-spot & Vegas'}[t]}</span></a>`).join('')}</div>
+    <div class="types">${[['target','target'],['field','field'],['3d','3d'],['indoor','indoor'],['clout','clout'],['coach','coach']].map(([t, k]) => { const gp = PH[k] && PH[k].shape === 'poster'; return `<a class="type th-${t}${gp ? ' type-poster' : ''}" href="${auFind()}" ${t === 'coach' ? 'data-coach="1"' : `data-th="${t}"`} style="--img:url('${esc(gp ? PH[k].file : photo(t).sm)}');--pos:${esc(gp ? 'center' : (photo(t).pos || 'center'))}"><span class="type-name">${{target:'🎯 Target', field:'🌲 Field', '3d':'🦌 3D & ABA', indoor:'🏠 Indoor', clout:'🏹 Clout', coach:'🎓 Coach & Judge Courses'}[t]}</span><span class="type-sub">${{field:'Bush courses, marked & unmarked', '3d':'Foam animals in the bush', target:'Outdoor ranges, 18–90 m', indoor:'18 m halls, 3-spot & Vegas', clout:'Long shots at a ground target', coach:'Coaching & judging courses'}[t]}</span></a>`; }).join('')}</div>
     <div class="cats-row" aria-label="Club events, coaching and judging, youth and come & try">${['club', 'coaching', 'youth', 'come_try'].map(c => `<a class="cat-link cat-${c}" href="${c === 'club' ? '#/calendars/club-events' : auFind()}" data-cat="${c === 'club' ? '' : c}">${(k => PH[k] ? `<span class="cat-img" aria-hidden="true" style="background-image:url('${esc(PH[k].sm)}');background-position:${esc(PH[k].pos || 'center')}"></span>` : '')({club: 'us_field', coaching: 'aba_field', youth: 'youth', come_try: 'come_try'}[c])}<span class="ci" aria-hidden="true">${CATS[c][0]}</span><b>${CATS[c][2]}</b><span>${EV.filter(x => catOf(x) === c && visible(x) && !isPast(x)).length} coming up</span></a>`).join('')}</div>
     ${homeClubs()}
     <div class="two">
@@ -1092,7 +1093,7 @@ function vBrowse(){
     const place = x._intl ? [x.location, x.country_name].filter(Boolean).join(', ') : [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
     return mcRow(x, place, stb + catTag(x) + clubBadge(x) + clashBadge(x));
   };
-  const head = pageHead('Find an event', 'Field, 3D, Target and Indoor events from the calendars you follow.', BF.cat === 'youth' && BF.scope !== 'g:aba' && PH.youth ? 'youth' : BF.cat === 'come_try' && PH.come_try ? 'come_try' : BF.scope === 'g:aba' ? abaKey(BF.disc === '3D' ? '3d' : 'field') : BF.disc === 'Field' && !['g:aa', 'g:awa'].includes(BF.scope) ? 'aba_field' : {Field:'field','3D':'3d',Target:'target',Indoor:'indoor'}[BF.disc] || 'mixed');
+  const head = pageHead('Find an event', 'Field, 3D, Target and Indoor events from the calendars you follow.', BF.cat === 'youth' && BF.scope !== 'g:aba' && PH.youth ? 'youth' : BF.cat === 'come_try' && PH.come_try ? 'come_try' : BF.scope === 'g:aba' ? abaKey(BF.disc === '3D' ? '3d' : 'field') : BF.cat === 'coaching' && PH.coach ? 'coach' : BF.disc === 'Field' && PH.field ? 'field' : {Field:'field','3D':'3d',Target:'target',Indoor:'indoor',Clout:'clout'}[BF.disc] || 'mixed');
   const nMobFilters = [BF.scope !== 'all', !!BF.state, !!BF.disc, !!BF.cat, !!BF.ost, !!BF.club, !!BF.clubId, !!BF.past, !!BF.hist, !!BF.hideClash].filter(Boolean).length;
   const fOpen = !!BF.filtersOpen;
   const orgHtml = `<section class="panel i-orgs" aria-labelledby="forgH"><h2 class="sec-h" id="forgH">Organisation</h2>
@@ -3627,7 +3628,7 @@ function setHomeLinks(){
   document.querySelectorAll('.nav a[data-tab=home], .site-head .logo').forEach(a => a.setAttribute('href', h));
   const fe = $('.nav a[data-tab=browse]'); if (fe) fe.setAttribute('href', c === 'WORLD' ? '#/intl/WORLD' : '#/browse');   // other countries: Find events opens on their own events (owner 2 Nov 2026)
   const ca = $('.nav a[data-tab=calendars]'); if (ca) ca.setAttribute('href', c === 'AUS' || c === 'WORLD' ? '#/calendars/aba' : '#/calendars/' + c);   // Calendars follows the country (owner 2 Nov 2026)
-  const b = $('#ctrySw'); if (b) { const cur = pageCtry() || c; b.innerHTML = `<span aria-hidden="true">${cur === 'AUS' ? flag('AU') : cur === 'WORLD' ? '🌐' : flag(iIso(cur))}</span><span class="pl"> ${esc(cur === 'AUS' ? 'Australia' : iName(cur))}</span> ▾`; b.setAttribute('aria-label', `Country: ${cur === 'AUS' ? 'Australia' : iName(cur)}. Change country`); }
+  const b = $('#ctrySw'); if (b) { const cur = pageCtry() || c; b.innerHTML = `<span class="ctry-flag" aria-hidden="true">${cur === 'AUS' ? flag('AU') : cur === 'WORLD' ? '🌐' : flag(iIso(cur))}</span><span class="pl ctry-name">${esc(cur === 'AUS' ? 'Australia' : iName(cur))}</span><span class="ctry-caret" aria-hidden="true">▾</span>`; b.setAttribute('aria-label', `Country: ${cur === 'AUS' ? 'Australia' : iName(cur)}. Change country`); }
 }
 /* Item 5 (owner 4 Nov 2026): the country button shows the country of the page being viewed (it showed GB on the US page,
    because only #/home pages were recognised). #/intl/USA, #/calendars/USA/…, #/browse/AUS and the AU calendars count too. */
@@ -3643,7 +3644,7 @@ function ctryMenu(){
   const b = $('#ctrySw'), r = b.getBoundingClientRect(), cur = homeCode();
   const opts = [{code: 'AUS', name: 'Australia', iso2: 'AU'}, ...iCtryList().filter(c => c.code !== 'AUS')];
   const m = document.createElement('div'); m.id = 'ctryMenu'; m.className = 'ctry-menu'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Choose your country');
-  m.innerHTML = `<p class="cm-h">Your country</p>${opts.map(c => `<button type="button" role="menuitemradio" aria-checked="${cur === c.code}" data-cm="${esc(c.code)}"><span aria-hidden="true">${flag(c.iso2)}</span> ${esc(c.name)}${cur === c.code ? ' <b aria-hidden="true">✓</b>' : ''}</button>`).join('')}<button type="button" role="menuitemradio" aria-checked="${cur === 'WORLD'}" data-cm="WORLD"><span aria-hidden="true">🌐</span> Somewhere else (World events)</button>`;
+  m.innerHTML = `<p class="cm-h">Your country</p>${opts.map(c => `<button type="button" role="menuitemradio" aria-checked="${cur === c.code}" data-cm="${esc(c.code)}"><span class="ctry-flag" aria-hidden="true">${flag(c.iso2)}</span><span class="ctry-name">${esc(c.name)}</span>${cur === c.code ? ' <b aria-hidden="true">✓</b>' : ''}</button>`).join('')}<button type="button" role="menuitemradio" aria-checked="${cur === 'WORLD'}" data-cm="WORLD"><span class="ctry-flag" aria-hidden="true">🌐</span><span class="ctry-name">Somewhere else (World events)</span></button>`;
   document.body.appendChild(m);
   m.style.top = (r.bottom + scrollY + 6) + 'px'; m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + 'px';
   b.setAttribute('aria-expanded', 'true'); const f = m.querySelector('[aria-checked=true]') || m.querySelector('button'); f && f.focus();
@@ -3652,9 +3653,9 @@ function ctryMenu(){
   setTimeout(() => document.addEventListener('click', function off(e){ if (!m.contains(e.target) && e.target !== b && !b.contains(e.target)) { m.remove(); b.setAttribute('aria-expanded', 'false'); } if (!document.body.contains(m)) document.removeEventListener('click', off); }), 0);
 }
 /* Discipline tiles per country: photo c_<iso2>_<disc> > generic discipline photo > no photo. Names are ours unless the country's own body is cited. */
-const CDISC = [['target', 'Target', /target|outdoor|para|\b(720|1440|900)\b/i, 'target'], ['indoor', 'Indoor', /indoor|\b18 ?m\b|vegas/i, 'indoor'], ['field', 'Field', /field/i, 'aba_field'],
-  ['3d', '3D', /^(?!.*bowfish).*(\b3d\b|bowhunt)/i, '3d'], ['clout', 'Clout', /clout/i, ''], ['flight', 'Flight', /\bflight\b/i, ''], ['run', 'Run Archery', /run archery/i, ''],
-  ['trad', 'Traditional', /traditional/i, ''], ['bowfishing', 'Bowfishing', /bowfish/i, '']];
+const CDISC = [['target', 'Target', /target|outdoor|para|\b(720|1440|900)\b/i, 'target'], ['indoor', 'Indoor', /indoor|\b18 ?m\b|vegas/i, 'indoor'], ['field', 'Field', /field/i, 'field'],
+  ['3d', '3D', /^(?!.*bowfish).*(\b3d\b|bowhunt)/i, '3d'], ['clout', 'Clout', /clout/i, 'clout'], ['flight', 'Flight', /\bflight\b/i, 'flight'], ['run', 'Run Archery', /run archery/i, 'run'],
+  ['trad', 'Traditional', /traditional/i, 'trad'], ['bowfishing', 'Bowfishing', /bowfish/i, 'bowfishing']];
 const discPhoto = (code, k, gen) => PH['c_' + String(iIso(code) || '').toLowerCase() + '_' + k] || (gen && PH[gen]) || null;
 function vCountryHome(code){
   const nm = iName(code), the = /^(United|Netherlands)/.test(nm) ? 'the ' : '';
@@ -3686,7 +3687,7 @@ function vCountryHome(code){
     ${newsCard(code)}
     ${spStrip(cc)}
     ${up.length ? '' : `<section class="panel iempty"><h2 class="sec-h">No upcoming events in ${the}${esc(nm)} yet</h2><p>Run a club or tournament there? Send it in and we'll add it.</p><p class="iacts"><a class="btn gold" href="#/submit?country=OTHER">➕ Submit an event</a> <a class="btn alt" href="#/intl/WORLD">🌐 World events</a></p></section>`}
-    ${disc.length ? `<h2 class="sec-h">Pick your discipline</h2><div class="types">${disc.map(d => `<a class="type${d.ph ? '' : ' type-plain'}" href="#/intl/${esc(code)}" data-chd="${esc(d.lbl)}" style="${d.ph ? `--img:url('${esc(d.ph.sm)}');--pos:${esc(d.ph.pos || 'center')}` : ''}"><span class="type-name">${esc(d.lbl)}</span><span class="type-sub">${d.n} coming up${d.by.length ? ' · ' + esc(d.by.join(', ')) : ''}</span></a>`).join('')}</div>` : ''}
+    ${disc.length ? `<h2 class="sec-h">Pick your discipline</h2><div class="types">${disc.map(d => `<a class="type${d.ph ? '' : ' type-plain'}${d.ph && /-guide\.jpg/.test(d.ph.file || '') ? ' type-poster' : ''}" href="#/intl/${esc(code)}" data-chd="${esc(d.lbl)}" style="${d.ph ? `--img:url('${esc(/-guide\.jpg/.test(d.ph.file || '') ? d.ph.file : d.ph.sm)}');--pos:${esc(/-guide\.jpg/.test(d.ph.file || '') ? 'center' : (d.ph.pos || 'center'))}` : ''}"><span class="type-name">${esc(d.lbl)}</span><span class="type-sub">${d.n} coming up${d.by.length ? ' · ' + esc(d.by.join(', ')) : ''}</span></a>`).join('')}</div>` : ''}
     ${up.filter(x => catOf(x) === 'club').length ? `<p class="center"><a class="chip" href="#/intl/${esc(code)}?club=1">👥 Club events <small>${up.filter(x => catOf(x) === 'club').length}</small></a></p>` : ''}
     ${up.length ? `<section id="chMaj"><h2 class="sec-h">Calendar</h2><p class="note">${maj.length ? `${maj.length} of these are majors or championships. They are marked on the calendar.` : 'No major events listed yet.'}</p>${monthCal('ch-' + code, up, x => mcRow(x, [x.location, x.us_state && US_ST[x.us_state] && !String(x.location || '').includes(US_ST[x.us_state]) && US_ST[x.us_state]].filter(Boolean).join(', '), isMajor(x) ? '<span class="b world">🏆 Major</span>' : ''), {sig: String(up.length) + (up[0] ? up[0].id : ''), cc: code, past: iPast, label: nm + ' calendar'})}</section>` : ''}
     ${sts.length ? `<h2 class="sec-h">By state</h2><div class="chips" role="group" aria-label="Events by US state">${sts.map(([s, n]) => `<a class="chip" href="#/intl/USA" data-chst="${s}">${esc(US_ST[s] || s)} <small>${n}</small></a>`).join('')}</div>` : ''}
@@ -3886,9 +3887,12 @@ function render(){
   else { const unknown = !!(p && !KNOWN_PAGES.includes(p) && h.startsWith('#/'));
     v.innerHTML = (unknown ? `<div class="wrap"><p class="nf-note" role="status" id="nfNote">⚠ Page not found: <code>${esc(decodeURIComponent(h0).slice(0, 60))}</code> – here’s the home page instead. <a href="#/browse">Find events →</a></p></div>` : '') + vHome();
     v.querySelectorAll('[data-cat]').forEach(a => a.onclick = () => { if (!a.dataset.cat) return; BF.cat = a.dataset.cat; BF.disc = ''; BF.scope = 'all'; });
-    v.querySelectorAll('[data-th]').forEach(a => a.onclick = () => { BF.cat = ''; BF.disc = {field:'Field','3d':'3D',target:'Target',indoor:'Indoor'}[a.dataset.th]; BF.scope = 'all'; });
+    v.querySelectorAll('[data-th]').forEach(a => a.onclick = () => { BF.cat = ''; BF.disc = {field:'Field','3d':'3D',target:'Target',indoor:'Indoor',clout:'Clout'}[a.dataset.th]; BF.scope = 'all'; });
+    v.querySelectorAll('[data-coach]').forEach(a => a.onclick = () => { BF.cat = 'coaching'; BF.disc = ''; BF.scope = 'all'; });
     bindIntlMenu(); bindClubNotice(); const ya = $('#ycAll'); if (ya) ya.onclick = () => { Object.assign(BF, {club: S.myClubs.length ? 'mine' : 'watch', q: '', cat: '', disc: '', state: '', limit: 60}); };
     $('#heroSearch').onsubmit = e => { e.preventDefault(); gsGo($('#hq').value); }; }
+  document.body.classList.toggle('field-page', p === 'browse' && !findCountry(arg) && BF.disc === 'Field' && !BF.cat && !!PH.field);   // Field guide as the Field page background
+  GUIDE_PAGES.forEach(([cls, on]) => document.body.classList.toggle(cls, p === 'browse' && !findCountry(arg) && on()));   // matching discipline guide as each discipline page background
   bindNotFound(); bindCards(v); bindMcal(); updateNav(); updateCardsNav();
 }
 /* ---------- instant publishing (owner 14 Oct 2026) ----------

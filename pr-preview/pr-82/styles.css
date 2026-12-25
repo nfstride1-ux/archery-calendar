@@ -1876,3 +1876,121 @@ input[type=checkbox]{width:24px;height:24px;min-width:24px;min-height:24px;accen
 /* Stage 2 #3: Sign-in spam hint & resend button */
 .spam-hint{background:#eef3fb;border-left:3px solid #1d4ed8;padding:10px 12px;border-radius:8px;color:#0f172a;margin:10px 0}
 .otp-actions{margin:10px 0 6px}
+
+/* ===== Visual Facelift + Header Spacing & Country Pill Fixes ===== */
+.site-head .wrap{max-width:1280px;padding:0 16px}
+.site-head .head-row{column-gap:12px;gap:12px}
+.head-row .logo{font-size:21px;gap:8px;letter-spacing:.03em}
+.head-row .logo-mark{width:26px;height:26px}
+.head-row .nav{flex:0 1 auto;min-width:0;gap:2px}
+.head-row .nav a{padding:7px 9px;font-size:13.5px}
+.head-actions{gap:6px;flex:none;margin-left:auto}
+.head-actions .acct-btn{gap:5px;padding:6px 10px;font-size:13px!important}
+.ctry-sw{gap:6px}
+.ctry-sw .ctry-flag{display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;letter-spacing:.03em;line-height:1;background:rgba(13,27,42,.12);padding:2px 5px;border-radius:5px}
+.ctry-sw .ctry-name{display:inline-block}
+.ctry-sw .ctry-caret{font-size:11px;line-height:1;opacity:.85}
+.ctry-menu button{display:flex;align-items:center;gap:8px}
+.ctry-menu .ctry-flag{display:inline-flex;align-items:center;justify-content:center;min-width:22px;font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1;background:rgba(13,27,42,.08);padding:3px 5px;border-radius:5px;color:var(--night)}
+@media (max-width:1220px){
+  .site-head .head-row{column-gap:8px;gap:8px}
+  .head-row .logo{font-size:18.5px;gap:6px}
+  .head-row .logo-mark{width:23px;height:23px}
+  .head-row .nav a{padding:6px 7px;font-size:13px;min-width:30px}
+  .head-actions{gap:4px}
+  .head-actions .acct-btn{padding:5px 8px;font-size:12.5px!important;gap:4px}
+  .nav-more-btn{padding:5px 8px;font-size:12.5px;min-width:40px}
+}
+@media (max-width:1060px){
+  .head-row{flex-wrap:wrap;gap:4px 6px;padding:6px 0 4px}
+  .head-row .nav{order:3!important;flex:1 0 100%!important;overflow-x:auto!important;scrollbar-width:none;margin:0!important;padding:2px 0 4px!important}
+  .head-row .nav::-webkit-scrollbar{display:none}
+  .head-row .nav a{font-size:13.5px;padding:6px 10px;min-height:36px}
+  .head-actions{gap:4px}
+  .head-actions .acct-btn{padding:5px 8px;font-size:12px!important;min-height:32px;min-width:30px}
+  .nav-more-btn{padding:5px 8px;font-size:12px;min-height:32px;min-width:36px}
+}
+@media (max-width:960px){
+  .head-actions .acct-btn .pl{display:none}
+}
+
+/* Hero scrim, top breathing room & Next Event glass card polish (navy + gold, WCAG 2.2 AA >= 4.5:1) */
+.hero,.phead,.dhero{background:linear-gradient(104deg,rgba(9,18,30,.94) 0%,rgba(9,18,30,.82) 48%,rgba(9,18,30,.46) 100%),linear-gradient(180deg,rgba(9,18,30,.36) 0%,rgba(9,18,30,.12) 45%,rgba(9,18,30,.72) 100%),var(--img) var(--pos,center 35%)/cover no-repeat,var(--night)}
+.hero{padding:76px 0 112px}
+.hero h1,.hero .lead,.hero .kicker{text-shadow:0 2px 14px rgba(9,18,30,.55)}
+.next-card{background:rgba(13,27,42,.74);border:1px solid rgba(255,198,41,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(9,18,30,.42);transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.next-card:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(13,27,42,.84);box-shadow:0 16px 38px rgba(9,18,30,.52)}
+@media (max-width:720px){
+  .hero{padding:44px 0 96px}
+}
+
+/* Discipline tiles: smooth hover zoom, strong WCAG 2.2 AA bottom scrim, clean spacing */
+.types{gap:16px}
+.type{position:relative;isolation:isolate;min-height:200px;padding:18px 18px 16px;gap:4px;background:var(--night);border:1px solid rgba(13,27,42,.16);box-shadow:0 4px 16px rgba(15,23,42,.12);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.type::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) var(--pos,center)/cover no-repeat;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.type::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,18,30,.12) 0%,rgba(9,18,30,.58) 46%,rgba(9,18,30,.94) 100%)}
+.type:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.22);border-color:rgba(255,198,41,.68)}
+.type:hover::before{transform:scale(1.06)}
+.type.type-plain{background:var(--night)}
+.type.type-plain::before{background:linear-gradient(135deg,#0b3d91 0%,#0d1b2a 100%)}
+.type.type-plain::after{background:linear-gradient(180deg,rgba(255,198,41,.06) 0%,rgba(9,18,30,.48) 100%)}
+.type-name{font-size:30px;letter-spacing:.02em;line-height:1.05;text-shadow:0 2px 8px rgba(9,18,30,.65)}
+.type-sub{font-size:13.5px;line-height:1.38;color:#f1f5f9;text-shadow:0 1px 4px rgba(9,18,30,.7)}
+@media (prefers-reduced-motion:reduce){
+  .type,.type::before,.next-card{transition:none!important}
+  .type:hover,.type:hover::before,.next-card:hover{transform:none!important}
+}
+
+/* ===== Field guide poster: bigger discipline tiles + Field page background (owner 25 Dec 2026) ===== */
+/* Bigger, portrait-friendly tiles: 2 across on desktop, 1 across on phones, so the 3:4 Field guide is legible. */
+.types{grid-template-columns:repeat(2,minmax(0,420px));justify-content:center;gap:22px}
+.types .type{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;padding:0;overflow:hidden;background:var(--night)}
+.types .type::before{position:relative;inset:auto;z-index:0;display:block;width:100%;aspect-ratio:3/4;background:var(--img) var(--pos,center)/cover no-repeat;background-color:var(--night)}
+.types .type::after{display:none}
+.types .type-poster::before{background-size:contain;background-position:center;background-color:#050b16}
+.types .type-poster:hover::before{transform:none}
+.types .type-name{display:block;padding:16px 20px 0;font-size:34px}
+.types .type-sub{display:block;padding:4px 20px 18px;font-size:15px}
+.types .type-plain::before{background:linear-gradient(135deg,#0b3d91 0%,#0d1b2a 100%)}
+@media (max-width:720px){
+  .types{grid-template-columns:1fr;gap:16px}
+  .types .type{min-height:0;padding:0}
+  .types .type-name{font-size:30px;padding:14px 16px 0}
+  .types .type-sub{font-size:14px;padding:3px 16px 16px}
+}
+
+/* Field guide poster in the Field page header, shown whole (3:4), also on phones */
+.phead.split.poster{background:linear-gradient(100deg,#09121e 0%,#13243a 100%)}
+.split-row:has(> .split-img.poster){grid-template-columns:minmax(0,1fr) minmax(260px,400px)}
+.split-img.poster{justify-self:end;width:100%;max-width:400px;border-color:rgba(255,198,41,.45)}
+.split-img.poster img{aspect-ratio:3/4;object-fit:contain;background:#050b16}
+@media (max-width:720px){
+  .phead.split.poster .split-img.poster{display:block;margin:14px auto 0;max-width:340px}
+  .phead.split.poster .split-row{display:block}
+}
+
+/* Field page background: the Field guide poster, fixed, under a royal-navy readability scrim */
+body.field-page{background-color:#09121e;background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/field-guide.jpg');background-repeat:no-repeat;background-position:center top;background-size:cover;background-attachment:fixed}
+body.field-page .seo-hero{background:linear-gradient(100deg,rgba(9,18,30,.92) 0%,rgba(13,27,42,.84) 55%,rgba(19,36,58,.78) 100%)}
+body.field-page .seo-crumbs,body.field-page .seo-crumbs a,body.field-page .seo-crumbs [aria-current],body.field-page .seo-crumbs li+li::before{color:#e2e8f0}
+body.field-page .seo-note,body.field-page .seo-wrap > details,body.field-page .seo-wrap > details summary{color:#e2e8f0}
+body.field-page .seo-wrap > h2,body.field-page .seo-wrap > p,body.field-page main > .wrap > h2{color:#f1f5f9}
+.seo-hero .field-guide-fig{margin:0;justify-self:end;width:100%;max-width:400px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,198,41,.45);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.seo-hero .field-guide-fig img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#050b16}
+.seo-hero.field-guide .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,400px);gap:28px;align-items:center}
+@media (max-width:720px){
+  .seo-hero.field-guide .wrap{grid-template-columns:1fr;gap:16px}
+  .seo-hero .field-guide-fig{justify-self:center;max-width:340px}
+}
+
+/* Discipline guide posters for Target, 3D & ABA, Indoor, Clout and Coach & Judge Courses: same treatment as the Field guide (owner 25 Dec 2026) */
+body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page{background-color:#09121e;background-repeat:no-repeat;background-position:center top;background-size:cover;background-attachment:fixed}
+body.target-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/target-guide.jpg')}
+body.disc3d-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/3d-guide.jpg')}
+body.indoor-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/indoor-guide.jpg')}
+body.clout-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/clout-guide.jpg')}
+body.coach-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/coach-guide.jpg')}
+:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-hero{background:linear-gradient(100deg,rgba(9,18,30,.92) 0%,rgba(13,27,42,.84) 55%,rgba(19,36,58,.78) 100%)}
+:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-crumbs,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-crumbs a,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-crumbs [aria-current],:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-crumbs li+li::before{color:#e2e8f0}
+:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-note,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-wrap > details,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-wrap > details summary{color:#e2e8f0}
+:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-wrap > h2,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) .seo-wrap > p,:is(body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page) main > .wrap > h2{color:#f1f5f9}
