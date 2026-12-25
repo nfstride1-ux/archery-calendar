@@ -1997,3 +1997,47 @@ body.coach-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgb
 
 /* Coaching & judging courses card: the Coach & Judge Courses guide poster, shown whole (3:4) (owner 25 Dec 2026) */
 .cat-link.cat-coaching .cat-img{aspect-ratio:3/4;height:auto;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#07152e}
+
+/* ===== Find events overhaul (owner 25 Dec 2026): compact top bar, Filters closed by default everywhere, month chips, paged list, compact phone cards ===== */
+.find-filter-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.find-filters-drawer{display:none}
+.find-filters-drawer.is-open{display:block;margin-bottom:12px}
+.find-mob-bar{margin:10px 0 8px}
+.find-active{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.fa-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border-radius:999px;border:1.5px solid #1d4ed8;background:#eff6ff;color:#0b3d91;font:700 14px var(--body);cursor:pointer}
+.fa-chip span{font-size:13px}
+.fa-chip:hover{background:#dbeafe}
+.fa-clear{min-height:44px;padding:6px 10px;border:0;background:none;color:#1d4ed8;font:700 14px var(--body);text-decoration:underline;cursor:pointer}
+.find-months{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:4px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.fm-chip{flex:0 0 auto;min-height:44px;min-width:44px;padding:6px 16px;border-radius:999px;border:1.5px solid #1d4ed8;background:#fff;color:#0b3d91;font:700 15px var(--body);cursor:pointer}
+.fm-chip[aria-pressed=true]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.fm-chip:hover{background:#dbeafe}
+.fm-chip[aria-pressed=true]:hover{background:#1e40af}
+.mcal-find .mc-nav-find{display:none}
+.mcal-find .mc-today{display:none}
+.mcal-find .mc-jump{display:none}
+.find-showing{display:block;font-weight:600;color:#334155;margin-top:2px}
+.find-more-w{text-align:center;margin:14px 0 6px}
+.find-more{min-height:48px;min-width:220px;border:2px solid #1d4ed8;color:#0b3d91;background:#fff;font-weight:800}
+.find-more:hover{background:#dbeafe}
+@media (max-width:760px){
+  body[data-page=browse] .find-flow .mc-row{gap:10px;padding:8px 4px;align-items:center;min-height:44px}
+  body[data-page=browse] .find-flow .mc-rd{width:46px;border-radius:8px;padding:3px 0}
+  body[data-page=browse] .find-flow .mc-rd b{font-size:20px}
+  body[data-page=browse] .find-flow .mc-rd small{font-size:11.5px}
+  body[data-page=browse] .find-flow .mc-rn{font-size:16px;line-height:1.22}
+  body[data-page=browse] .find-flow .mc-rb{gap:1px}
+  body[data-page=browse] .find-flow .mc-rm{font-size:13.5px;line-height:1.3}
+  body[data-page=browse] .find-flow .mc-rb > .mc-rm:first-of-type{display:none}
+  body[data-page=browse] .find-flow .mc-rb .badges{margin-top:2px}
+  body[data-page=browse] .find-flow .mc-rb .badges:empty{display:none}
+}
+/* Desktop Find events: the month grid sits in the same closed-by-default "Month calendar grid" section as on phones, so the event list starts straight after the month chips */
+.mcal-find .mc-grid-desk{display:none}
+.mcal-find .mc-mob-cal{display:block;margin:4px 0 12px;border:1.5px solid #94a3b8;border-radius:10px;background:#f8fafc;padding:10px 12px}
+.mcal-find .mc-mob-cal summary{cursor:pointer;font-weight:700;font-size:14.5px;color:#1d4ed8;min-height:44px;display:flex;align-items:center}
+.mcal-find .mc-mob-cal[open] .mc-grid{margin-top:10px}
+.mcal-find{display:flex;flex-direction:column}
+.mcal-find .find-months{order:1}
+.mcal-find .mcl-list{order:2}
+.mcal-find .mc-mob-cal{order:3}
