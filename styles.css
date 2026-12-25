@@ -1785,15 +1785,15 @@ input[type=checkbox]{width:24px;height:24px;min-width:24px;min-height:24px;accen
 
 /* Single-row desktop header & zero mobile overflow */
 .site-head{overflow-x:clip}
-.head-row{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:nowrap}
+.head-row{display:flex;align-items:center;gap:8px;min-height:60px;flex-wrap:nowrap}
 .head-row .logo{flex:none;white-space:nowrap;min-height:36px;order:0}
 .head-row .nav{display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow:visible;order:1!important;flex-basis:auto!important;margin:0!important;padding:0!important;-webkit-mask-image:none!important;mask-image:none!important}
-.head-row .nav a{padding:8px 11px;font-size:14.5px;min-height:36px;display:inline-flex;align-items:center}
-.head-actions{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;order:2}
-.head-actions .acct-btn{margin-left:0!important;padding:7px 11px;font-size:13.5px!important;min-height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.head-row .nav a{padding:7px 9px;font-size:14px;min-height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.head-actions{display:flex;align-items:center;gap:5px;flex:none;margin-left:auto;order:2}
+.head-actions .acct-btn{margin-left:0!important;padding:6px 9px;font-size:13px!important;min-height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 .site-head .myev-btn::before{content:none!important}
 .nav-more-wrap{position:relative;flex:none}
-.nav-more-btn{background:rgba(255,255,255,.12);color:#f1f5f9;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;min-height:36px;min-width:44px;font:600 13.5px/1.2 var(--body);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
+.nav-more-btn{background:rgba(255,255,255,.12);color:#f1f5f9;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;min-height:36px;min-width:44px;font:600 13px/1.2 var(--body);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
 .nav-more-btn:hover,.nav-more-btn.on{background:#1d4ed8;color:#fff;border-color:#38bdf8}
 .nav-more-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:#0d1b2a;border:1.5px solid rgba(56,189,248,.55);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(9,18,30,.5);z-index:120;display:flex;flex-direction:column;gap:2px}
 .nav-more-menu[hidden]{display:none!important}
