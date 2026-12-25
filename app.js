@@ -878,44 +878,55 @@ function homeUpcomingHtml(savedCount){
   }).join('');
   return `<section class="panel home-upcoming" aria-labelledby="homeUpH"><div class="hu-head"><h2 class="sec-h" id="homeUpH">This weekend &amp; coming up</h2><div class="hu-links">${savedCount ? `<a class="hu-saved" href="#/calendar">★ ${savedCount} saved</a>` : ''}<a class="hu-all" href="${auFind()}">See all events →</a></div></div>${rows ? `<div class="hu-list">${rows}</div>` : '<p class="note">No upcoming events match your current Settings filters. <a href="#/browse">Browse all events</a>.</p>'}</section>`;
 }
+/* ===== PR #85: Home redesign in the deep navy / royal-blue poster theme (owner 25 Dec 2026) ===== */
+function homeSavedUpcoming(){
+  return uniqueEvents(mySavedEvents()).filter(x => x && !(x._intl ? iPast(x) : isPast(x)))
+    .sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : (a.start_date || '9') > (b.start_date || '9') ? 1 : 0);
+}
+function homeSavedHtml(){
+  const up = homeSavedUpcoming(), rem = reminders();
+  const row = x => {
+    const ok = /^\d{4}-\d\d-\d\d$/.test(x.start_date || ''), p = ok ? pd(x.start_date) : null;
+    const place = [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
+    const ctry = x._intl && x.country_code ? (() => { try { return iName(x.country_code); } catch { return ''; } })() : '';
+    const dTo = ok ? daysTo(x.start_date) : null;
+    const cd = cdBadge(x) || (dTo === null ? '' : `<span class="b hs-in">${dTo <= 0 ? 'On now' : dTo === 1 ? 'Tomorrow' : `In ${dTo} days`}</span>`);
+    const st = x.info_only ? '' : `<span class="hs-st">${esc(ST_TXT[ST(x.id)] || '')}</span>`;
+    return `<a class="hs-row" href="#/shoot/${esc(encodeURIComponent(x.id))}"><span class="hs-date" aria-hidden="true"><b>${p ? p.getDate() : '–'}</b><small>${p ? MONL[p.getMonth()].slice(0, 3) : ''}</small></span><span class="hs-body"><b class="hs-title">${esc(x.name)}</b><span class="hs-meta">📅 ${esc(range(x))}${place ? ' · 📍 ' + esc(place) : ''}${ctry ? ' · ' + esc(ctry) : ''}</span><span class="badges">${cd}${st}</span></span></a>`;
+  };
+  const body = up.length ? `<div class="hs-list">${up.slice(0, 5).map(row).join('')}</div>${up.length > 5 ? `<p class="hs-more">${up.length - 5} more saved event${up.length - 5 === 1 ? '' : 's'} in My events.</p>` : ''}`
+    : `<div class="hs-empty"><span class="hs-star" aria-hidden="true">☆</span><p>No saved events yet. Tap ☆ on any event in <a href="#/browse">Find events</a> and it will show up here with its countdown and reminders.</p></div>`;
+  const remHtml = rem.length ? `<div class="hs-rem"><h3 class="hs-sub">Reminders</h3>${rem.slice(0, 4).map(r => `<a class="hs-remrow" href="#/shoot/${esc(encodeURIComponent(r.x.id))}"><b><span aria-hidden="true">${REM_ICON[r.kind]}</span> ${esc(r.x.name)}</b><span>${esc(r.text)}</span><span class="badges">${r.kind === 'close' ? '<span class="b close">⏳ Enter now</span>' : r.kind === 'pay' ? '<span class="b ent">$ Pay now</span>' : REM_BADGE[r.st]}</span></a>`).join('')}</div>` : '';
+  return `<section class="panel home-saved" aria-labelledby="homeSavedH"><div class="hs-head"><h2 class="sec-h" id="homeSavedH"><span aria-hidden="true">⭐</span> Your upcoming events</h2><a class="hs-all" href="#/calendar">★ My events${up.length ? ` (${up.length})` : ''} →</a></div>${body}${remHtml}</section>`;
+}
+function homeNewsHtml(code){
+  const inner = newsCard(code);
+  if (!inner) return '';
+  return `<section class="panel home-news" aria-labelledby="homeNewsH"><div class="hs-head"><h2 class="sec-h" id="homeNewsH">Archery Calendar News</h2><a class="hs-all" href="#/news/${esc(code || 'AUS')}">All news →</a></div>${inner}</section>`;
+}
+function homeHeroActions(find){
+  return `<div class="hh-actions"><a class="btn gold hh-cta" id="homeFind" href="${find || '#/browse'}">Find events →</a><a class="btn hh-sec" href="#/near">📍 Near me</a><a class="btn hh-sec" href="#/calendar">⭐ My events</a></div>`;
+}
 function vHome(){
   setTitle('Archery Calendars');
-  const mine = mySavedEvents();
-  const up = mine.filter(x => !isPast(x)).sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
-  const nEnt = up.filter(x => ST(x.id) !== 'none').length, nPay = up.filter(x => ST(x.id) === 'entered').length, nTodo = up.filter(x => ST(x.id) === 'none' && !x.info_only).length;
-  const rem = reminders();
-  const next = up.find(x => x.start_date);
-  const h = photo('mixed');
   return `
-  <section class="hero" style="--img:url('${esc(h.file)}');--pos:${esc(h.pos || 'center 35%')}"><div class="wrap hero-grid">
-    <div class="hero-copy"><p class="kicker">Field · 3D · Target · Indoor</p><h1>Every archery event.<br><span>One calendar.</span></h1>
-      <p class="lead">${AUS() ? 'Find archery events across Australia – Archery Australia, ABA and Archery WA.' : 'Find events across WA, Australia and the world.'} Save them, get reminders before entries close, and keep track of what you've paid.</p>
-      <form class="hero-search" id="heroSearch" role="search"><input type="search" id="hq" placeholder="Try “March Japan”, “Denmark in July”, or a club/town…" aria-label="Search events"><button class="btn gold" type="submit">Find events</button></form><p class="hero-near"><a class="nm-hero-btn" href="#/near"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Find clubs near me</a></p></div>
-    ${next ? `<a class="next-card" href="#/shoot/${esc(next.id)}"><span class="kicker">Your next event</span>${bigCd(next)}
-      <span class="nm">${esc(next.name)}</span><span>${esc(range(next))}</span><span class="st">${ST_TXT[ST(next.id)]}</span></a>` : ''}
-  </div>${credit('mixed')}${spHero('', 'home')}</section>
-  <div class="wrap home-wrap">${spRails('')}
-    ${homeUpcomingHtml(up.length)}
-    ${newsCard('AUS')}
+  <section class="hero home-hero"><div class="wrap hero-grid hh-grid">
+    <div class="hero-copy"><p class="kicker">Field · 3D · Target · Indoor · Clout</p><h1>Every archery event.<br><span>One calendar.</span></h1>
+      <p class="lead">${AUS() ? 'Find archery events across Australia – Archery Australia, ABA and Archery WA.' : 'Find events across WA, Australia and the world.'} Save them with ☆, get reminders before entries close, and keep track of what you've paid.</p>
+      ${homeHeroActions('#/browse')}
+      <form class="hero-search hh-search" id="heroSearch" role="search"><input type="search" id="hq" placeholder="Try “March Japan” or a club/town…" aria-label="Search events"><button class="btn hh-search-btn" type="submit" aria-label="Search">🔍 Search</button></form></div>
+  </div>${spHero('', 'home')}</section>
+  <div class="wrap home-wrap home-rd">${spRails('')}
+    ${homeSavedHtml()}
+    ${homeNewsHtml('AUS')}
+    ${homeUpcomingHtml(homeSavedUpcoming().length)}
     ${spStrip()}
     ${pendStrip()}
     ${adSlot('banner')}
-    <section class="panel home-quick" aria-label="Quick links">
-      <div class="hq-copy"><h2 class="sec-h">Explore events by discipline</h2><p class="note">Target, Field, 3D &amp; ABA, Indoor, Clout, Club events, Coaching &amp; judging, Youth training and Come &amp; try — all in Find events.</p></div>
-      <div class="hq-actions"><a class="btn gold" href="#/browse">Browse Find events →</a><a class="btn alt" href="#/calendars/aba">Calendars</a><a class="btn alt" href="#/near">Clubs near me</a></div>
-    </section>
     ${homeClubs()}
-    <div class="two">
-      <section><h2 class="sec-h">Reminders</h2>
-      ${rem.length ? rem.map(r => `<div class="panel rem" data-open="${esc(r.x.id)}" role="link" tabindex="0"><b><span aria-hidden="true">${REM_ICON[r.kind]}</span> ${esc(r.x.name)}</b><div>${esc(r.text)}</div><div class="badges">${r.kind === 'close' ? '<span class="b close">⏳ Enter now</span>' : r.kind === 'pay' ? '<span class="b ent">$ Pay now</span>' : REM_BADGE[r.st]}</div></div>`).join('')
-        : `<p class="note">Nothing due. You'll get reminders ${S.remindDays.join(', ')} days before each event, and ${S.closeDays.join(' / ')} days before entries close (only if you haven't entered), plus a pay reminder if you've entered but not paid.</p>`}</section>
-      <section><h2 class="sec-h">Coming up in my events</h2>
-      ${up.length ? monthCal('home-mine', up, x => mcRow(x, [x.location, x.state].filter(Boolean).join(', '), ''), {sig: up.map(x => x.id).join(','), cc: homeCode(), past: x => x._intl ? iPast(x) : isPast(x), label: 'My events'}) : `<div class="empty">No events yet. Tap ☆ on any event in <a href="#/browse">Find events</a>.</div>`}</section>
-    </div>
     ${seoAbout()}
     ${appVideoBox()}
     ${clubCta()}
-    <p class="center see-all"><a class="btn" href="#/browse" id="seeAll">Open Find events →</a></p>
   </div>`;
 }
 /* ---------- smart search: every word must match (AND); synonyms, state names/capitals, months, status; light typo tolerance ---------- */
@@ -3921,43 +3932,32 @@ const discPhoto = (code, k, gen) => PH['c_' + String(iIso(code) || '').toLowerCa
 function vCountryHome(code){
   const nm = iName(code), the = /^(United|Netherlands)/.test(nm) ? 'the ' : '';
   setTitle(`Archery in ${the}${nm}`);
-  const h = PH[cHero(code)] || (code === 'USA' ? PH.us_field : PH['3d']) || photo('mixed');
-  const hero = `<section class="hero" style="--img:url('${esc(h.file)}');--pos:${esc(h.pos || 'center 35%')}"><div class="wrap hero-grid">
-    <div class="hero-copy"><p class="kicker">${flag(iIso(code))} ${esc(nm)}</p><h1>Every archery event in ${the}${esc(nm)}.<br><span>One calendar.</span></h1>
-      <p class="lead" id="chLead">${INTL ? '' : 'Loading events…'}</p>
-      <form class="hero-search" id="chSearch" role="search"><input type="search" id="chq" placeholder="Search events in ${the}${esc(nm)}…" aria-label="Search events in ${esc(nm)}"><button class="btn gold" type="submit">Find events</button></form><p class="hero-near"><a class="nm-hero-btn" href="#/near"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Find clubs near me</a></p>${h.by ? `<p class="ch-credit">Photo: ${esc(h.by)}${h.source ? ` (${esc(h.source)})` : ''} · <a href="#/credits">Credits</a></p>` : ''}</div>
-    NEXTCARD</div>SPHERO</section>`;
-  if (!INTL) { loadIntl().then(() => { if (curHomePage() === code) softRenderForce(); }).catch(() => {}); return hero.replace('NEXTCARD', '').replace('SPHERO', spHero(String(iIso(code) || code).toLowerCase(), 'home')) + '<div class="wrap"><p class="loading">Loading events…</p></div>'; }
+  const hero = lead => `<section class="hero home-hero"><div class="wrap hero-grid hh-grid">
+    <div class="hero-copy"><p class="kicker"><span class="hh-flag" aria-hidden="true">${flag(iIso(code))}</span> ${esc(nm)}</p><h1>Every archery event in ${the}${esc(nm)}.<br><span>One calendar.</span></h1>
+      <p class="lead" id="chLead">${lead}</p>
+      ${homeHeroActions('#/browse')}
+      <form class="hero-search hh-search" id="chSearch" role="search"><input type="search" id="chq" placeholder="Search events in ${the}${esc(nm)}…" aria-label="Search events in ${esc(nm)}"><button class="btn hh-search-btn" type="submit" aria-label="Search">🔍 Search</button></form>
+      <p class="intl-add hh-add"><a class="hh-addlink" id="iAdd" href="#/submit?country=${code === 'USA' ? 'US' : 'OTHER'}">➕ Add your club's event</a></p></div>
+  </div>${spHero(String(iIso(code) || code).toLowerCase(), 'home')}</section>`;
+  if (!INTL) { loadIntl().then(() => { if (curHomePage() === code) softRenderForce(); }).catch(() => {}); return hero('Loading events…') + `<div class="wrap home-wrap home-rd">${homeSavedHtml()}<p class="loading">Loading events…</p></div>`; }
   const all = INTL.events.filter(x => x.country_code === code), up = all.filter(x => !iPast(x) && x.status !== 'cancelled').sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
   const maj = up.filter(isMajor), nReg = up.filter(x => entryUrl(x)).length, orgs = [...new Set(up.map(x => x.source_name || x.org).filter(Boolean))];
-  const mine = mySavedEvents().filter(x => !(x._intl ? iPast(x) : isPast(x))).sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
-  const majNext = maj.find(x => x.start_date);
-  const nx = mine[0] || majNext;
-  const next = nx ? `<a class="next-card" href="#/shoot/${esc(encodeURIComponent(nx.id))}"><span class="kicker">${mine[0] ? 'Your next event' : 'Next major event'}</span>${bigCd(nx)}
-      <span class="nm">${esc(nx.name)}</span><span>${esc(range(nx))}</span>${cdBadge(nx)}</a>` : '';
-  // Your own saved event always leads, but the next major event still shows too (owner 21 Nov 2026), as a smaller second card, unless they're the same event.
-  const next2 = (mine[0] && majNext && majNext.id !== mine[0].id) ? `<a class="next-card" href="#/shoot/${esc(encodeURIComponent(majNext.id))}"><span class="kicker">Next major event</span>${bigCd(majNext)}
-      <span class="nm">${esc(majNext.name)}</span><span>${esc(range(majNext))}</span>${cdBadge(majNext)}</a>` : '';
-  const lead = up.length ? `${up.length} upcoming event${up.length === 1 ? '' : 's'}${orgs.length ? ` from ${esc(orgs.slice(0, 3).join(', '))}${orgs.length > 3 ? ` and ${orgs.length - 3} more` : ''}` : ''}. Save them, get reminders before entries close, and keep track of what you've paid.` : `No upcoming events listed in ${the}${esc(nm)} yet.`;
-  const disc = CDISC.map(([k, lbl, re, gen]) => { const ev = up.filter(x => re.test(x.discipline || x.name || '')); return {k, lbl, n: ev.length, ph: discPhoto(code, k, gen), by: [...new Set(ev.map(x => x.org).filter(Boolean))].slice(0, 3)}; }).filter(d => d.n);
-  const sts = code === 'USA' ? Object.entries(up.reduce((a, x) => (x.us_state && (a[x.us_state] = (a[x.us_state] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1]) : [];
+  const mine = homeSavedUpcoming();
+  const lead = up.length ? `${up.length} upcoming event${up.length === 1 ? '' : 's'}${orgs.length ? ` from ${esc(orgs.slice(0, 3).join(', '))}${orgs.length > 3 ? ` and ${orgs.length - 3} more` : ''}` : ''}. Save them with ☆, get reminders before entries close, and keep track of what you've paid.` : `No upcoming events listed in ${the}${esc(nm)} yet.`;
   const cc = String(iIso(code) || code).toLowerCase();
-  return hero.replace('NEXTCARD', (next || next2) ? `<div class="next-cards">${next}${next2}</div>` : '').replace('SPHERO', spHero(cc, 'home')).replace('<p class="lead" id="chLead"></p>', `<p class="lead" id="chLead">${lead}</p>`) + `
-  <div class="wrap home-wrap">${spRails(cc)}
-    <div class="stats four"><a class="stat" href="#/intl/${esc(code)}"><b>${up.length}</b><span>Upcoming events</span></a><a class="stat" href="#chMaj"><b>${maj.length}</b><span>🏆 Major events</span></a><a class="stat" href="#/intl/${esc(code)}"><b>${nReg}</b><span>✍ Online entry</span></a><a class="stat" href="#/calendar"><b>${mine.length}</b><span>★ My events here</span></a></div>
-    ${newsCard(code)}
+  return hero(lead) + `
+  <div class="wrap home-wrap home-rd">${spRails(cc)}
+    ${homeSavedHtml()}
+    ${homeNewsHtml(code)}
+    <div class="stats four home-stats"><a class="stat" href="#/intl/${esc(code)}"><b>${up.length}</b><span>Upcoming events</span></a><a class="stat" href="#/intl/${esc(code)}"><b>${maj.length}</b><span>🏆 Major events</span></a><a class="stat" href="#/intl/${esc(code)}"><b>${nReg}</b><span>✍ Online entry</span></a><a class="stat" href="#/calendar"><b>${mine.length}</b><span>★ My events</span></a></div>
     ${spStrip(cc)}
     ${up.length ? '' : `<section class="panel iempty"><h2 class="sec-h">No upcoming events in ${the}${esc(nm)} yet</h2><p>Run a club or tournament there? Send it in and we'll add it.</p><p class="iacts"><a class="btn gold" href="#/submit?country=OTHER">➕ Submit an event</a> <a class="btn alt" href="#/intl/WORLD">🌐 World events</a></p></section>`}
-    <section class="panel home-quick" aria-label="Quick links">
-      <div class="hq-copy"><h2 class="sec-h">Explore ${esc(nm)} events</h2><p class="note">Browse Target, Field, 3D, Indoor, Clout, Club events, Coaching &amp; judging, Youth training and Come &amp; try in Find events.</p></div>
-      <div class="hq-actions"><a class="btn gold" href="#/browse">Open Find events →</a><a class="btn alt" href="#/calendar">★ My events (${mine.length})</a></div>
-    </section>
     ${iClubsPanel(code)}
     ${appVideoBox()}
     ${clubCta()}
-    <p class="center see-all"><a class="btn" href="#/browse">Open Find events →</a></p>
   </div>`;
 }
+
 function bindCountryHome(code){
   const reset = o => Object.assign(IF, {code, q: '', disc: '', org: '', st: '', ctry: '', major: false, cat: '', past: false, limit: 60}, o);
   const f = $('#chSearch'); if (f) f.onsubmit = e => { e.preventDefault(); gsGo($('#chq').value); };   // free-text search is global, not limited to this country

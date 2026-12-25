@@ -395,3 +395,14 @@ The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait i
 - **Decisions:** Pages stays on `main` `/`, because the daily refresh publishes by pushing to `main`. A separate `gh-pages` branch would not be served, and switching the source would risk the live site. The preview is a folder on `main` instead, and only after the smoke test passes, so a failing pull request is not copied onto the public site. The smoke test reads the committed site and does not run `tools/build_public.py`. Only `smoke` should become a required check. `preview` must not be required, because it does not run on every push.
 
 — Cursor
+
+## 25 Dec 2026 – Home page redesign (Draft PR, branch `home-redesign`, on top of `ux-stages-1-2`)
+
+- Rebuilt `vHome()` (Australia) and `vCountryHome()` (other countries) in the deep navy / royal & neon blue poster theme (#081938 / #0c234d / #07152e, accents #52b8ff / #60bdff, no purple). Gold only on the primary Find events button.
+- Hero: navy gradient with headline, short lead, gold **Find events** → `#/browse`, **Near me** → `#/near`, **My events** → `#/calendar`, plus the existing search box.
+- New **⭐ Your upcoming events** card: saved Australian and international events with countdowns and entry status, reminders underneath, link to My events; compact ☆ prompt when nothing is saved.
+- **Archery Calendar News** kept on Home in a navy card and shown as cards on phones too (the closed news drop-down stays hidden there).
+- Removed the duplicate quick-links panel and bottom "Open Find events" button. Kept This weekend & coming up, Your clubs, About, app video and Send us your flyer, restyled navy.
+- Cache bumped to `?v=ux1225e`.
+
+— [Jarvis]
