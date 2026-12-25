@@ -1092,6 +1092,8 @@ function vBrowse(){
     const stb = stt === 'paid' ? '<span class="b paid">✓$ Paid</span>' : stt === 'entered' ? '<span class="b ent">✓ Entered</span>' : '';
     let place = x._intl ? [x.location, x.country_name].filter(Boolean).join(', ') : [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
     if (x.host && place.toLowerCase().startsWith(String(x.host).toLowerCase())) place = place; else if (x.host) place = [x.host, place].filter(Boolean).join(' · ');
+    // Compact Find events cards (owner 25 Dec 2026): don't repeat the club name when the title already ends with it.
+    if (x.host && String(x.name || '').toLowerCase().includes(String(x.host).toLowerCase())) { const h = String(x.host).toLowerCase(); const pl = place.toLowerCase(); if (pl.startsWith(h)) { const rest = place.slice(String(x.host).length).replace(/^[\s,·]+/, ''); if (rest) place = rest; } }
     return mcRow(Object.assign({}, x, {host: ''}), place, stb + catTag(x) + clubBadge(x) + clashBadge(x));
   };
   const head = pageHead('Find an event', 'Field, 3D, Target and Indoor events from the calendars you follow.', BF.cat === 'youth' && BF.scope !== 'g:aba' && PH.youth ? 'youth' : BF.cat === 'come_try' && PH.come_try ? 'come_try' : BF.scope === 'g:aba' ? abaKey(BF.disc === '3D' ? '3d' : 'field') : BF.cat === 'coaching' && PH.coach ? 'coach' : BF.disc === 'Field' && PH.field ? 'field' : {Field:'field','3D':'3d',Target:'target',Indoor:'indoor',Clout:'clout'}[BF.disc] || 'mixed');
@@ -1140,9 +1142,10 @@ function vBrowse(){
       ${BF.clubId && CLUB[BF.clubId] ? `<p class="club-filter"><button type="button" class="chip" id="clubChipX" aria-pressed="true" aria-label="Remove club filter ${esc(CLUB[BF.clubId].name)}">Club: ${esc(CLUB[BF.clubId].name)} ✕</button></p>` : ''}
       ${active.length && total ? `<p class="note" id="activeF">Filtered by: ${active.join(' · ')}</p><button type="button" class="btn gold f-back" id="clearF2">← Back to all events</button>` : ''}
       ${!total && active.length ? `<div class="empty">No events match: ${active.join(' · ')}. <button class="btn alt" id="clearF">✕ Clear filters</button></div>` : ''}
-      <p class="note" id="countNote">${total} event${total !== 1 ? 's' : ''} on this calendar. Change ${AUS() ? 'states &amp; organisations' : 'countries &amp; bodies'} in <a href="#/settings">Settings</a>.${nHiddenClub ? ` <span id="clubOnlyNote">${nHiddenClub} club-only event${nHiddenClub !== 1 ? 's' : ''} (club championships, members only) hidden – add your club in <a href="#/clubs">My clubs</a> to see them.</span>` : ''}</p></div></div>
+</div></div>
     ${champQ ? champStrip(list, browseRow) : ''}
     ${monthCal('find-au', list, browseRow, {sig: [BF.q, BF.scope, BF.state, BF.disc, BF.cat, BF.ost, BF.club, BF.clubId, BF.mc, BF.past, BF.hideClash, BF.day].join('|'), cc: 'AUS', past: x => x._intl ? iPast(x) : isPast(x), label: 'Find events', mobileListFirst: true, findUx: true})}
+    <p class="note" id="countNote">${total} event${total !== 1 ? 's' : ''} on this calendar. Change ${AUS() ? 'states &amp; organisations' : 'countries &amp; bodies'} in <a href="#/settings">Settings</a>.${nHiddenClub ? ` <span id="clubOnlyNote">${nHiddenClub} club-only event${nHiddenClub !== 1 ? 's' : ''} (club championships, members only) hidden – add your club in <a href="#/clubs">My clubs</a> to see them.</span>` : ''}</p>
     ${undated.length ? `<details class="mc-tba"><summary>Dates not published yet (${undated.length})</summary>${undated.map(browseRow).join('')}</details>` : ''}
     ${adSlot('feed')}</section></div>`;
 }
