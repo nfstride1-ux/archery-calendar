@@ -2232,3 +2232,24 @@ body[data-page=home] .home-rd .tag{background:rgba(82,184,255,.12);color:#dff1ff
   body[data-page=home] .home-news .news-card.nc-main{grid-template-columns:minmax(0,1fr) auto}
   body[data-page=home] .home-news .news-card .nc-t{font-size:17px}
 }
+
+/* ===== My events on the dark My Events poster: crisp light text + frosted navy dropdown cards (owner 26 Dec 2026) ===== */
+body.myevents-page .calnav b{color:#ffffff}
+body.myevents-page .grid .h{color:#dceafa}
+body.myevents-page .wrap.narrow > p.note,
+body.myevents-page .wrap.narrow > .note{color:#dceafa}
+body.myevents-page .wrap.narrow > p.note a{color:#7dd3fc}
+body.myevents-page details.past-shoots{background:rgba(8,24,52,.90);border:1.5px solid rgba(82,184,255,.35);border-radius:14px;color:#fff;padding:4px 14px;margin:12px 0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.myevents-page details.past-shoots > summary{color:#ffffff;min-height:48px;display:flex;align-items:center;gap:6px;padding:6px 0}
+body.myevents-page details.past-shoots > summary::before{color:#7dd3fc}
+body.myevents-page details.past-shoots > summary h2.sec-h,
+body.myevents-page details.past-shoots > summary .sec-h{color:#ffffff;margin:0}
+body.myevents-page details.past-shoots[open]{padding-bottom:12px}
+body.myevents-page details.past-shoots .mcl-list{background:#ffffff;border-radius:10px;padding:2px 10px;margin-top:8px}
+body.myevents-page details.past-shoots h3{color:#ffffff;margin:14px 0 6px}
+body.myevents-page details.past-shoots .note{color:#dceafa}
+body.myevents-page details.past-shoots .note a{color:#7dd3fc}
+
+/* Find events embedded views on a dark guide poster: "Clear all" link readable on the dark background */
+:is(body.field-page,body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page,body.club-page,body.youth-page,body.cometry-page) .fa-clear{color:#dceafa}
+:is(body.field-page,body.target-page,body.disc3d-page,body.indoor-page,body.clout-page,body.coach-page,body.club-page,body.youth-page,body.cometry-page) .fa-clear:hover{color:#ffffff}
