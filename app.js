@@ -890,7 +890,7 @@ function homeSavedUpcoming(){
     .sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : (a.start_date || '9') > (b.start_date || '9') ? 1 : 0);
 }
 function homeSavedHtml(){
-  const up = homeSavedUpcoming(), rem = reminders();
+  const up = homeSavedUpcoming();
   const row = x => {
     const ok = /^\d{4}-\d\d-\d\d$/.test(x.start_date || ''), p = ok ? pd(x.start_date) : null;
     const place = [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
@@ -902,8 +902,7 @@ function homeSavedHtml(){
   };
   const body = up.length ? `<div class="hs-list">${up.slice(0, 5).map(row).join('')}</div>${up.length > 5 ? `<p class="hs-more">${up.length - 5} more saved event${up.length - 5 === 1 ? '' : 's'} in My events.</p>` : ''}`
     : `<div class="hs-empty"><span class="hs-star" aria-hidden="true">☆</span><p>No saved events yet. Tap ☆ on any event in <a href="#/browse">Find events</a> and it will show up here with its countdown and reminders.</p></div>`;
-  const remHtml = rem.length ? `<div class="hs-rem"><h3 class="hs-sub">Reminders</h3>${rem.slice(0, 4).map(r => `<a class="hs-remrow" href="#/shoot/${esc(encodeURIComponent(r.x.id))}"><b><span aria-hidden="true">${REM_ICON[r.kind]}</span> ${esc(r.x.name)}</b><span>${esc(r.text)}</span><span class="badges">${r.kind === 'close' ? '<span class="b close">⏳ Enter now</span>' : r.kind === 'pay' ? '<span class="b ent">$ Pay now</span>' : REM_BADGE[r.st]}</span></a>`).join('')}</div>` : '';
-  return `<section class="panel home-saved" aria-labelledby="homeSavedH"><div class="hs-head"><h2 class="sec-h" id="homeSavedH"><span aria-hidden="true">⭐</span> Your upcoming events</h2><a class="hs-all" href="#/calendar">★ My events${up.length ? ` (${up.length})` : ''} →</a></div>${body}${remHtml}</section>`;
+  return `<section class="panel home-saved" aria-labelledby="homeSavedH"><div class="hs-head"><h2 class="sec-h" id="homeSavedH"><span aria-hidden="true">⭐</span> Your upcoming events</h2><a class="hs-all" href="#/calendar">★ My events${up.length ? ` (${up.length})` : ''} →</a></div>${body}</section>`;
 }
 function homeNewsHtml(code){
   const inner = newsCard(code);
