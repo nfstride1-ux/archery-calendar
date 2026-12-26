@@ -20,3 +20,14 @@ assert('pill classes follow session order', lt.pillClass('7:30 AM', lt.sessionTi
 const withBale = archers.map((a,i) => i === 0 ? Object.assign({}, a, {bale:'12'}) : a);
 assert('optional bale does not change count', withBale.length === 386 && withBale[0].bale === '12' && !withBale[1].bale);
 console.log('JS_DONE');
+const sunArchers = days.find(d => d.date === sun).archers;
+assert('sunday sessions order from data', JSON.stringify(lt.sessionTimes(sunArchers)) === JSON.stringify(['8:00 AM','10:00 AM','1:00 PM']));
+assert('perth 8:00 AM Sunday is 9:00 PM Perth time', lt.perthLabel(sun, '8:00 AM', tz) === '9:00 PM Perth time');
+assert('perth 10:00 AM Sunday is 11:00 PM Perth time', lt.perthLabel(sun, '10:00 AM', tz) === '11:00 PM Perth time');
+assert('perth 1:00 PM Sunday is 2:00 AM Monday Perth time', lt.perthLabel(sun, '1:00 PM', tz) === '2:00 AM Monday Perth time');
+assert('perth Saturday 11:30 AM crosses to Sunday Perth', lt.perthLabel(sat, '11:30 AM', tz) === '12:30 AM Sunday Perth time');
+const html = lt.sessionSummaryHtml(days.find(d => d.date === sun), tz);
+assert('sunday lineup box names Sunday lineup and both time zones',
+  html.indexOf('Sunday lineup') >= 0 && html.indexOf('8:00 AM Indiana time') >= 0 && html.indexOf('9:00 PM Perth time') >= 0
+  && html.indexOf('2:00 AM Monday Perth time') >= 0 && html.indexOf('123 archer') >= 0);
+assert('session summary is not a dropdown', html.indexOf('lt-sessions') >= 0 && html.indexOf('details') === -1);

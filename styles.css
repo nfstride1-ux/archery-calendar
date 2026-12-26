@@ -2441,3 +2441,10 @@ body.club-brand-page.shoot-brand .detail > .note,
 body.club-brand-page.shoot-brand .detail .main > p.note,
 body.club-brand-page.shoot-brand .detail .main > .note{color:#e3edfb;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 body.club-brand-page.shoot-brand .detail .main > p.note a{color:#9fd4ff}
+
+/* Line times: session summary with Indiana + Perth times (Hoosier Sunday lineup and other days). Royal blue only. */
+.lt-sessions{margin:0 0 12px;padding:12px 14px;border:2px solid #1d4ed8;border-radius:12px;background:#e0e9ff}
+.lt-sessions-h{margin:0 0 6px;font-family:var(--disp);font-weight:800;font-size:18px;letter-spacing:.02em;color:#0d1b2a;text-transform:uppercase}
+.lt-sessions-note{margin:0 0 8px;font-size:14px;color:#334155}
+.lt-sessions ul{margin:0;padding-left:18px}
+.lt-sessions li{margin:0 0 4px;line-height:1.45}
