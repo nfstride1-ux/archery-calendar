@@ -1352,13 +1352,16 @@ function vBrowse(arg){
   const nMobFilters = [BF.scope !== 'all', !!BF.state, !!BF.ctry, !!BF.disc, !!BF.cat, isAU && !!BF.ost, isAU && !!BF.club, isAU && !!BF.clubId, !!BF.past, !!BF.hist, !!BF.hideClash].filter(Boolean).length;
   const fOpen = !!BF.filtersOpen;
 
-  const orgHtml = scopes.length > 1 ? `<section class="panel i-orgs" aria-labelledby="forgH"><h2 class="sec-h" id="forgH">Organisation</h2>
-    ${mDrop('Organisation', 'scope', scopes.map(([k, l]) => [k, l, BF.scope === k && !BF.club]))}
-    <div class="chips has-mdrop" role="group" aria-label="Organisation">${scopes.map(([k, l]) => `<button class="chip" data-scope="${esc(k)}" aria-pressed="${BF.scope === k && !BF.club}">${k === 'g:aba' ? abaLogo(32, 'chip-logo') : ''}${esc(l)}</button>`).join('')}</div></section>` : '';
+  const orgHtml = scopes.length > 1 ? `<section class="cff-row i-orgs" aria-labelledby="forgH"><h3 class="cff-l" id="forgH">Organisation</h3>
+    <div class="cff-pills" role="group" aria-label="Organisation">${scopes.map(([k, l]) => `<button type="button" class="chip cff-pill" data-scope="${esc(k)}" aria-pressed="${BF.scope === k && !BF.club}">${k === 'g:aba' ? abaLogo(32, 'chip-logo') : ''}${esc(l)}</button>`).join('')}</div></section>` : '';
 
-  const stHtml = (isAU || (isUSA && stOpts.length)) ? `<section class="panel i-sts" aria-labelledby="fstH"><h2 class="sec-h" id="fstH">${isUSA ? 'US State' : 'State'}</h2>${isAU ? '<p class="note">Western Australia includes Archery WA. Archery WA is the state body, so it is not listed with the organisations.</p>' : ''}${stateChips(isUSA ? 'US State' : 'State', stOpts, BF.state, 'All states')}</section>` : '';
+  // Compact state pills, all visible straight away (owner 26 Dec 2026: "all options should be available straight away. Just keep it compact").
+  // Australia lists every state and territory; one with no events in this view is shown greyed out so the row never jumps around.
+  const stPills = isAU ? STATES.map(([c, n]) => { const o = stOpts.find(x => x[0] === c); return [c, n, o ? o[2] : 0]; }) : stOpts;
+  const stHtml = (isAU || (isUSA && stOpts.length)) ? `<section class="cff-row i-sts" aria-labelledby="fstH"><h3 class="cff-l" id="fstH">${isUSA ? 'US State' : 'State'}</h3>
+    <div class="cff-pills cff-states${isAU ? ' cff-au' : ''}" role="group" aria-label="${isUSA ? 'US State' : 'State'}"><button type="button" class="chip cff-pill" data-pst="" aria-pressed="${!BF.state}">All</button>${stPills.map(([c, n, k]) => `<button type="button" class="chip cff-pill cff-st" data-pst="${esc(c)}" aria-pressed="${BF.state === c}" aria-label="${esc(n)}${k ? `, ${k} event${k === 1 ? '' : 's'}` : ', no events'}" title="${esc(n)}"${!k && BF.state !== c ? ' disabled' : ''}>${esc(isAU ? c : n)}${k ? ` <small>${k}</small>` : ''}</button>`).join('')}</div>${isAU ? '<p class="cff-note">WA includes Archery WA.</p>' : ''}</section>` : '';
 
-  const worldCtryHtml = isWorld && worldCtrs.length ? `<section class="panel" aria-labelledby="fwcH"><h2 class="sec-h" id="fwcH">Country</h2><label for="fCtry" class="sr">Country</label><select id="fCtry" aria-label="Country"><option value="">All countries</option>${worldCtrs.map(c => `<option value="${esc(c)}" ${BF.ctry === c ? 'selected' : ''}>${flag(iIso(c))} ${esc(iName(c))}</option>`).join('')}</select></section>` : '';
+  const worldCtryHtml = isWorld && worldCtrs.length ? `<section class="cff-row cff-ctry" aria-labelledby="fwcH"><h3 class="cff-l" id="fwcH">Country</h3><label for="fCtry" class="sr">Country</label><select id="fCtry" aria-label="Country"><option value="">All countries</option>${worldCtrs.map(c => `<option value="${esc(c)}" ${BF.ctry === c ? 'selected' : ''}>${flag(iIso(c))} ${esc(iName(c))}</option>`).join('')}</select></section>` : '';
 
   const fc = [];
   if (BF.q) fc.push(['q', 'Search: “' + BF.q.trim() + '”']);
@@ -1387,14 +1390,16 @@ function vBrowse(arg){
     </div>
     ${fc.length ? `<div class="find-active" aria-label="Active filters">${fc.map(([k, l]) => `<button type="button" class="fa-chip" data-fx="${esc(k)}" aria-label="Remove filter: ${esc(l)}">${esc(l)} <span aria-hidden="true">✕</span></button>`).join('')}<button type="button" class="fa-clear" data-fx="all-clear">Clear all</button></div>` : ''}
     <div id="findFiltersDrawer" class="find-filters-drawer${fOpen ? ' is-open' : ''}">
-      ${isAU ? clubNotice() : ''}${orgHtml}${stHtml}${worldCtryHtml}${typeSel(BF.cat, tc, !!(BF.disc || BF.cat))}${isAU && BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}
-      <section class="panel find-more-filters" aria-label="More filters"><div class="filters">
-        ${isAU ? `<label for="ost" class="sr">Organisation status</label><select id="ost" aria-label="Organisation status"><option value="">All – any status</option>${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${BF.ost === k ? 'selected' : ''}>${v[0]} ${v[2]}</option>`).join('')}</select>` : ''}
-        <label for="disc" class="sr">Discipline</label><select id="disc" aria-label="Discipline"><option value="">All disciplines</option>${discs.map(d => `<option ${BF.disc === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
-        <div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Show finished</label>
-        ${isAU ? `<label class="chk"><input type="checkbox" id="hist" ${BF.hist ? 'checked' : ''}> Show historical</label>` : ''}
-        ${myD.length ? `<label class="chk hide-clash"><input type="checkbox" id="hideClash" ${BF.hideClash ? 'checked' : ''}> ⚠️ Hide clashes with my events${BF.hideClash ? '' : ` (${nClash})`}</label>` : ''}</div>
-      </div></section>
+      <div class="cff-card">
+      ${isAU ? clubNotice() : ''}${orgHtml}${stHtml}${worldCtryHtml}
+      <section class="cff-row cff-types" aria-label="Type of event"><h3 class="cff-l">Type</h3>${typeSel(BF.cat, tc, !!(BF.disc || BF.cat))}</section>
+      ${isAU && BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}
+      <section class="cff-row cff-disc" aria-labelledby="fdiscH"><h3 class="cff-l" id="fdiscH">Discipline</h3><div class="cff-pills" role="group" aria-label="Discipline"><button type="button" class="chip cff-pill" data-fdisc="" aria-pressed="${!BF.disc}">All</button>${discs.map(d => `<button type="button" class="chip cff-pill" data-fdisc="${esc(d)}" aria-pressed="${BF.disc === d}">${esc(d === '3D' && isAU ? '3D & ABA' : d)}</button>`).join('')}</div></section>
+      ${isAU ? `<section class="cff-row cff-ost" aria-labelledby="fostH"><h3 class="cff-l" id="fostH">Status</h3><div class="cff-pills" role="group" aria-label="Organisation status"><button type="button" class="chip cff-pill" data-fost="" aria-pressed="${!BF.ost}">Any</button>${Object.entries(OST).map(([k, v]) => `<button type="button" class="chip cff-pill" data-fost="${esc(k)}" aria-pressed="${BF.ost === k}">${v[0]} ${esc(v[2])}</button>`).join('')}</div></section>` : ''}
+      <section class="cff-row find-more-filters" aria-label="More filters"><h3 class="cff-l">Show</h3><div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Finished</label>
+        ${isAU ? `<label class="chk"><input type="checkbox" id="hist" ${BF.hist ? 'checked' : ''}> Historical</label>` : ''}
+        ${myD.length ? `<label class="chk hide-clash"><input type="checkbox" id="hideClash" ${BF.hideClash ? 'checked' : ''}> ⚠️ Hide clashes${BF.hideClash ? '' : ` (${nClash})`}</label>` : ''}</div></section>
+      </div>
     </div>
     <section class="panel i-cal" id="findCal" aria-labelledby="fcalH"><h2 class="sec-h" id="fcalH">Calendar</h2>
     <div class="browse"><div class="filters find-status-notes">
@@ -1454,6 +1459,8 @@ function bindBrowse(arg){
   const clr = () => { resetBrowseFilters(); if (S.states.length) { S.states = []; save(); } render(); window.scrollTo(0, 0); };
   ['#clearF', '#clearF2'].forEach(s => { const b = $(s); if (b) b.onclick = clr; });
   const cx = $('#clubChipX'); if (cx) cx.onclick = () => { BF.clubId = ''; render(); };
+  document.querySelectorAll('#findFiltersDrawer [data-fdisc]').forEach(b => b.onclick = () => { BF.disc = b.dataset.fdisc; BF.findMon = ''; const y = scrollY; render(); scrollTo(0, y); });
+  document.querySelectorAll('#findFiltersDrawer [data-fost]').forEach(b => b.onclick = () => { BF.ost = b.dataset.fost; const y = scrollY; render(); scrollTo(0, y); });
   const ds = $('#disc'); if (ds) ds.onchange = e => { BF.disc = e.target.value; BF.findMon = ''; render(); };
   document.querySelectorAll('[data-tcat]').forEach(b => b.onclick = () => { BF.cat = b.dataset.tcat; BF.findMon = ''; render(); });
   bindClubDrop(BF);
