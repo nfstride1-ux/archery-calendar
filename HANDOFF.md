@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-25 18:26 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request only, not merged. The Christmas / January 2027 newsletter at `/newsletter/merry-christmas-january-2027-major-events/` now links each listed shoot that is on the calendar. Event names are the links. For the two USA Archery Indoor Nationals stops, Sacramento and Evansville are the links, because those are two separate events. Links use the static event pages at `/events/<id>/`, which exist for both Australian (`data/events.json`) and international (`data/intl.json`) events. The app still opens the same events at `#/shoot/<id>`. `#/intl/` is a country list, not an event page. Article wording is unchanged. `data/news-events.json` was left as it is: that file is only used to put a Related news box on event pages, and the other January event-list newsletters do not add one. Cache stamp stays `archcal-xmas1225` because this is a static newsletter page and the service worker is network-first for pages.
+- **Half done:** Not live. The pull request is preview only until Nathe says to merge.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK. Then check the live article and that each event link opens the matching event page.
+- **Decisions:** Used `/events/<id>/`, matching the later Dakar and Commonwealth Games newsletters and the published event pages. Older November newsletters still use the `/#/shoot/<id>` hash route; those pages were not changed.
+
+— [Grok Bot]
+
 ## 2026-12-25 08:05 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
