@@ -1,5 +1,7 @@
 /* What's new: plain-English release notes for Archery Calendars, newest first. Every item comes from a real commit (hashes listed). */
 window.CAL_WHATSNEW = [
+  {d: '2026-12-26', label: 'Sat 26 Dec 2026', items: [
+    ['RamRods on every event page', 'Every shoot page now has a small Supported by RamRods Archery card under the event details, with a link to ramrods.com. It is the same founding sponsor already shown on the home page.', ['this release']]]},
   {d: '2026-12-25', label: 'Fri 25 Dec 2026', items: [
     ['Merry Christmas and January 2027 events', 'A new newsletter is on the home page and the Newsletter page: Merry Christmas and Major January 2027 Archery Events. Latest news shows this story on the Australian home and on every other country home. Older issues stay on the Newsletter page.', ['this release']]]},
   {d: '2026-12-19', label: 'Sat 19 Dec 2026', items: [
