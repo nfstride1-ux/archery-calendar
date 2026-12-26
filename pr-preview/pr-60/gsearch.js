@@ -42,7 +42,42 @@
   const allEvents = () => { const seen = new Set(), out = []; [...(typeof EV !== 'undefined' ? EV : []), ...(typeof INTL !== 'undefined' && INTL ? INTL.events : [])].forEach(x => { if (x && x.id && !x._ownerOnly && !seen.has(x.id)) { seen.add(x.id); out.push(x); } }); return out; };
   const isFin = x => x._intl ? iPast(x) : isPast(x);
   const cName = x => (x.country_code === 'AUS' || (!x.country_code && !x._intl)) ? 'Australia' : (x.country_name || x.country || x.country_code || 'Other');
+
+  /* Smart natural-language queries (smartsearch.js). Returns null when the query is a plain keyword search, so old behaviour is unchanged. */
+  function smartRun(q){
+    if (typeof parseSmartSearch !== 'function') return null;
+    const P = parseSmartSearch(q);
+    if (P.nearMe) return {q, qn: snorm(q), smart: P, near: true, evs: [], clubs: [], orgs: [], fin: 0, finList: []};
+    if (!P.smart) return null;
+    const kw = P.keywords;
+    const m = H => kw.every(w => hit(w, H, false));
+    const base = allEvents().filter(x => !kw.length || m(evHay(x)));
+    let list = smartFilter(base, P), relaxed = false;
+    const up0 = list.filter(x => !isFin(x));
+    if (!up0.length && (P.codes || P.ranges.length)) {
+      const alt = P.codes ? smartPlaceOnly(base, P) : base;
+      if (alt.length) { list = alt; relaxed = true; }
+    }
+    const up = list.filter(x => !isFin(x)), fin = list.filter(isFin), showPast = !up.length && fin.length;
+    const intent = champQuery(kw);
+    const evs = (showPast ? fin : up).sort((a, b) => byChampThenDate(intent, a, b));
+    const clubs = kw.length && !P.codes ? (typeof CLUBS !== 'undefined' ? CLUBS : []).filter(c => m(clubHay(c))) : [];
+    return {q, qn: snorm(q), smart: P, relaxed, evs, intent, finList: fin.sort((a, b) => (a.start_date || '') < (b.start_date || '') ? 1 : -1), clubs, orgs: [], one: null, showPast, fin: fin.length, fuzzy: false};
+  }
+  function smartBanner(R){
+    const P = R.smart; if (!P) return '';
+    if (R.near) return `<div class="ss-understood" id="ssUnderstood"><span class="ss-label">Near me</span> <a class="chip" href="#/near">📍 Find clubs and shoots near me →</a> <a class="chip ss-clear" href="#/search">✕ Clear</a></div>`;
+    const chips = (P.chips || []).map(c => `<span class="chip ss-chip">${esc(c)}</span>`).join('');
+    let h = `<div class="ss-understood" id="ssUnderstood"><span class="ss-label">Showing</span> ${chips || '<span class="chip ss-chip">Upcoming</span>'} <a class="chip ss-clear" href="#/search" aria-label="Clear this search">✕ Clear</a></div>`;
+    if (R.relaxed) {
+      const place = P.places.map(p => p.label).join(', ');
+      const what = [place ? 'in ' + place : '', P.dateLabel ? (place ? 'for ' : 'in ') + P.dateLabel : ''].filter(Boolean).join(' ');
+      h += `<p class="note" id="ssRelaxed">No events listed ${esc(what || 'for that search')}${P.keywords.length ? ' matching “' + esc(P.keywords.join(' ')) + '”' : ''}. ${R.evs.length ? `Showing ${R.evs.length} other ${esc(place ? place + ' ' : '')}event${R.evs.length === 1 ? '' : 's'} instead.` : ''}</p>`;
+    }
+    return h;
+  }
   function run(q){
+    const SR = smartRun(q); if (SR) return SR;
     const g = typeof gamesQuery === 'function' ? gamesQuery(q) : null;
     let ws = words(g ? g.rest : q); const real = ws.filter(w => !STOP.has(w)); if (real.length) ws = real;
     const qn = ws.join(' ') || (g ? snorm(q) : ''); if (!qn) return null;
@@ -68,12 +103,14 @@
   const where = x => [hasUS() && x.country_code === 'USA' && (x.us_state || x.state_code) && US_ST[x.us_state || x.state_code], x.country_code === 'AUS' || !x._intl && !x.country_code ? x.state_code : '', cName(x)].filter(Boolean).join(', ');
   function resultsHtml(R){
     if (!R) return '<p class="note">Type a club, event, venue, town, state, country or organisation.</p>';
+    if (R.near) return smartBanner(R);
+    if (R.smart && !R.evs.length && !R.clubs.length) return smartBanner(R) + `<div class="empty">Nothing matches “${esc(R.q.trim())}”. Check the spelling, or try a town, state or country. Can’t find your club or shoot? <a href="#/submit">Tell us</a>.</div>`;
     const n = R.evs.length + R.clubs.length + R.orgs.length;
     if (!n) return `<div class="empty">Nothing matches “${esc(R.q.trim())}”. Check the spelling, or try a town, state or country. Can’t find your club or shoot? <a href="#/submit">Tell us</a>.</div>`;
     const grp = {}; R.evs.forEach(x => (grp[cName(x)] = grp[cName(x)] || []).push(x));
     const home = typeof homeCode === 'function' && homeCode() !== 'AUS' ? ((ICTRY.countries.find(c => c.code === homeCode()) || {}).name || '') : 'Australia';
     const names = Object.keys(grp).sort((a, b) => (b === home) - (a === home) || grp[b].length - grp[a].length || (a < b ? -1 : 1));
-    let h = `<p class="qcount" id="gsCount" aria-live="polite">${R.evs.length} event${R.evs.length === 1 ? '' : 's'}${R.clubs.length ? `, ${R.clubs.length} club${R.clubs.length === 1 ? '' : 's'}` : ''}${R.orgs.length ? `, ${R.orgs.length} organisation${R.orgs.length === 1 ? '' : 's'}` : ''} match “${esc(R.q.trim())}” in ${names.length > 1 ? 'every country' : 'all countries'}${names.length > 1 ? ` (${names.length} countries)` : ''}.</p>`;
+    let h = (R.smart ? smartBanner(R) : '') + `<p class="qcount" id="gsCount" aria-live="polite">${R.evs.length} event${R.evs.length === 1 ? '' : 's'}${R.clubs.length ? `, ${R.clubs.length} club${R.clubs.length === 1 ? '' : 's'}` : ''}${R.orgs.length ? `, ${R.orgs.length} organisation${R.orgs.length === 1 ? '' : 's'}` : ''} match “${esc(R.q.trim())}” in ${names.length > 1 ? 'every country' : 'all countries'}${names.length > 1 ? ` (${names.length} countries)` : ''}.</p>`;
     if (R.intent) h += champStrip(R.evs, x => mcRow(x, where(x), ''));
     if (R.orgs.length) h += `<h2 class="sec-h">Organisations</h2><ul class="gs-list">${R.orgs.map((o, i) => `<li><a href="${auFind()}" data-gso="${i}"><b>${esc(o.name)}</b> <span class="note">${esc(o.where)}</span></a></li>`).join('')}</ul>`;
     if (R.clubs.length) h += `<h2 class="sec-h">Clubs</h2><ul class="gs-list">${R.clubs.slice(0, 40).map(c => `<li><a href="#/club/${esc(encodeURIComponent(c.id))}"><b>${esc(c.name)}</b> <span class="note">${esc([c.suburb, c.state, c.country_name || (c.country ? '' : 'Australia')].filter(Boolean).join(', '))}${c.n_events ? ` · ${c.n_events} event${c.n_events === 1 ? '' : 's'}` : ''}</span></a></li>`).join('')}</ul>${R.clubs.length > 40 ? `<p class="note">${R.clubs.length - 40} more clubs: add a word to narrow it down.</p>` : ''}`;
@@ -114,7 +151,7 @@
     let t; box.oninput = () => { clearTimeout(t); t = setTimeout(() => { if (!stillHere()) return; GS.more = {}; const v = box.value; try { history.replaceState(null, '', '#/search' + (v.trim() ? '?q=' + encodeURIComponent(v.trim()) : '')); } catch {} paint(run(v)); if (typeof gcSearch === 'function') gcSearch(v); }, 250); };
     if (!String(q || '').trim()) { paint(null); box.focus(); return; }
     ready().then(() => { if (!stillHere()) return; const R = run(q);
-      if (R && R.one) { if (typeof gcSearch === 'function') gcSearch(q); location.replace(target(R.one)); return; }
+      if (R && R.one && !R.smart) { if (typeof gcSearch === 'function') gcSearch(q); location.replace(target(R.one)); return; }
       paint(R); if (typeof gcSearch === 'function') gcSearch(q); });
   };
   window.gsRun = run;

@@ -402,6 +402,610 @@
    "source_type": "club-supplied logo (emailed by the club)",
    "kind": "club",
    "retrieved": "2026-11-24"
+  },
+  "byron-shire-archery-club": {
+   "name": "Byron Shire Archery Club",
+   "file": "img/clubs/byron-shire-archery-club.webp",
+   "sm": "img/clubs/byron-shire-archery-club-sm.webp",
+   "source_url": "https://www.bsac.com.au/assets/images/bsac-logo25.png",
+   "source_page": "https://www.bsac.com.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "eurobodalla-archery-club": {
+   "name": "Eurobodalla Archery Club",
+   "file": "img/clubs/eurobodalla-archery-club.webp",
+   "sm": "img/clubs/eurobodalla-archery-club-sm.webp",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/64d855ac788cb42ebe5ad586/c48f0dba-ba7c-41ed-ba98-871ee9fbb580/Euro+Archers+Logo.jpg",
+   "source_page": "https://www.eurobodallaarcheryclub.com/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "aspire-archery": {
+   "name": "Aspire Archery",
+   "file": "img/clubs/aspire-archery.webp",
+   "sm": "img/clubs/aspire-archery-sm.webp",
+   "source_url": "https://aspirearchery.com.au/wordpress/wp-content/uploads/2025/09/aspire-logo-sticky3-white.png",
+   "source_page": "https://aspirearchery.com.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26",
+   "bg": "#0d1b2a"
+  },
+  "gold-coast-archery-club": {
+   "name": "Gold Coast Archery Club",
+   "file": "img/clubs/gold-coast-archery-club.webp",
+   "sm": "img/clubs/gold-coast-archery-club-sm.webp",
+   "source_url": "https://goldcoastarchery.com/wp-content/uploads/2024/02/logo.png",
+   "source_page": "https://goldcoastarchery.com/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "mount-petrie-bowmen": {
+   "name": "Mount Petrie Bowmen",
+   "file": "img/clubs/mount-petrie-bowmen.webp",
+   "sm": "img/clubs/mount-petrie-bowmen-sm.webp",
+   "source_url": "https://brisbanearchery.org.au/wp-content/uploads/2019/02/cropped-Brisbane-Archery-2-1-180x180.png",
+   "source_page": "https://brisbanearchery.org.au/",
+   "source_type": "club's own website (apple-touch-icon)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "samford-valley-target-archers": {
+   "name": "Samford Valley Target Archers",
+   "file": "img/clubs/samford-valley-target-archers.webp",
+   "sm": "img/clubs/samford-valley-target-archers-sm.webp",
+   "source_url": "https://samfordarchery.org/wp-content/uploads/2017/09/cropped-SVTA_300-1-180x180.png",
+   "source_page": "https://samfordarchery.org/",
+   "source_type": "club's own website (apple-touch-icon)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "adelaide-archery-club": {
+   "name": "Adelaide Archery Club",
+   "file": "img/clubs/adelaide-archery-club.webp",
+   "sm": "img/clubs/adelaide-archery-club-sm.webp",
+   "source_url": "https://www.adelaidearchery.org.au/wp-content/uploads/2024/01/2013.01-Transparent-Logo-82x83.png",
+   "source_page": "https://www.adelaidearchery.org.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "barossa-archery-club": {
+   "name": "Barossa Archery Club",
+   "file": "img/clubs/barossa-archery-club.webp",
+   "sm": "img/clubs/barossa-archery-club-sm.webp",
+   "source_url": "https://archerysa.org.au/wp-content/uploads/2020/05/bac240H.jpg",
+   "source_page": "https://archerysa.org.au/archery-is-for-all/find-a-club/",
+   "source_type": "Archery SA club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "blue-lake-archers": {
+   "name": "Blue Lake Archers",
+   "file": "img/clubs/blue-lake-archers.webp",
+   "sm": "img/clubs/blue-lake-archers-sm.webp",
+   "source_url": "https://archerysa.org.au/wp-content/uploads/2020/05/bluelake148H240H.jpg",
+   "source_page": "https://archerysa.org.au/archery-is-for-all/find-a-club/",
+   "source_type": "Archery SA club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "great-southern-archers": {
+   "name": "Great Southern Archers",
+   "file": "img/clubs/great-southern-archers.webp",
+   "sm": "img/clubs/great-southern-archers-sm.webp",
+   "source_url": "https://archerysa.org.au/wp-content/uploads/2020/05/gsa240H.jpg",
+   "source_page": "https://archerysa.org.au/archery-is-for-all/find-a-club/",
+   "source_type": "Archery SA club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "kidman-archers": {
+   "name": "Kidman Archers",
+   "file": "img/clubs/kidman-archers.webp",
+   "sm": "img/clubs/kidman-archers-sm.webp",
+   "source_url": "https://www.kidman-archers.org.au/wp-content/uploads/2024/04/KALogo-1-73x83.png",
+   "source_page": "https://www.kidman-archers.org.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "light-archers": {
+   "name": "Light Archers",
+   "file": "img/clubs/light-archers.webp",
+   "sm": "img/clubs/light-archers-sm.webp",
+   "source_url": "https://archerysa.org.au/wp-content/uploads/2020/05/LightArchers240H.png",
+   "source_page": "https://archerysa.org.au/archery-is-for-all/find-a-club/",
+   "source_type": "Archery SA club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "medieval-archers": {
+   "name": "Medieval Archers",
+   "file": "img/clubs/medieval-archers.webp",
+   "sm": "img/clubs/medieval-archers-sm.webp",
+   "source_url": "https://archerysa.org.au/wp-content/uploads/2020/04/club-logo-medieval.jpg",
+   "source_page": "https://archerysa.org.au/archery-is-for-all/find-a-club/",
+   "source_type": "Archery SA club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "mid-north-archers": {
+   "name": "Mid North Archers",
+   "file": "img/clubs/mid-north-archers.webp",
+   "sm": "img/clubs/mid-north-archers-sm.webp",
+   "source_url": "https://archerysa.org.au/wp-content/uploads/2020/05/mna150W240H.jpg",
+   "source_page": "https://archerysa.org.au/archery-is-for-all/find-a-club/",
+   "source_type": "Archery SA club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "the-farm-indoor-archery-club": {
+   "name": "The Farm Indoor Archery Club",
+   "file": "img/clubs/the-farm-indoor-archery-club.webp",
+   "sm": "img/clubs/the-farm-indoor-archery-club-sm.webp",
+   "source_url": "https://archerysa.org.au/wp-content/uploads/2020/05/tfiac130H240H.jpg",
+   "source_page": "https://archerysa.org.au/archery-is-for-all/find-a-club/",
+   "source_type": "Archery SA club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "united-archers": {
+   "name": "The United Archers",
+   "file": "img/clubs/united-archers.webp",
+   "sm": "img/clubs/united-archers-sm.webp",
+   "source_url": "https://archerysa.org.au/wp-content/uploads/2020/05/TUA170H240H.png",
+   "source_page": "https://archerysa.org.au/archery-is-for-all/find-a-club/",
+   "source_type": "Archery SA club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "torrens-valley-archers": {
+   "name": "Torrens Valley Archers",
+   "file": "img/clubs/torrens-valley-archers.webp",
+   "sm": "img/clubs/torrens-valley-archers-sm.webp",
+   "source_url": "https://archerysa.org.au/wp-content/uploads/2020/05/TVAlogo240H.jpg",
+   "source_page": "https://archerysa.org.au/archery-is-for-all/find-a-club/",
+   "source_type": "Archery SA club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "victor-harbor-archery-club": {
+   "name": "Victor Harbor Archery Club",
+   "file": "img/clubs/victor-harbor-archery-club.webp",
+   "sm": "img/clubs/victor-harbor-archery-club-sm.webp",
+   "source_url": "https://static.wixstatic.com/media/bbd639_4a484a58a1de447081271d54992ed6d5~mv2.png/v1/fill/w_190,h_190,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/VHAC%20Logo%20no%20background_edited.png",
+   "source_page": "https://www.victorharborarcheryclub.com/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "whyalla-bowmen": {
+   "name": "Whyalla Bowmen",
+   "file": "img/clubs/whyalla-bowmen.webp",
+   "sm": "img/clubs/whyalla-bowmen-sm.webp",
+   "source_url": "https://archerysa.org.au/wp-content/uploads/2020/05/whyalla2016200W240H.jpg",
+   "source_page": "https://archerysa.org.au/archery-is-for-all/find-a-club/",
+   "source_type": "Archery SA club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "a-i-m-archers-in-melbourne": {
+   "name": "A.I.M. Archers In Melbourne",
+   "file": "img/clubs/a-i-m-archers-in-melbourne.webp",
+   "sm": "img/clubs/a-i-m-archers-in-melbourne-sm.webp",
+   "source_url": "https://aimarcheryclub.com.au/wp-content/uploads/2018/09/AIM-Logo-trans.png",
+   "source_page": "https://aimarcheryclub.com.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "angel-archers": {
+   "name": "Angel Archers",
+   "file": "img/clubs/angel-archers.webp",
+   "sm": "img/clubs/angel-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/07/images-e1504655964585.jpeg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "box-hill-city-archers": {
+   "name": "Box Hill City Archers",
+   "file": "img/clubs/box-hill-city-archers.webp",
+   "sm": "img/clubs/box-hill-city-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/07/JPEG-bhca-logo-from-ray1-e1508291727229.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "chewton-archers": {
+   "name": "Chewton Archers",
+   "file": "img/clubs/chewton-archers.webp",
+   "sm": "img/clubs/chewton-archers-sm.webp",
+   "source_url": "https://chewtonarchers.com.au/wp-content/uploads/2024/09/CA-logo-300-150x62.png",
+   "source_page": "https://chewtonarchers.com.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "diamond-valley-archers": {
+   "name": "Diamond Valley Archers",
+   "file": "img/clubs/diamond-valley-archers.webp",
+   "sm": "img/clubs/diamond-valley-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/12/DVA-Colour-Logo2.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "frankston-archery-club": {
+   "name": "Frankston Archery Club",
+   "file": "img/clubs/frankston-archery-club.webp",
+   "sm": "img/clubs/frankston-archery-club-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/08/Frankston-logo.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "greater-hamilton-archers": {
+   "name": "Greater Hamilton Archers",
+   "file": "img/clubs/greater-hamilton-archers.webp",
+   "sm": "img/clubs/greater-hamilton-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/08/GHA-logo-e1504656386475.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "horsham-company-of-archers": {
+   "name": "Horsham Company of Archers",
+   "file": "img/clubs/horsham-company-of-archers.webp",
+   "sm": "img/clubs/horsham-company-of-archers-sm.webp",
+   "source_url": "https://archeryvic.org.au/wp-content/uploads/2017/08/horsham-logo-e1504656503778.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "kew-city-bowmen": {
+   "name": "Kew City Bowmen",
+   "file": "img/clubs/kew-city-bowmen.webp",
+   "sm": "img/clubs/kew-city-bowmen-sm.webp",
+   "source_url": "https://www.kewarchery.com/wp-content/uploads/2019/09/Kew-LOGO.png",
+   "source_page": "https://www.kewarchery.com/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "koondrook-barham-archers": {
+   "name": "Koondrook Barham Archers",
+   "file": "img/clubs/koondrook-barham-archers.webp",
+   "sm": "img/clubs/koondrook-barham-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2026/01/KBA-1.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "moorabbin-archery-club": {
+   "name": "Moorabbin Archery Club",
+   "file": "img/clubs/moorabbin-archery-club.webp",
+   "sm": "img/clubs/moorabbin-archery-club-sm.webp",
+   "source_url": "https://www.mac.asn.au/images/structural_images/Logo MAC for mobile.png",
+   "source_page": "https://www.mac.asn.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "north-eastern-archers": {
+   "name": "North Eastern Archers",
+   "file": "img/clubs/north-eastern-archers.webp",
+   "sm": "img/clubs/north-eastern-archers-sm.webp",
+   "source_url": "http://northeasternarchers.org.au/wp-content/uploads/2020/05/cropped-NEA-logo-180x180.png",
+   "source_page": "http://northeasternarchers.org.au/",
+   "source_type": "club's own website (apple-touch-icon)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "orion-archers": {
+   "name": "Orion Archers",
+   "file": "img/clubs/orion-archers.webp",
+   "sm": "img/clubs/orion-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/08/Orion-logo.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "peninsular-target-archers": {
+   "name": "Peninsular Target Archers",
+   "file": "img/clubs/peninsular-target-archers.webp",
+   "sm": "img/clubs/peninsular-target-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2019/01/Peninula-Target-Archers-logo.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "phoenix-archery-club": {
+   "name": "Phoenix Archery Club",
+   "file": "img/clubs/phoenix-archery-club.webp",
+   "sm": "img/clubs/phoenix-archery-club-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/08/Phoenix-logo.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "sherbrooke-archers": {
+   "name": "Sherbrooke Archers",
+   "file": "img/clubs/sherbrooke-archers.webp",
+   "sm": "img/clubs/sherbrooke-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/08/Sherbrooke-logo.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "south-eastern-target-archers": {
+   "name": "South Eastern Target Archers",
+   "file": "img/clubs/south-eastern-target-archers.webp",
+   "sm": "img/clubs/south-eastern-target-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/08/seta-badge-small.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "southern-cross-archery-club": {
+   "name": "Southern Cross Archery Club",
+   "file": "img/clubs/southern-cross-archery-club.webp",
+   "sm": "img/clubs/southern-cross-archery-club-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2018/09/Southern-Cross-logo-2-e1535974303361.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "tooborac-archers": {
+   "name": "Tooborac Archers",
+   "file": "img/clubs/tooborac-archers.webp",
+   "sm": "img/clubs/tooborac-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2025/10/finalcrop.png",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "twin-city-archers-gippsland": {
+   "name": "Twin City Archers Gippsland",
+   "file": "img/clubs/twin-city-archers-gippsland.webp",
+   "sm": "img/clubs/twin-city-archers-gippsland-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/08/TCAG-logo.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "wangaratta-target-archers": {
+   "name": "Wangaratta Target Archers",
+   "file": "img/clubs/wangaratta-target-archers.webp",
+   "sm": "img/clubs/wangaratta-target-archers-sm.webp",
+   "source_url": "https://wangarattaarchers.org.au/wp-content/uploads/2025/01/cropped-Emblem-Left-Favicon.png",
+   "source_page": "https://wangarattaarchers.org.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "waverley-city-archers": {
+   "name": "Waverley City Archers",
+   "file": "img/clubs/waverley-city-archers.webp",
+   "sm": "img/clubs/waverley-city-archers-sm.webp",
+   "source_url": "https://waverleycityarchers.org.au/wp-content/uploads/2023/07/Clubhouse-Logo.jpg",
+   "source_page": "https://waverleycityarchers.org.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "wendouree-archery-club": {
+   "name": "Wendouree Archery Club",
+   "file": "img/clubs/wendouree-archery-club.webp",
+   "sm": "img/clubs/wendouree-archery-club-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/08/wendouree-logo.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "werribee-archery": {
+   "name": "Werribee Archery",
+   "file": "img/clubs/werribee-archery.webp",
+   "sm": "img/clubs/werribee-archery-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2025/05/Werribee-Logo-scaled.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "yarra-bowmen": {
+   "name": "Yarra Bowmen",
+   "file": "img/clubs/yarra-bowmen.webp",
+   "sm": "img/clubs/yarra-bowmen-sm.webp",
+   "source_url": "https://yarrabowmen.com.au/images/yarra_bowmen_logo_hu_ea8e58808411106a.png",
+   "source_page": "https://yarrabowmen.com.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "yarra-valley-archers": {
+   "name": "Yarra Valley Archers",
+   "file": "img/clubs/yarra-valley-archers.webp",
+   "sm": "img/clubs/yarra-valley-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2018/01/YVA-logo-2.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "yering-district-archers": {
+   "name": "Yering District Archers",
+   "file": "img/clubs/yering-district-archers.webp",
+   "sm": "img/clubs/yering-district-archers-sm.webp",
+   "source_url": "http://archeryvic.org.au/wp-content/uploads/2017/08/Yering-logo.jpg",
+   "source_page": "https://archeryvic.org.au/club-information/",
+   "source_type": "Archery Victoria club directory",
+   "kind": "club",
+   "retrieved": "2026-12-26",
+   "bg": "#0d1b2a"
+  },
+  "amateur-archery-centre": {
+   "name": "Amateur Archery Centre",
+   "file": "img/clubs/amateur-archery-centre.webp",
+   "sm": "img/clubs/amateur-archery-centre-sm.webp",
+   "source_url": "https://amateurarcherycentre.com/wp-content/uploads/2018/10/logo-150-x-150-e1609659212954.jpg",
+   "source_page": "https://amateurarcherycentre.com/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "archers-of-greenwood": {
+   "name": "Archers of Greenwood",
+   "file": "img/clubs/archers-of-greenwood.webp",
+   "sm": "img/clubs/archers-of-greenwood-sm.webp",
+   "source_url": "https://cdn.sanity.io/images/7k4w9ofy/production/8cb23b2a8e222ff332b63c75aa31a25203b083c1-300x150.jpg",
+   "source_page": "https://www.archerywa.com.au/FindYourClub",
+   "source_type": "Archery WA club directory (club-supplied logo)",
+   "kind": "club",
+   "retrieved": "2026-12-26",
+   "bg": "#0d1b2a"
+  },
+  "northern-archers": {
+   "name": "Northern Archers",
+   "file": "img/clubs/northern-archers.webp",
+   "sm": "img/clubs/northern-archers-sm.webp",
+   "source_url": "https://static.wixstatic.com/media/e33d79_1a84bf19d8fc4c829165ff111ad03030~mv2.png/v1/fill/w_231,h_232,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Screen%20Shot%202019-08-18%20at%208_52_17%20pm.png",
+   "source_page": "https://www.northernarcherswa.com/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "pioneer-archers": {
+   "name": "Pioneer Archers",
+   "file": "img/clubs/pioneer-archers.webp",
+   "sm": "img/clubs/pioneer-archers-sm.webp",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/6210784935bb070e190baf16/1f295f30-bdcd-4075-a275-988e37b0ac16/PAInc+Logo+1.gif?format=1500w",
+   "source_page": "https://www.pioneerarchers.au/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "naam-my": {
+   "name": "NAAM – Persatuan Memanah Kebangsaan Malaysia",
+   "file": "img/clubs/naam-my.webp",
+   "sm": "img/clubs/naam-my-sm.webp",
+   "source_url": "https://masarchery.b-cdn.net/wp-content/uploads/2021/06/cropped-logo-persatuan-memanah-kebangsaan-malaysia.jpg",
+   "source_page": "https://masarchery.org/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "vibuliit": {
+   "name": "Eesti Vibuliit (Estonian Archery Federation)",
+   "file": "img/clubs/vibuliit.webp",
+   "sm": "img/clubs/vibuliit-sm.webp",
+   "source_url": "https://vibuliit.ee/wp-content/uploads/2024/04/EVLlogo-150x150-1.png",
+   "source_page": "https://vibuliit.ee/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "jarvakandi-ilves": {
+   "name": "Järvakandi Ilves",
+   "file": "img/clubs/jarvakandi-ilves.webp",
+   "sm": "img/clubs/jarvakandi-ilves-sm.webp",
+   "source_url": "https://vibuklubiilves.ee/wp-content/uploads/2026/07/vibuklubi-ilves-logo.webp",
+   "source_page": "https://vibuklubiilves.ee/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "kajamaa-spordiklubi": {
+   "name": "Kajamaa Spordiklubi",
+   "file": "img/clubs/kajamaa-spordiklubi.webp",
+   "sm": "img/clubs/kajamaa-spordiklubi-sm.webp",
+   "source_url": "https://www.kuldnool.ee/wp-content/uploads/2020/05/Tallinna_vibukool_logo-150x150.jpg",
+   "source_page": "https://www.kuldnool.ee/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "sagittarius-ee": {
+   "name": "Sagittarius",
+   "file": "img/clubs/sagittarius-ee.webp",
+   "sm": "img/clubs/sagittarius-ee-sm.webp",
+   "source_url": "https://www.sagittarius.ee/wp-content/uploads/2016/05/cropped-SAG_siteicon2-192x192.png",
+   "source_page": "https://www.sagittarius.ee/",
+   "source_type": "club's own website (apple-touch-icon)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "tallinna-vibukool": {
+   "name": "Tallinna Vibukool",
+   "file": "img/clubs/tallinna-vibukool.webp",
+   "sm": "img/clubs/tallinna-vibukool-sm.webp",
+   "source_url": "https://www.kuldnool.ee/wp-content/uploads/2020/05/Tallinna_vibukool_logo-150x150.jpg",
+   "source_page": "https://www.kuldnool.ee/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "tartu-vibuklubi": {
+   "name": "Tartu Vibuklubi",
+   "file": "img/clubs/tartu-vibuklubi.webp",
+   "sm": "img/clubs/tartu-vibuklubi-sm.webp",
+   "source_url": "http://vibu.ee/wp-content/uploads/2018/05/cropped-tartu-vibuklubi-logo-360x360-180x180.jpg",
+   "source_page": "http://vibu.ee/",
+   "source_type": "club's own website (apple-touch-icon)",
+   "kind": "club",
+   "retrieved": "2026-12-26",
+   "bg": "#0d1b2a"
+  },
+  "turi-vibukool": {
+   "name": "Türi Vibukool",
+   "file": "img/clubs/turi-vibukool.webp",
+   "sm": "img/clubs/turi-vibukool-sm.webp",
+   "source_url": "http://www.vibukool.ee/wp-content/uploads/2024/03/Black_And_White_Aesthetic_Minimalist_Modern_Simple_Typography_Coconut_Cosmetics_Logo-removebg-preview-e1709660127326.png",
+   "source_page": "http://www.vibukool.ee/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "archeryua": {
+   "name": "Всеукраїнська федерація стрільби з лука (Ukrainian Archery Federation)",
+   "file": "img/clubs/archeryua.webp",
+   "sm": "img/clubs/archeryua-sm.webp",
+   "source_url": "https://archeryua.com/wp-content/uploads/2021/02/cropped-fslu-1.png",
+   "source_page": "https://archeryua.com/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
+  },
+  "sunset-coast-archers": {
+   "name": "Sunset Coast Archers",
+   "file": "img/clubs/sunset-coast-archers.webp",
+   "sm": "img/clubs/sunset-coast-archers-sm.webp",
+   "source_url": "https://static.wixstatic.com/media/d7df2b_695a72e91084469cb3ecb87336c4b354.png",
+   "source_page": "https://www.sunsetcoastarchers.com/",
+   "source_type": "club's own website (header logo image)",
+   "kind": "club",
+   "retrieved": "2026-12-26"
   }
  }
 }

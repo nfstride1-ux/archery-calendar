@@ -1,5 +1,22 @@
 /* What's new: plain-English release notes for Archery Calendars, newest first. Every item comes from a real commit (hashes listed). */
 window.CAL_WHATSNEW = [
+  {d: '2026-12-25', label: 'Fri 25 Dec 2026', items: [
+    ['Merry Christmas and January 2027 events', 'A new newsletter is on the home page and the Newsletter page: Merry Christmas and Major January 2027 Archery Events. Latest news shows this story on the Australian home and on every other country home. Older issues stay on the Newsletter page.', ['this release']]]},
+  {d: '2026-12-19', label: 'Sat 19 Dec 2026', items: [
+    ['Archery Australia 2027 National Squads', 'A new newsletter is on the Newsletter page: Archery Australia names its 2027 National Squads, including a new Paralympic Development Squad. On the Australian home, Latest news shows this story beside the Commonwealth Games story. Other country homes still show only their Commonwealth Games card.', ['this release']],
+    ['Country home pages show their own Commonwealth Games story', 'On a country home page, Latest news now opens that country\'s edition of the 2030 Commonwealth Games story when Delhi 2010 had a team from that country. Australia stays on the default story. Great Britain opens the England edition. Countries with no Delhi 2010 edition, such as the United States, still see the default story.', ['this release']],
+    ['Archery confirmed for Amdavad 2030', 'A new newsletter is on the home page and the Newsletter page: archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032. Each of the 24 Delhi 2010 countries has its own edition with that country\'s ranking round scores. Brisbane 1982 and Delhi 2010 archery are on the calendar as historical events.', ['this release']]]},
+  {d: '2026-12-15', label: 'Tue 15 Dec 2026', items: [
+    ['Hangzhou Asia Cup: two compound golds for Australia', 'A new newsletter is on the home page and the Newsletter page: Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup. The Latest news card on the home page is this story.', ['this release']]]},
+  {d: '2026-12-13', label: 'Sun 13 Dec 2026', items: [
+    ['Traditional Archery Australia page and 2027 shoots', "Traditional Archery Australia (TAA) now has its own page, with a short description, its website and Facebook, and the 28 clubs that belong to it. Eight confirmed 2027 shoots are added: the Robin Hood Tournament, YDAC Interclub, SWB Interclub, Sunraysia Muster, Phoenix Trad Shoot, Sticks, Strings & Pointy Things, the Gladstone Classic and the TAA National Muster on 25–26 September at Carwarp, Victoria.", ['this release']]]},
+  {d: '2026-12-13', label: 'Sun 13 Dec 2026', items: [
+    ['Mountain Archers Xmas Fun Shoot added', "Mountain Archers' Xmas fun shoot on Sunday 20 December 2026 in Mount Victoria, NSW, is now on the calendar. Practice starts at 7:30 am. No entry details yet, so check with the club.", ['this release']]]},
+  {d: '2026-12-09', label: 'Wed 9 Dec 2026', items: [
+    ['Latest news shows the newest stories', 'The Latest news cards on the home page now show only the newest batch: the Rio Indoor 250 results, then Oliver Hicks and the indoor barebow world record. Older stories are still on the Newsletter page.', ['this release']],
+    ['Two new newsletters', 'The Newsletter page and Latest news now include the Rio Indoor 250 results and Oliver Hicks breaking the indoor barebow world record with 578. Each is dated 9 December 2026.', ['this release']],
+    ['QRE flyer for Sunday 13 December', "The QRE Target at Archery Park Whiteman on Sunday 13 December now shows Archery WA's flyer. It says to arrive by 6:30 am, as everyone helps with setup and late arrivals cannot shoot. It's open to all age divisions, youth to 70+. Register and pay on Assemble Sports, then register on Archers Diary. It's also the first of 3 Youth RGB qualifying shoots.", ['this release']],
+    ['Archery WA 2027 event dates', "Added Archery WA's 2027 WA event dates: 15 new shoots, from the AWA State Field Championships on 10–11 April to the KGSA Junior Tournament on 5 December. Details for each shoot will be added when flyers come out.", ['this release']]]},
   {d: '2026-12-01', label: 'Tue 1 Dec 2026', items: [
     ['Three new newsletters', 'The Newsletter page and Latest news now include the Rio Indoor 250 preview, the Dubai Para Series preview, and the GT Open results from Strassen. Each is dated 1 December 2026.', ['this release']]]},
   {d: '2026-11-28', label: 'Sat 28 Nov 2026', items: [
