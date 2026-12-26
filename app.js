@@ -1560,7 +1560,7 @@ function rankingNote(x){
 function lkScoresBox(x){
   if (!x || !x.results_url) return '';
   const nightSpecific = x.night >= 1 && x.night <= 6;
-  const home = x.source_url || 'https://scoretool.archerycalendars.com/#lk-home';
+  const home = x.source_url || 'https://nfstride1-ux.github.io/scoretool-demo/#lk-home';
   const label = nightSpecific ? ('ScoreTool results · Night ' + x.night) : 'ScoreTool league page';
   const note = x.results_note || (nightSpecific
     ? 'Opens this night’s scores and the best-4 standings. Anyone can view the registered list, scoresheets, ladder and pot. Scoring is only for registered archers in ScoreTool.'
