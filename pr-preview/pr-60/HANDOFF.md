@@ -4,19 +4,153 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
-## 2026-12-06 11:45 AWST — Grok Bot
+## 2026-12-25 08:05 AWST — [Grok Bot]
 
-- **Who:** Grok Bot (for Nathe, JAC-57). Nathe t1410u yes: add the 2026 Hoosier 690 Sunday lineup to the shoot page.
-- **Done:** Pull request only, not merged. Sunday 6 Dec 2026 line times and bales are on the existing Line times panel (Sunday tab), in the same layout as Saturday.
-  - Source: Ianseo lists by event (ENE.php) and by target (ENS.php), fetched 6 Dec 2026. 387 archers. Sessions confirmed as 8:00 AM, 10:00 AM and 1:00 PM Indiana time (EST). 10 archers have a line time on the by-event list but no bale on the by-target list; they are included without a bale.
-  - Each session shows Indiana time and Perth time (UTC+8). 8:00 AM = 9:00 PM Perth, 10:00 AM = 11:00 PM Perth, 1:00 PM = 2:00 AM Monday Perth time. The same Indiana + Perth summary is also shown on Saturday.
-  - Links to both Ianseo pages sit above the list. The full list is behind the existing “Show all … archers” details, which starts closed. Search still works. Saturday’s 386 names and times are unchanged. Friday stays empty.
-  - Cache `archcal-sunline1206`, `line-times.js?v=sunline1206`. The styles token is unchanged, so generated pages were not rebuilt; new session-box CSS is in styles.css and the service-worker cache bump refreshes it.
-- **Half done:** Not live until Nathe says so. While it is still Saturday in Indiana, the panel opens on the Saturday tab — use the Sunday tab to see the new lineup.
-- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
-- **Decisions:** Used the existing Line times days/tabs rather than a second section, so Saturday and Sunday match. Names, classes and bales are as published on Ianseo (First Last, same field pattern as Saturday). No organiser phone or email. Under-16 names are listed as published, not flagged or hidden.
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Newsletter Nathe approved for Christmas morning, Friday 25 December 2026. `/newsletter/merry-christmas-january-2027-major-events/`. Title and body are the approved copy. No photo. Newest issue on the Newsletter list; older issues stay listed. `NEWS` has this story first, `current: true`, `plain: true`, `global: true`. The 19 December squads and Commonwealth Games stories stay in `NEWS` without `current`, so Latest news is this Christmas card only. `newsItems()` now includes a `global` story on every country home, because `where: ['AUS']` alone would have hidden it from visitors outside Australia. Sitemap, llms.txt, and the generator lines in `scripts/build_seo.py` are updated. Cache `archcal-xmas1225`. `app.js` and `whatsnew.js` `?v=xmas1225`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check the live article, the Newsletter list, and Latest news on the Australian home and a country home such as the United States.
+- **Decisions:** No image, matching the Hicks and squads text-only newsletters. The approved body is used as written, including the two event lists. No extra greeting, sources, or invented photo.
 
 — [Grok Bot]
+
+## 2026-12-22 09:46 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Tuesday world events sweep. Pull request only, not merged (preview). Added three United States events to `data/intl.json`, checked 22 Dec 2026 against the organisers' pages. Nothing goes live without Nathe's OK.
+  - `nfaa-3d-challenge-2027` — NFAA 3D Challenge 2027, 8–10 Jan 2027, Indiana Convention Center, Indianapolis IN. National event / 3D challenge (not a world-level event). Separate from Rushmore Rumble 2027, which was not changed. Source: https://nfaausa.com/events/national-tournaments/nfaa-3d-challenge-2027
+  - `s3da-eastern-indoor-nationals-2027` — 2027 S3DA Eastern Indoor National Championship, 18–21 Feb 2027, Owensboro Convention Center, Owensboro, Kentucky. National indoor. Source: https://s3da.sport80.com/pub/e_locator/events/view/39734
+  - `s3da-western-indoor-nationals-2027` — 2027 S3DA Western Indoor National Championship, 5–7 Mar 2027, Easton Salt Lake City Archery Center, Salt Lake City, Utah. National indoor. Source: https://s3da.sport80.com/pub/e_locator/events/view/39735
+- **Not added:** 2027 Westman ASA 3D Winter Classic (already open PR #73), S3DA Indoor Open, S3DA Vegas Open, Canadian Regional Indoor Championships, and anything in Australia.
+- **Half done:** Not live. The pull request is preview only until Nathe says to merge.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+- **Decisions:** USA counts in `data/intl.json` and `data/intl_countries.json` went up by 3, the same way earlier curated events were counted. Map pins for Owensboro and the Easton Salt Lake center reuse coordinates already stored for those venues. The Indiana Convention Center pin was already on file for Rushmore Rumble's venue string, so no new pin was added there. No fees, times, or venues were added beyond the organisers' pages. No organiser email or phone. No test file was edited. Cache `archcal-world1222`.
+
+— [Grok Bot]
+
+## 2026-12-19 15:25 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Published the 19 December 2026 newsletter on Archery Australia’s 2027 National Squads. Page `/newsletter/archery-australia-2027-national-squads/`. No photo. The 50 athlete names are as in the approved copy, checked against Archery Australia’s 16 December announcement. `NEWS` has this story `current: true`, `plain: true`, `where: ['AUS']`. The Commonwealth Games story stays `current: true`, so the Australian home shows both cards. On a computer the two cards sit side by side; other country homes still show one Commonwealth Games card. On a phone both Australian stories stay in the Latest news drop-down. Newsletter list, sitemap, llms.txt, and the generator lines in `scripts/build_seo.py` are updated. Cache `archcal-squads1219`. `app.js`, `whatsnew.js` and `styles.css` `?v=squads1219`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check the live article, the Australian home at desktop and phone widths, and that India still shows only its Commonwealth Games card.
+- **Decisions:** No image, matching the Hicks text-only newsletter. The new story is listed first because `NEWS` is newest first. Country homes are unchanged because the squads story is Australia only.
+
+— [Grok Bot]
+
+## 2026-12-19 14:10 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Follow-up: each country home page now shows its own Latest news card for the 2030 Commonwealth Games story. India, Canada, Malaysia, New Zealand, South Africa and Singapore open `/newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/<country-slug>/` with that country's headline. Australia and the root home stay on the default Australia story. Great Britain opens the England edition, because the site has one Great Britain home and Delhi 2010 listed the UK nations separately. Countries with no Delhi 2010 edition, including the United States and Ireland, fall back to the default story. The News tab uses the same mapping. Cache `archcal-cwghome1219`. `app.js` and `whatsnew.js` `?v=cwghome1219`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check India, Canada, New Zealand, Great Britain and USA home cards on the live site.
+- **Decisions:** Static `/countries/` pages have no Latest news card, so they were left unchanged. Scotland, Wales, Northern Ireland, Isle of Man and Jersey have editions but no separate country home on this site.
+
+— [Grok Bot]
+
+## 2026-12-19 08:20 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Published the 19 December 2026 newsletter on archery returning to the 2030 Commonwealth Games in Amdavad and being recommended for Brisbane 2032. Main page `/newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/` is the Australia edition. The other 23 Delhi 2010 countries have static editions under that path, plus `/australia/` which canonicalises to the main URL. Each edition leads with that country's official Delhi 2010 FITA 70m ranking round scores from `data/delhi-2010-ranking-scores.md`. Photos: Taylor Worth at full draw, London 2012 (Andy Rogers, CC BY-SA 2.0) and Narendra Modi Stadium in Amdavad, 2023 (A Cricket Premi, CC BY-SA 4.0), captioned as the host-city stadium because the 2030 archery venue is not named. Home Latest news is this story only. Asia Cup stays on the Newsletter list. Historical calendar events: Brisbane 1982 and Delhi 2010, with a Historical filter and `#/historical`. The news story is linked from those event pages through `data/news-events.json`. Amdavad 2030 and Brisbane 2032 were not added as dated events because archery dates are not published. Cache `archcal-cwg1219`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check the live story, country editions, historical event pages, and that Asia Cup still returns 200.
+- **Decisions:** Ranking names are shown given-name first from the official surname-first sheets. No score, archer, date or medal was added beyond the verified draft and ranking file. 2030/2032 calendar rows were not invented.
+
+— [Grok Bot]
+
+## 2026-12-15 16:27 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Newsletter Nathe approved on 15 December 2026. `/newsletter/australia-asia-cup-hangzhou-compound-gold-2026/`. Photo is the Wikimedia file of Huanglong Sports Center Stadium (Damingsama, CC BY-SA 4.0), resized to 1600×1200 and saved as `img/newsletter-asia-cup-hangzhou-huanglong-stadium-2025.jpg`, with a 400px credit thumbnail. Caption and credit are unchanged. It is on the Photo credits page. It is the only `current: true` item in `NEWS`, so it is the only home Latest news card. Rio results and Hicks stay in `NEWS` without `current`. They stay on the Newsletter list, with this story at the top, dated Tue 15 Dec 2026. The 22 November Asia Cup article is unchanged. Sitemap, llms.txt, and the generator lines in `scripts/build_seo.py` are updated. Cache `archcal-news1215`. `app.js` and `whatsnew.js` `?v=news1215`. Article wording is unchanged. Nothing was posted to Facebook. `privatecal.js` stays out.
+- **Half done:** It goes live when this pull request is merged.
+- **Next:** Merge after `smoke` is green, then check the live article, the image, the home card, and that Rio and Hicks still return 200.
+- **Decisions:** `scripts/build_news_cols.py` only rebuilds the two desktop side-column stories (JVD Open and the 22 November Asia Cup). Those pages were not edited, and the home no longer places those columns, so it was not run. The News tab reads `NEWS`, which still lists every issue.
+
+— [Grok Bot]
+
+## 2026-12-13 12:55 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request only, not merged (preview). Traditional Archery Australia (TAA) already had an organiser page (`/organisers/taa/`, built by `scripts/build_seo.py`), so it was improved in the same layout rather than replaced: `data/organisations.json` `taa` now has a plain description (national volunteer association, not a governing body), Facebook link, and the 28 affiliated clubs by state (QLD 9, NSW 5, VIC 3, TAS 4, WA 7, from the TAA clubs page). `build_seo.py` shows them on the page only for organisations that have those fields (the clubs list is a closed `<details>`); the ABA, Archery WA and Archery Australia pages are unchanged apart from the cache tag. Added 8 confirmed public 2027 TAA events to `data/events.json` (org_id `taa`, discipline Traditional, last_checked 2026-12-13, source = the club's 2027 calendar on the TAA club shoot calendars page): Robin Hood Tournament (Loxley, Burnie TAS, 6 Mar), YDAC Interclub (Talbot WA, 10–11 Apr), SWB Interclub (Boyanup WA, 24–25 Apr), Sunraysia Muster (White Rose, Carwarp VIC, 15–16 May), Phoenix Trad Shoot (Gympie, Imbil QLD, 28–30 May), Sticks, Strings & Pointy Things (Gladstone, Awoonga Dam QLD, 12–14 Jun), Gladstone Classic (7–8 Aug), TAA National Muster (White Rose, Carwarp VIC, 25–26 Sep). Pages, sitemap and llms.txt rebuilt with `scripts/build_seo.py`. A Traditional Archery Australia chip was added to the app's Australia home next to ABA and Archery WA. What's new entry added. Cache `archcal-taa1213`.
+- **Not added, on purpose:** Golden Triangle Trad Shoot (White Rose, Jul/Aug 2027). The club's 2027 calendar prints the name on the August heading row, not against a date, so the date would be a guess. Invite-only (Tully Valhalla and Invitational, Gympie Hornmaster Quad), members-only, TBA and question-mark events, and the ATAF events, were also left out. No duplicates found: the only existing York and Southwest-area entries are different events.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK. If he wants Golden Triangle, ask White Rose (Roadie) for the exact dates first.
+- **Decisions:** Locations carry club and town only, no street address, no phone numbers or emails. HANDOFF entries in this file are newest first, so this entry is at the top.
+
+— [Grok Bot]
+
+## 2026-12-13 12:35 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request. Added Mountain Archers' Xmas fun shoot, Sun 20 Dec 2026, NSW (Mount Victoria), practice from 7:30 AM, as `ad-mountain-archers-xmas-fun-2026-12-20` in `data/events.json`. Nathe approved adding it on 13 Dec 2026. Date and time come from the Archer's Diary NSW CalendarFeed (id 94074). Venue is the club ground listed on mountainarchers.com (Browntown Oval, 152 Great Western Hwy, Mount Victoria NSW 2786). No register link: the club's site has no entry details, so the listing says "No entry details yet". The Bega Valley Christmas Fun Shoot (`taa-2026-bega-christmas`) was not touched (Nathe skipped that fix). What's new entry added; cache stamp `mountain1213`; pages rebuilt.
+- **Next:** Merge after `smoke` is green (Nathe approved this change), then check the live site.
+
+— [Grok Bot]
+
+## 2026-12-11 10:10 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request only, not merged yet. Added the TAAF Winter Games Archery Tournament flyer (South Texas Archery JOAD Facebook photo, supplied 11 Dec 2026) to `taaf-winter-games-archery-2027`: `flyers/taaf-winter-games-archery-2027.jpg` and `-sm.jpg` (640×700), with the usual `flyer_*` fields (`flyer_year` 2027, current, source South Texas Archery JOAD Facebook post). Merged latest `main` first. Pages rebuilt; cache `archcal-taaf1211f`. Location stays "Victoria TX" (Nathe: "Yes not Australia").
+- **Next:** Nathe said "Go live" for this pull request with the flyer. Merge after CI is green, then check the live event page and app page.
+
+— [Grok Bot]
+
+## 2026-12-11 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Pull request only, not merged (preview). Added the TAAF Winter Games Archery Tournament (2027 TAAF Winter Games of Texas), Sat 23 Jan 2027, Victoria TX, USA, to `data/intl.json` (`taaf-winter-games-archery-2027`), stored like the other US indoor events (country USA, `us_state` TX, Indoor, `tz` America/Chicago, `dates_confirmed` true, `last_checked` 2026-12-11). Shooting lines 9:00 AM or 1:00 PM Texas time; Vegas 5-spot or 40 cm single-spot; hosted by South Texas Archery JOAD with the City of Victoria and TAAF. No venue was given, so the location is the city only, written "Victoria TX" because the page builder drops a bare "Victoria" (it matches the Australian state name). Date and details come from a Facebook post by South Texas Archery JOAD shared in the Archery All Events group; `source_url` is https://taaf.com/winter-games/. No duplicate found (searched TAAF, South Texas, JOAD, Victoria TX). USA counts in `intl.json` and `intl_countries.json` +1. Pages rebuilt; cache `archcal-taaf1211`.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+
+— [Grok Bot]
+
+## 2026-12-09 19:16 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Home Latest news cards now show only the current batch. Right now that is the two 9 December articles, Rio Indoor 250 results then Oliver Hicks. Older issues stay in the `NEWS` list, on the Newsletter page, and on the News tab. `current: true` marks the batch; the comment above `NEWS` in `app.js` says each new batch replaces the previous one. Cache `archcal-newscards1209`. `app.js` and `whatsnew.js` `?v=newscards1209`. No article page was deleted. `privatecal.js` stays out.
+- **Half done:** It goes live when this pull request is merged. Nathe approved this on 9 December 2026.
+- **Next:** Merge after `smoke` is green, then check the Australian home shows only those two cards.
+- **Decisions:** The cards are filtered in `newsCard()`, which is what the Australian home and the other country homes use, including the phone drop-down. The old side columns (JVD Open and Asia Cup) are no longer placed on the home pages, and the cards stay visible on a wide screen, so the home shows the current batch and not the older stories.
+
+— [Grok Bot]
+
+## 2026-12-09 18:41 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Two newsletters Nathe approved for publishing on 9 December 2026. Rio Indoor 250 results (`/newsletter/rio-indoor-250-2026-results/`) and Oliver Hicks’s indoor barebow world record (`/newsletter/oliver-hicks-barebow-indoor-world-record-2026/`). They are at the top of the Newsletter list and on the Australian home Latest news, Rio results first, then Hicks, both dated Wed 9 Dec 2026. The Rio page reuses the Arena Carioca 3 file photo already on the 1 December preview (`/img/newsletter-rio-indoor-250-arena-carioca-3-2016.jpg`, 1600×900). Caption and credit are unchanged. Hicks has no figure and no og:image, and its Newsletter list and News tab cards have no thumbnail. Sitemap, llms.txt, and the llms.txt lines in `scripts/build_seo.py` are updated. What’s new has a 9 December line, kept alongside the Archery WA 2027 and QRE flyer notes from the same day. Cache `archcal-news1209`. `app.js` and `whatsnew.js` `?v=news1209`. Article wording is unchanged. Lingkana data was not touched. `privatecal.js` stays out. Brought the branch up to date with main so the pull request can merge.
+- **Half done:** It goes live when this pull request is merged. Nathe approved publishing these two.
+- **Next:** Merge after `smoke` is green, then check both live URLs return 200 with the right titles.
+- **Decisions:** The Rio image path is the file already in the repo, not a new upload and not the draft `photos/rio/` path. The draft’s 1200×675 size was the local file; the published file is 1600×900, the same as the 1 December preview. Hicks stays without an og:image because Nathe said no picture and the page does not need one. The shared Galston Gorge thumbnail stays on the other Newsletter list rows, including the Rio results row. Hicks is the text-only row. Latest news cards were already text-only. Both cards are on the Australian home only. The desktop side columns stay on the JVD Open and the Asia Cup.
+
+— [Grok Bot]
+
+## 2026-12-09 18:40 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Added the 16 new Archery WA 2027 events from Archery WA's 2027 Event Calendar (emailed 9 Dec 2026) to `data/events.json`, after Nathe approved publishing all 16. Fletchling's Shoot and Old Coot Shoot are listed as Club/State, as he asked. The Open Field Championships and the 5 events already listed were not touched. Pages rebuilt with `scripts/build_seo.py`; What's new entry added.
+- **Half done:** Nothing.
+- **Next:** Fill in details (times, fees, entry links) as Archery WA releases flyers; Baldivis Breakfast Field still needs a date.
+- **Decisions:** Names, dates and venues are as printed by Archery WA; no times, fees or links invented.
+
+— [Grok Bot]
+
+## 2026-12-07 10:28 AWST — [Claude]
+
+- **Who:** Claude, for Nathe.
+- **Done:** Pull request only, not merged. Added Peel Archers' Level One Field Archery Instructors Course (ABA), registration & re-registration, Sat 19 Dec 2026, 9:30am-4:30pm, to `data/events.json` (`peel-level1-coaching-registration-2026-12-19`), category `coaching` (confirmed against `app.js` `CATS.coaching` / `catOf()` that this is the exact key the "Coaching & judging" filter reads). Source is the club's registration form PDF Nathe supplied (open to current instructors needing re-registration and aspiring Level One instructors; 18+, club-executive recommendation, 12 months ABA membership for new coaches; entries close Mon 14 Dec 2026 via secretary@peelarchers.org). Flyer form rendered to image and saved as `flyers/peel-level1-coaching-registration-2026.jpg` + `-sm.jpg`. Pages rebuilt with `scripts/build_seo.py`. Uses the existing `peel-archers` club record. Rebased onto main after PR #61 (Gosnells Christmas Family Fun Shoot) merged, to avoid the generated-file conflicts that caused.
+- **Half done:** Not live until Nathe says so.
+- **Next:** Nathe reviews the pull request / preview. Merge only on his explicit OK.
+- **Decisions:** `secretary@peelarchers.org` is the club's own published contact (from the form), not a personal address, so it's fine under the privacy rule. No fee was listed on the form, so `fee` stays null.
+
+— [Claude]
+
+## 2026-12-07 10:04 AWST — [Claude]
+
+- **Who:** Claude, for Nathe.
+- **Done:** Pull request only, not merged. Added Gosnells Archers' Christmas Family Fun Shoot (Sat 19 Dec 2026, 10:30 am) to `data/events.json` (`gosnells-christmas-family-fun-shoot-2026`), category `club`, `members_only: true`. Source is the club poster Nathe supplied (bring a share plate; club provides sausage sizzle lunch; festive games and archery). Flyer image saved as `flyers/gosnells-2026-christmas-family-fun-shoot.jpg` + `-sm.jpg` (converted from the supplied poster). Pages rebuilt with `scripts/build_seo.py` (new page at `events/gosnells-christmas-family-fun-shoot-2026/`, sitemap updated). No existing event, club record, or other data touched. De-duped against existing Gosnells Archers events first — nothing else on 19 Dec 2026 for this club.
+- **Half done:** Not live until Nathe says so.
+- **Next:** Nathe reviews the pull request / preview. Merge only on his explicit OK.
+- **Decisions:** Used the existing `gosnells-archers` club record (address, website) rather than inventing a new one. No registration link given on the poster, so `registration_url` stays null and the event reads as a club/family day, not a competition entry.
+
+— [Claude]
 
 ## 2026-12-05 08:29 AWST — Grok Bot
 
@@ -261,3 +395,14 @@ The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait i
 - **Decisions:** Pages stays on `main` `/`, because the daily refresh publishes by pushing to `main`. A separate `gh-pages` branch would not be served, and switching the source would risk the live site. The preview is a folder on `main` instead, and only after the smoke test passes, so a failing pull request is not copied onto the public site. The smoke test reads the committed site and does not run `tools/build_public.py`. Only `smoke` should become a required check. `preview` must not be required, because it does not run on every push.
 
 — Cursor
+
+## 25 Dec 2026 – Home page redesign (Draft PR, branch `home-redesign`, on top of `ux-stages-1-2`)
+
+- Rebuilt `vHome()` (Australia) and `vCountryHome()` (other countries) in the deep navy / royal & neon blue poster theme (#081938 / #0c234d / #07152e, accents #52b8ff / #60bdff, no purple). Gold only on the primary Find events button.
+- Hero: navy gradient with headline, short lead, gold **Find events** → `#/browse`, **Near me** → `#/near`, **My events** → `#/calendar`, plus the existing search box.
+- New **⭐ Your upcoming events** card: saved Australian and international events with countdowns and entry status, reminders underneath, link to My events; compact ☆ prompt when nothing is saved.
+- **Archery Calendar News** kept on Home in a navy card and shown as cards on phones too (the closed news drop-down stays hidden there).
+- Removed the duplicate quick-links panel and bottom "Open Find events" button. Kept This weekend & coming up, Your clubs, About, app video and Send us your flyer, restyled navy.
+- Cache bumped to `?v=ux1225e`.
+
+— [Jarvis]
