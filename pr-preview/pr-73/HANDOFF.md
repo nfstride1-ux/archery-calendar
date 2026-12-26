@@ -4,15 +4,39 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
-## 2026-12-19 14:25 AWST — [Grok Bot]
+## 2026-12-25 08:05 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
-- **Done:** Pull request only, not merged (preview). Added the 2027 Westman ASA 3D Winter Classic, Fri 8 to Sun 10 Jan 2027, Keystone Centre, 1175 18th St., Brandon, MB, Canada, to `data/intl.json` (`westman-asa-3d-winter-classic-2027`), stored like the other Canada events (country CAN, `tz` America/Winnipeg, `dates_confirmed` true, `last_checked` 2026-12-19). Nathe shared the Westman Archery Facebook post of 16 Dec 2026. Details come from Archery Manitoba's event page: Friday walk-in fun rounds (IBO and ASA Frozen 140), two scored ASA rounds on Saturday plus the team event, final ASA round, Eagle Eye novelty finals and awards on Sunday; individual $80 early bird (early bird ended 30 Nov), team event $20; final registration cutoff 31 December 2026; registration is the organiser's Google Form. The flyer is the event graphic on the Archery Manitoba page, saved as `flyers/westman-asa-3d-winter-classic-2027.jpg` and `-sm.jpg`. Map pin for the Keystone Centre added to `data/club_coords.json` (OpenStreetMap way 95323951). Canada counts in `intl.json` and `intl_countries.json` +1. Pages rebuilt; cache `archcal-westman1219`. `app.js` and `whatsnew.js` `?v=westman1219`. No What's new entry. `privatecal.js` stays out.
-- **Half done:** Waiting for Nathe's go before merge.
-- **Next:** Nathe checks the preview and says go if he wants it live.
-- **Decisions:** The price after early bird is not published, so the fee line says the $80 is the early bird price.
+- **Done:** Newsletter Nathe approved for Christmas morning, Friday 25 December 2026. `/newsletter/merry-christmas-january-2027-major-events/`. Title and body are the approved copy. No photo. Newest issue on the Newsletter list; older issues stay listed. `NEWS` has this story first, `current: true`, `plain: true`, `global: true`. The 19 December squads and Commonwealth Games stories stay in `NEWS` without `current`, so Latest news is this Christmas card only. `newsItems()` now includes a `global` story on every country home, because `where: ['AUS']` alone would have hidden it from visitors outside Australia. Sitemap, llms.txt, and the generator lines in `scripts/build_seo.py` are updated. Cache `archcal-xmas1225`. `app.js` and `whatsnew.js` `?v=xmas1225`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check the live article, the Newsletter list, and Latest news on the Australian home and a country home such as the United States.
+- **Decisions:** No image, matching the Hicks and squads text-only newsletters. The approved body is used as written, including the two event lists. No extra greeting, sources, or invented photo.
 
-— Grok Bot
+— [Grok Bot]
+
+## 2026-12-22 09:46 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Tuesday world events sweep. Pull request only, not merged (preview). Added three United States events to `data/intl.json`, checked 22 Dec 2026 against the organisers' pages. Nothing goes live without Nathe's OK.
+  - `nfaa-3d-challenge-2027` — NFAA 3D Challenge 2027, 8–10 Jan 2027, Indiana Convention Center, Indianapolis IN. National event / 3D challenge (not a world-level event). Separate from Rushmore Rumble 2027, which was not changed. Source: https://nfaausa.com/events/national-tournaments/nfaa-3d-challenge-2027
+  - `s3da-eastern-indoor-nationals-2027` — 2027 S3DA Eastern Indoor National Championship, 18–21 Feb 2027, Owensboro Convention Center, Owensboro, Kentucky. National indoor. Source: https://s3da.sport80.com/pub/e_locator/events/view/39734
+  - `s3da-western-indoor-nationals-2027` — 2027 S3DA Western Indoor National Championship, 5–7 Mar 2027, Easton Salt Lake City Archery Center, Salt Lake City, Utah. National indoor. Source: https://s3da.sport80.com/pub/e_locator/events/view/39735
+- **Not added:** 2027 Westman ASA 3D Winter Classic (already open PR #73), S3DA Indoor Open, S3DA Vegas Open, Canadian Regional Indoor Championships, and anything in Australia.
+- **Half done:** Not live. The pull request is preview only until Nathe says to merge.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+- **Decisions:** USA counts in `data/intl.json` and `data/intl_countries.json` went up by 3, the same way earlier curated events were counted. Map pins for Owensboro and the Easton Salt Lake center reuse coordinates already stored for those venues. The Indiana Convention Center pin was already on file for Rushmore Rumble's venue string, so no new pin was added there. No fees, times, or venues were added beyond the organisers' pages. No organiser email or phone. No test file was edited. Cache `archcal-world1222`.
+
+— [Grok Bot]
+
+## 2026-12-19 15:25 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Published the 19 December 2026 newsletter on Archery Australia’s 2027 National Squads. Page `/newsletter/archery-australia-2027-national-squads/`. No photo. The 50 athlete names are as in the approved copy, checked against Archery Australia’s 16 December announcement. `NEWS` has this story `current: true`, `plain: true`, `where: ['AUS']`. The Commonwealth Games story stays `current: true`, so the Australian home shows both cards. On a computer the two cards sit side by side; other country homes still show one Commonwealth Games card. On a phone both Australian stories stay in the Latest news drop-down. Newsletter list, sitemap, llms.txt, and the generator lines in `scripts/build_seo.py` are updated. Cache `archcal-squads1219`. `app.js`, `whatsnew.js` and `styles.css` `?v=squads1219`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check the live article, the Australian home at desktop and phone widths, and that India still shows only its Commonwealth Games card.
+- **Decisions:** No image, matching the Hicks text-only newsletter. The new story is listed first because `NEWS` is newest first. Country homes are unchanged because the squads story is Australia only.
+
+— [Grok Bot]
 
 ## 2026-12-19 14:10 AWST — [Grok Bot]
 
@@ -371,3 +395,14 @@ The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait i
 - **Decisions:** Pages stays on `main` `/`, because the daily refresh publishes by pushing to `main`. A separate `gh-pages` branch would not be served, and switching the source would risk the live site. The preview is a folder on `main` instead, and only after the smoke test passes, so a failing pull request is not copied onto the public site. The smoke test reads the committed site and does not run `tools/build_public.py`. Only `smoke` should become a required check. `preview` must not be required, because it does not run on every push.
 
 — Cursor
+
+## 25 Dec 2026 – Home page redesign (Draft PR, branch `home-redesign`, on top of `ux-stages-1-2`)
+
+- Rebuilt `vHome()` (Australia) and `vCountryHome()` (other countries) in the deep navy / royal & neon blue poster theme (#081938 / #0c234d / #07152e, accents #52b8ff / #60bdff, no purple). Gold only on the primary Find events button.
+- Hero: navy gradient with headline, short lead, gold **Find events** → `#/browse`, **Near me** → `#/near`, **My events** → `#/calendar`, plus the existing search box.
+- New **⭐ Your upcoming events** card: saved Australian and international events with countdowns and entry status, reminders underneath, link to My events; compact ☆ prompt when nothing is saved.
+- **Archery Calendar News** kept on Home in a navy card and shown as cards on phones too (the closed news drop-down stays hidden there).
+- Removed the duplicate quick-links panel and bottom "Open Find events" button. Kept This weekend & coming up, Your clubs, About, app video and Send us your flyer, restyled navy.
+- Cache bumped to `?v=ux1225e`.
+
+— [Jarvis]

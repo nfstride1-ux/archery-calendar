@@ -1,6 +1,9 @@
 /* What's new: plain-English release notes for Archery Calendars, newest first. Every item comes from a real commit (hashes listed). */
 window.CAL_WHATSNEW = [
+  {d: '2026-12-25', label: 'Fri 25 Dec 2026', items: [
+    ['Merry Christmas and January 2027 events', 'A new newsletter is on the home page and the Newsletter page: Merry Christmas and Major January 2027 Archery Events. Latest news shows this story on the Australian home and on every other country home. Older issues stay on the Newsletter page.', ['this release']]]},
   {d: '2026-12-19', label: 'Sat 19 Dec 2026', items: [
+    ['Archery Australia 2027 National Squads', 'A new newsletter is on the Newsletter page: Archery Australia names its 2027 National Squads, including a new Paralympic Development Squad. On the Australian home, Latest news shows this story beside the Commonwealth Games story. Other country homes still show only their Commonwealth Games card.', ['this release']],
     ['Country home pages show their own Commonwealth Games story', 'On a country home page, Latest news now opens that country\'s edition of the 2030 Commonwealth Games story when Delhi 2010 had a team from that country. Australia stays on the default story. Great Britain opens the England edition. Countries with no Delhi 2010 edition, such as the United States, still see the default story.', ['this release']],
     ['Archery confirmed for Amdavad 2030', 'A new newsletter is on the home page and the Newsletter page: archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032. Each of the 24 Delhi 2010 countries has its own edition with that country\'s ranking round scores. Brisbane 1982 and Delhi 2010 archery are on the calendar as historical events.', ['this release']]]},
   {d: '2026-12-15', label: 'Tue 15 Dec 2026', items: [
