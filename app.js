@@ -1352,16 +1352,16 @@ function vBrowse(arg){
   const nMobFilters = [BF.scope !== 'all', !!BF.state, !!BF.ctry, !!BF.disc, !!BF.cat, isAU && !!BF.ost, isAU && !!BF.club, isAU && !!BF.clubId, !!BF.past, !!BF.hist, !!BF.hideClash].filter(Boolean).length;
   const fOpen = !!BF.filtersOpen;
 
-  const orgHtml = scopes.length > 1 ? `<section class="cff-row i-orgs" aria-labelledby="forgH"><h3 class="cff-l" id="forgH">Organisation</h3>
+  const orgHtml = scopes.length > 1 ? `<section class="cff-row i-orgs" aria-labelledby="forgH"><h2 class="cff-l" id="forgH">Organisation</h2>
     <div class="cff-pills" role="group" aria-label="Organisation">${scopes.map(([k, l]) => `<button type="button" class="chip cff-pill" data-scope="${esc(k)}" aria-pressed="${BF.scope === k && !BF.club}">${k === 'g:aba' ? abaLogo(32, 'chip-logo') : ''}${esc(l)}</button>`).join('')}</div></section>` : '';
 
   // Compact state pills, all visible straight away (owner 26 Dec 2026: "all options should be available straight away. Just keep it compact").
   // Australia lists every state and territory; one with no events in this view is shown greyed out so the row never jumps around.
   const stPills = isAU ? STATES.map(([c, n]) => { const o = stOpts.find(x => x[0] === c); return [c, n, o ? o[2] : 0]; }) : stOpts;
-  const stHtml = (isAU || (isUSA && stOpts.length)) ? `<section class="cff-row i-sts" aria-labelledby="fstH"><h3 class="cff-l" id="fstH">${isUSA ? 'US State' : 'State'}</h3>
+  const stHtml = (isAU || (isUSA && stOpts.length)) ? `<section class="cff-row i-sts" aria-labelledby="fstH"><h2 class="cff-l" id="fstH">${isUSA ? 'US State' : 'State'}</h2>
     <div class="cff-pills cff-states${isAU ? ' cff-au' : ''}" role="group" aria-label="${isUSA ? 'US State' : 'State'}"><button type="button" class="chip cff-pill" data-pst="" aria-pressed="${!BF.state}">All</button>${stPills.map(([c, n, k]) => `<button type="button" class="chip cff-pill cff-st" data-pst="${esc(c)}" aria-pressed="${BF.state === c}" aria-label="${esc(n)}${k ? `, ${k} event${k === 1 ? '' : 's'}` : ', no events'}" title="${esc(n)}"${!k && BF.state !== c ? ' disabled' : ''}>${esc(isAU ? c : n)}${k ? ` <small>${k}</small>` : ''}</button>`).join('')}</div>${isAU ? '<p class="cff-note">WA includes Archery WA.</p>' : ''}</section>` : '';
 
-  const worldCtryHtml = isWorld && worldCtrs.length ? `<section class="cff-row cff-ctry" aria-labelledby="fwcH"><h3 class="cff-l" id="fwcH">Country</h3><label for="fCtry" class="sr">Country</label><select id="fCtry" aria-label="Country"><option value="">All countries</option>${worldCtrs.map(c => `<option value="${esc(c)}" ${BF.ctry === c ? 'selected' : ''}>${flag(iIso(c))} ${esc(iName(c))}</option>`).join('')}</select></section>` : '';
+  const worldCtryHtml = isWorld && worldCtrs.length ? `<section class="cff-row cff-ctry" aria-labelledby="fwcH"><h2 class="cff-l" id="fwcH">Country</h2><label for="fCtry" class="sr">Country</label><select id="fCtry" aria-label="Country"><option value="">All countries</option>${worldCtrs.map(c => `<option value="${esc(c)}" ${BF.ctry === c ? 'selected' : ''}>${flag(iIso(c))} ${esc(iName(c))}</option>`).join('')}</select></section>` : '';
 
   const fc = [];
   if (BF.q) fc.push(['q', 'Search: “' + BF.q.trim() + '”']);
@@ -1392,11 +1392,11 @@ function vBrowse(arg){
     <div id="findFiltersDrawer" class="find-filters-drawer${fOpen ? ' is-open' : ''}">
       <div class="cff-card">
       ${isAU ? clubNotice() : ''}${orgHtml}${stHtml}${worldCtryHtml}
-      <section class="cff-row cff-types" aria-label="Type of event"><h3 class="cff-l">Type</h3>${typeSel(BF.cat, tc, !!(BF.disc || BF.cat))}</section>
+      <section class="cff-row cff-types" aria-label="Type of event"><h2 class="cff-l">Type</h2>${typeSel(BF.cat, tc, !!(BF.disc || BF.cat))}</section>
       ${isAU && BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}
-      <section class="cff-row cff-disc" aria-labelledby="fdiscH"><h3 class="cff-l" id="fdiscH">Discipline</h3><div class="cff-pills" role="group" aria-label="Discipline"><button type="button" class="chip cff-pill" data-fdisc="" aria-pressed="${!BF.disc}">All</button>${discs.map(d => `<button type="button" class="chip cff-pill" data-fdisc="${esc(d)}" aria-pressed="${BF.disc === d}">${esc(d === '3D' && isAU ? '3D & ABA' : d)}</button>`).join('')}</div></section>
-      ${isAU ? `<section class="cff-row cff-ost" aria-labelledby="fostH"><h3 class="cff-l" id="fostH">Status</h3><div class="cff-pills" role="group" aria-label="Organisation status"><button type="button" class="chip cff-pill" data-fost="" aria-pressed="${!BF.ost}">Any</button>${Object.entries(OST).map(([k, v]) => `<button type="button" class="chip cff-pill" data-fost="${esc(k)}" aria-pressed="${BF.ost === k}">${v[0]} ${esc(v[2])}</button>`).join('')}</div></section>` : ''}
-      <section class="cff-row find-more-filters" aria-label="More filters"><h3 class="cff-l">Show</h3><div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Finished</label>
+      <section class="cff-row cff-disc" aria-labelledby="fdiscH"><h2 class="cff-l" id="fdiscH">Discipline</h2><div class="cff-pills" role="group" aria-label="Discipline"><button type="button" class="chip cff-pill" data-fdisc="" aria-pressed="${!BF.disc}">All</button>${discs.map(d => `<button type="button" class="chip cff-pill" data-fdisc="${esc(d)}" aria-pressed="${BF.disc === d}">${esc(d === '3D' && isAU ? '3D & ABA' : d)}</button>`).join('')}</div></section>
+      ${isAU ? `<section class="cff-row cff-ost" aria-labelledby="fostH"><h2 class="cff-l" id="fostH">Status</h2><div class="cff-pills" role="group" aria-label="Organisation status"><button type="button" class="chip cff-pill" data-fost="" aria-pressed="${!BF.ost}">Any</button>${Object.entries(OST).map(([k, v]) => `<button type="button" class="chip cff-pill" data-fost="${esc(k)}" aria-pressed="${BF.ost === k}">${v[0]} ${esc(v[2])}</button>`).join('')}</div></section>` : ''}
+      <section class="cff-row find-more-filters" aria-label="More filters"><h2 class="cff-l">Show</h2><div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Finished</label>
         ${isAU ? `<label class="chk"><input type="checkbox" id="hist" ${BF.hist ? 'checked' : ''}> Historical</label>` : ''}
         ${myD.length ? `<label class="chk hide-clash"><input type="checkbox" id="hideClash" ${BF.hideClash ? 'checked' : ''}> ⚠️ Hide clashes${BF.hideClash ? '' : ` (${nClash})`}</label>` : ''}</div></section>
       </div>

@@ -194,7 +194,7 @@ dl.kv.fx dd{font-weight:500}
 /* footer */
 .site-foot{background:var(--night);color:#cbd5e1;margin-top:40px;padding:36px 0 24px}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
-.site-foot h3{color:#fff;font-size:18px;text-transform:uppercase;margin:4px 0 8px}
+.site-foot h3,.site-foot h2{color:#fff;font-size:18px;text-transform:uppercase;margin:4px 0 8px}
 .site-foot a{color:#e2e8f0;display:block;margin:4px 0;text-decoration:none}.site-foot a:hover{color:var(--gold)}
 .site-foot .logo{display:flex}
 .foot-small{font-size:13px;color:#94a3b8;margin-top:22px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
@@ -968,6 +968,8 @@ body[data-page=submit] .site-head .add-btn{outline:2px solid #fff;outline-offset
 .sp-strip .sp-open b{font-size:19px}
 @media (min-width:760px){.sp-strip-h span:last-child:not(:first-child){display:none}}   /* hide only the Swipe hint, never the label */
 @media (max-width:720px){.sp-strip{--sp-pad:14px}}
+/* Phone home "Supported by" label sits on the dark full-page photo: white text (>= 4.5:1) instead of dark navy */
+@media (max-width:720px){.sp-strip-h span:first-child{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}}
 /* rails only where the side margins are wide enough: from 1900px, the same width and edge gap as the live-stream box
    (min(380px, (100vw - 1248px) / 2), 4px outside the 1200px wrap), so both sides stay balanced and clear of the content. */
 @media (min-width:1900px){
