@@ -225,6 +225,15 @@ function clubBrandLogo(c){
   return `<span class="hm hm-ini big club-brand-ini" data-n="${i.length}" role="img" aria-label="${esc(c.name)}"><b aria-hidden="true">${esc(i)}</b></span>`;
 }
 function clubBrandPage(p, arg, h){
+  // Event detail pages (#/shoot/<id>) use the same full-page background as the hosting club's page (owner 26 Dec 2026:
+  // "sub page after clicking calendar day. id like this page to match that clubs page backround including the removal of banners.. this goes for all").
+  if (p === 'shoot') {
+    const id = decodeURIComponent(arg || ''), x = BYID[id];
+    if (!x) return {id: ''};
+    if (x._intl) { const ih = typeof iHost === 'function' ? iHost(x) : null; return {id: ih && ih.id && BRAND[ih.id] ? ih.id : ''}; }
+    const hid = hostOf(x).id;
+    return {id: (x.club_id && CLUB[x.club_id]) ? x.club_id : (hid && (CLUB[hid] || BRAND[hid] || LOGO[hid]) ? hid : '')};
+  }
   const id = p === 'club' ? decodeURIComponent(arg || '') : (p === 'calendars' && arg === 'club') ? decodeURIComponent((h.split('/')[3] || '').split('?')[0]) : '';
   return id && CLUB[id] ? CLUB[id] : null;
 }
@@ -2153,13 +2162,14 @@ function monthCal(key, list, row, o = {}){
     ${st.m !== tm ? `<p class="mc-today"><button type="button" class="linkbtn" data-mcgo="${tm}">Back to this month</button></p>` : ''}
     ${gridBlock}
     ${fx ? `<details class="find-evlist" id="findEvList"><summary>Event list (${listN} event${listN === 1 ? '' : 's'}${st.d ? ' on ' + esc(pd(st.d).toLocaleDateString(LOC(), {day:'numeric', month:'short'})) : ''})</summary>` : ''}
-    <div class="mcl-list">${dayL ? `<div class="mc-lh"><h3>${esc(dayTxt)} <small>${dayL.length} event${dayL.length === 1 ? '' : 's'}</small></h3><button type="button" class="btn alt sm" data-mcd="${st.d}">Show all of ${MONL[m - 1]}</button></div>`
+    ${fx ? '' : `<details class="mc-evlist"${dayL ? ' open' : ''}><summary class="mc-lh">${dayL ? `<h3>${esc(dayTxt)} <small>${dayL.length} event${dayL.length === 1 ? '' : 's'}</small></h3>` : `<h3>${inM.length ? `${inM.length} event${inM.length === 1 ? '' : 's'} in ${MONL[m - 1]}` : `No events in ${MONL[m - 1]}`}${inM.length && upN < inM.length ? ` <small>${inM.length - upN} finished</small>` : ''}</h3>`}</summary>`}
+    <div class="mcl-list">${dayL ? `<div class="mc-lh">${fx ? `<h3>${esc(dayTxt)} <small>${dayL.length} event${dayL.length === 1 ? '' : 's'}</small></h3>` : ''}<button type="button" class="btn alt sm" data-mcd="${st.d}">Show all of ${MONL[m - 1]}</button></div>`
       : fx ? `<div class="mc-lh"><h3>${fAll ? `${base.length} upcoming event${base.length === 1 ? '' : 's'}` : `${base.length} event${base.length === 1 ? '' : 's'} in ${mcLabel(fMon)}`}${base.length && upN < base.length ? ` <small>${base.length - upN} finished</small>` : ''}</h3>${paged.length < shown.length ? `<small class="find-showing">Showing ${paged.length} of ${shown.length}</small>` : ''}</div>`
-      : `<div class="mc-lh"><h3>${inM.length ? `${inM.length} event${inM.length === 1 ? '' : 's'} in ${MONL[m - 1]}` : `No events in ${MONL[m - 1]}`}${inM.length && upN < inM.length ? ` <small>${inM.length - upN} finished</small>` : ''}</h3></div>`}
+      : ''}
       ${paged.map(row).join('')}
       ${fMore}
       ${!inM.length ? `<p class="mc-jump">${nextM ? `<button type="button" class="btn gold" data-mcgo="${nextM}">Next events: ${mcLabel(nextM)} ›</button>` : ''}${prevM && !nextM ? `<button type="button" class="btn alt" data-mcgo="${prevM}">‹ Last events: ${mcLabel(prevM)}</button>` : ''}${!nextM && !prevM ? '<span class="note">No events match these filters.</span>' : ''}</p>`
-        : nextM ? `<p class="mc-jump"><button type="button" class="btn alt" data-mcgo="${nextM}">Next: ${mcLabel(nextM)} ›</button></p>` : ''}</div>${fx ? '</details>' : ''}</section>`;
+        : nextM ? `<p class="mc-jump"><button type="button" class="btn alt" data-mcgo="${nextM}">Next: ${mcLabel(nextM)} ›</button></p>` : ''}</div>${fx ? '</details>' : '</details>'}</section>`;
 }
 /* Open a shoot from a calendar day (hash history so one Back press returns).
    Save scroll before setting the hash: changing location.hash can jump the
@@ -4274,6 +4284,7 @@ function render(){
   document.body.classList.toggle('myevents-page', p === 'calendar' && !!PH.my_events);
   const cbp = clubBrandPage(p, arg, h0);
   document.body.classList.toggle('club-brand-page', !!cbp);
+  document.body.classList.toggle('shoot-brand', !!cbp && p === 'shoot');
   if (cbp) { const b = BRAND[cbp.id]; document.body.style.setProperty('--club-bg', `url('${(b && b.bg) || CLUB_BG_FALLBACK}')`); document.body.classList.toggle('club-brand-own', !!(b && b.bg)); }
   else { document.body.style.removeProperty('--club-bg'); document.body.classList.remove('club-brand-own'); }
   bindNotFound(); bindCards(v); bindMcal(); updateNav(); updateCardsNav();

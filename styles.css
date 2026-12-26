@@ -2333,3 +2333,29 @@ body.club-brand-page .club-cal details.mc-tba{background:rgba(255,255,255,.95);b
   .cbt-sub{font-size:14px}
   body.club-brand-page .club-cal .mcal{padding:6px}
 }
+
+/* Bottom event list under every monthly calendar (club pages, ABA, Archery Australia, Archery WA, TAA, club events, country calendars,
+   Near me …) starts collapsed (owner 26 Dec 2026: "remember to collapse all bottom events we can see them on the calendar,
+   if we want to see them again we can"). The gold heading bar is the summary; tap to open, tap again to close. */
+.mcal > details.mc-evlist{margin:10px 0 0}
+.mcal > details.mc-evlist > summary.mc-lh{cursor:pointer;list-style:none;margin-bottom:0;min-height:48px;user-select:none}
+.mcal > details.mc-evlist > summary.mc-lh::-webkit-details-marker{display:none}
+.mcal > details.mc-evlist > summary.mc-lh::after{content:'▸';margin-left:auto;font-size:20px;line-height:1;color:var(--night);transition:transform .15s ease}
+.mcal > details.mc-evlist[open] > summary.mc-lh::after{content:'▾'}
+.mcal > details.mc-evlist[open] > summary.mc-lh{margin-bottom:6px;border-radius:6px 6px 0 0}
+.mcal > details.mc-evlist > summary.mc-lh:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.mcal > details.mc-evlist > .mcl-list > .mc-lh{justify-content:flex-end;background:transparent;border-left:0;padding:4px 0}
+
+/* Event detail pages (#/shoot/…) match the hosting club's page (owner 26 Dec 2026): no solid navy banner, the club's homepage
+   (or the clean range photo) fills the whole page behind the title and cards. */
+body.club-brand-page.shoot-brand .dhero.host-hero,
+body.club-brand-page.shoot-brand .dhero.host-hero.host-hero-photo{background:none}
+body.club-brand-page.shoot-brand .dhero h1,
+body.club-brand-page.shoot-brand .dhero .sub,
+body.club-brand-page.shoot-brand .dhero .crumb{text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}
+body.club-brand-page.shoot-brand .host-fig figcaption{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+body.club-brand-page.shoot-brand .detail .panel{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.club-brand-page.shoot-brand .detail > .note,
+body.club-brand-page.shoot-brand .detail .main > p.note,
+body.club-brand-page.shoot-brand .detail .main > .note{color:#e3edfb;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+body.club-brand-page.shoot-brand .detail .main > p.note a{color:#9fd4ff}
