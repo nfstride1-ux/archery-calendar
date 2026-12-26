@@ -2324,3 +2324,58 @@ body.myevents-page .phead.myevents-head p{color:#eef5ff;margin:6px auto 0;text-s
   #findTiles.find-tiles .type-name{font-size:26px;padding:12px 14px 0}
   #findTiles.find-tiles .type-sub{font-size:14px;padding:4px 14px 14px}
 }
+/* ===== Dedicated club pages (owner 26 Dec 2026): "if its a dedicated page to this archery club we should add there home page
+   to the background and use there logo for calendars etc. not just this club but all of them" =====
+   #/calendars/club/<id> (and old #/club/<id>): the club's own homepage capture fills the page behind everything (fallback: clean range photo),
+   under a deep navy scrim so text and calendar cells stay crisp. The club's real logo heads the page. */
+body.club-brand-page{background-color:#09121e;background-image:linear-gradient(180deg,rgba(9,18,30,.62) 0%,rgba(11,29,58,.74) 45%,rgba(9,18,30,.84) 100%),var(--club-bg);background-repeat:no-repeat;background-position:center top;background-size:cover;background-attachment:fixed}
+body.club-brand-page main{background:transparent}
+.club-brand-top{display:flex;align-items:center;gap:18px;padding:26px 4px 14px;color:#fff}
+.club-brand-logo{flex:none;display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:20px;background:#fff;padding:8px;box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 3px rgba(255,198,41,.85)}
+.club-brand-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.club-brand-top .club-brand-ini{width:96px;height:96px}
+.cbt-txt{min-width:0}
+.cbt-kicker{margin:0 0 2px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#ffc629;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.club-brand-top h1{margin:0;font-size:clamp(30px,4.6vw,52px);font-weight:800;text-transform:uppercase;line-height:1.05;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6);overflow-wrap:anywhere}
+.cbt-sub{margin:6px 0 0;color:#eef5ff;font-size:16px;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+body.club-brand-page .club-cal > .note,
+body.club-brand-page .club-cal > p.note{color:#e3edfb;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+body.club-brand-page .club-cal > .note a,
+body.club-brand-page .club-cal > p.note a{color:#9fd4ff}
+body.club-brand-page .club-cal .panel{background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.club-brand-page .club-cal .mcal{background:rgba(255,255,255,.95);border-radius:16px;padding:12px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+body.club-brand-page .club-cal details.mc-tba{background:rgba(255,255,255,.95);border-radius:12px;padding:6px 12px}
+@media (max-width:720px){
+  body.club-brand-page{background-attachment:scroll}
+  .club-brand-top{gap:12px;padding:18px 2px 10px}
+  .club-brand-logo{width:76px;height:76px;border-radius:16px;padding:6px}
+  .club-brand-top .club-brand-ini{width:72px;height:72px}
+  .cbt-sub{font-size:14px}
+  body.club-brand-page .club-cal .mcal{padding:6px}
+}
+
+/* Bottom event list under every monthly calendar (club pages, ABA, Archery Australia, Archery WA, TAA, club events, country calendars,
+   Near me …) starts collapsed (owner 26 Dec 2026: "remember to collapse all bottom events we can see them on the calendar,
+   if we want to see them again we can"). The gold heading bar is the summary; tap to open, tap again to close. */
+.mcal > details.mc-evlist{margin:10px 0 0}
+.mcal > details.mc-evlist > summary.mc-lh{cursor:pointer;list-style:none;margin-bottom:0;min-height:48px;user-select:none}
+.mcal > details.mc-evlist > summary.mc-lh::-webkit-details-marker{display:none}
+.mcal > details.mc-evlist > summary.mc-lh::after{content:'▸';margin-left:auto;font-size:20px;line-height:1;color:var(--night);transition:transform .15s ease}
+.mcal > details.mc-evlist[open] > summary.mc-lh::after{content:'▾'}
+.mcal > details.mc-evlist[open] > summary.mc-lh{margin-bottom:6px;border-radius:6px 6px 0 0}
+.mcal > details.mc-evlist > summary.mc-lh:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.mcal > details.mc-evlist > .mcl-list > .mc-lh{justify-content:flex-end;background:transparent;border-left:0;padding:4px 0}
+
+/* Event detail pages (#/shoot/…) match the hosting club's page (owner 26 Dec 2026): no solid navy banner, the club's homepage
+   (or the clean range photo) fills the whole page behind the title and cards. */
+body.club-brand-page.shoot-brand .dhero.host-hero,
+body.club-brand-page.shoot-brand .dhero.host-hero.host-hero-photo{background:none}
+body.club-brand-page.shoot-brand .dhero h1,
+body.club-brand-page.shoot-brand .dhero .sub,
+body.club-brand-page.shoot-brand .dhero .crumb{text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}
+body.club-brand-page.shoot-brand .host-fig figcaption{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+body.club-brand-page.shoot-brand .detail .panel{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.club-brand-page.shoot-brand .detail > .note,
+body.club-brand-page.shoot-brand .detail .main > p.note,
+body.club-brand-page.shoot-brand .detail .main > .note{color:#e3edfb;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+body.club-brand-page.shoot-brand .detail .main > p.note a{color:#9fd4ff}
