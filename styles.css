@@ -2059,7 +2059,7 @@ body.club-page,body.youth-page,body.cometry-page,body.myevents-page{background-c
 body.club-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/club-guide.jpg')}
 body.youth-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/youth-guide.jpg')}
 body.cometry-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/come-try-guide.jpg')}
-body.myevents-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/my-events-guide.jpg')}
+body.myevents-page{background-image:linear-gradient(180deg,rgba(9,18,30,.80) 0%,rgba(13,27,42,.86) 100%),url('img/disc/my-events-bg.jpg')}
 
 .find-tiles{margin:10px 0 18px}
 button.type.find-tile{appearance:none;border:0;text-align:left;cursor:pointer;font-family:inherit;color:#fff;width:100%}
@@ -2304,6 +2304,26 @@ body.myevents-page details.past-shoots .note a{color:#7dd3fc}
 .find-filters-drawer .mc-st.has-mdrop{padding-right:10px}
 .find-filters-drawer .i-sts .m-drop-w,.find-filters-drawer .i-sts .m-drop{width:100%}
 
+/* My events: no poster card at the top; the full-page background photo shows behind the title too (owner 26 Dec 2026) */
+body.myevents-page .phead.myevents-head{background:none;text-align:center;padding:26px 0 14px}
+body.myevents-page .phead.myevents-head h1{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.6)}
+body.myevents-page .phead.myevents-head p{color:#eef5ff;margin:6px auto 0;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+
+/* Find events landing tiles: 5 across on PC (disciplines row, categories row), 3 across on medium screens, 2 across on phones (owner 26 Dec 2026) */
+#findTiles.find-tiles{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:12px}
+#findTiles.find-tiles .type-name{font-size:22px;padding:10px 12px 0;overflow-wrap:anywhere}
+#findTiles.find-tiles .type-sub{font-size:13px;padding:3px 12px 12px}
+@media (min-width:760px){
+  #findTiles.find-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  #findTiles.find-tiles .type-name{font-size:26px;padding:12px 14px 0}
+  #findTiles.find-tiles .type-sub{font-size:14px;padding:4px 14px 14px}
+}
+@media (min-width:1100px){
+  .wrap.find-landing{max-width:1380px}
+  #findTiles.find-tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+  #findTiles.find-tiles .type-name{font-size:26px;padding:12px 14px 0}
+  #findTiles.find-tiles .type-sub{font-size:14px;padding:4px 14px 14px}
+}
 /* ===== Dedicated club pages (owner 26 Dec 2026): "if its a dedicated page to this archery club we should add there home page
    to the background and use there logo for calendars etc. not just this club but all of them" =====
    #/calendars/club/<id> (and old #/club/<id>): the club's own homepage capture fills the page behind everything (fallback: clean range photo),

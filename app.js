@@ -912,7 +912,7 @@ function homeSavedUpcoming(){
     .sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : (a.start_date || '9') > (b.start_date || '9') ? 1 : 0);
 }
 function homeSavedHtml(){
-  const up = homeSavedUpcoming(), rem = reminders();
+  const up = homeSavedUpcoming();
   const row = x => {
     const ok = /^\d{4}-\d\d-\d\d$/.test(x.start_date || ''), p = ok ? pd(x.start_date) : null;
     const place = [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
@@ -924,8 +924,7 @@ function homeSavedHtml(){
   };
   const body = up.length ? `<div class="hs-list">${up.slice(0, 5).map(row).join('')}</div>${up.length > 5 ? `<p class="hs-more">${up.length - 5} more saved event${up.length - 5 === 1 ? '' : 's'} in My events.</p>` : ''}`
     : `<div class="hs-empty"><span class="hs-star" aria-hidden="true">☆</span><p>No saved events yet. Tap ☆ on any event in <a href="#/browse">Find events</a> and it will show up here with its countdown and reminders.</p></div>`;
-  const remHtml = rem.length ? `<div class="hs-rem"><h3 class="hs-sub">Reminders</h3>${rem.slice(0, 4).map(r => `<a class="hs-remrow" href="#/shoot/${esc(encodeURIComponent(r.x.id))}"><b><span aria-hidden="true">${REM_ICON[r.kind]}</span> ${esc(r.x.name)}</b><span>${esc(r.text)}</span><span class="badges">${r.kind === 'close' ? '<span class="b close">⏳ Enter now</span>' : r.kind === 'pay' ? '<span class="b ent">$ Pay now</span>' : REM_BADGE[r.st]}</span></a>`).join('')}</div>` : '';
-  return `<section class="panel home-saved" aria-labelledby="homeSavedH"><div class="hs-head"><h2 class="sec-h" id="homeSavedH"><span aria-hidden="true">⭐</span> Your upcoming events</h2><a class="hs-all" href="#/calendar">★ My events${up.length ? ` (${up.length})` : ''} →</a></div>${body}${remHtml}</section>`;
+  return `<section class="panel home-saved" aria-labelledby="homeSavedH"><div class="hs-head"><h2 class="sec-h" id="homeSavedH"><span aria-hidden="true">⭐</span> Your upcoming events</h2><a class="hs-all" href="#/calendar">★ My events${up.length ? ` (${up.length})` : ''} →</a></div>${body}</section>`;
 }
 function homeNewsHtml(code){
   const inner = newsCard(code);
@@ -1744,8 +1743,8 @@ function vShoot(id){
 function bindShoot(id){
   const bl = $('#backLink');
   if (bl && CALBACK) { bl.href = CALBACK; bl.addEventListener('click', e => { e.preventDefault(); history.back(); }); }
-  const rt = $('#resTables'); if (rt) fetch('data/results/' + id.replace(/[^A-Za-z0-9_.-]/g, '_') + '.json').then(r => r.json()).then(j => { RES[id].groups = j.groups; rt.innerHTML = resTables(RES[id], 2); if (/[?&]r=1/.test(location.hash)) { const b = $('#results'); if (b) b.scrollIntoView({block: 'start'}); } }).catch(() => { rt.innerHTML = '<p class="note">Couldn\'t load the scores – use the link below.</p>'; });
-  if (/[?&]r=1/.test(location.hash)) setTimeout(() => { const r = $('#results'); if (r) r.scrollIntoView({block: 'start'}); }, 30);
+  const rt = $('#resTables'); if (rt) fetch('data/results/' + id.replace(/[^A-Za-z0-9_.-]/g, '_') + '.json').then(r => r.json()).then(j => { RES[id].groups = j.groups; rt.innerHTML = resTables(RES[id], 2);  }).catch(() => { rt.innerHTML = '<p class="note">Couldn\'t load the scores – use the link below.</p>'; });
+  // ?r=1 (past event) no longer jumps down to Results: the page opens at the top with the title visible (owner 26 Dec 2026).
   const sb = $('#saveBtn'); if (sb) sb.onclick = () => toggleSave(id);
   bindToggles($('#view'));
   const lt = $('#lineTimes');
@@ -1844,7 +1843,7 @@ function vCalendar(){
   const done = x => endMs(x) <= Date.now(), byEnd = (a, b) => endMs(a) - endMs(b) || ((a.start_date || '') < (b.start_date || '') ? -1 : 1);
   const split = L => [L.filter(x => !done(x)), L.filter(done).sort(byEnd)];
   const up = mine.filter(x => !done(x)), past = mine.filter(done).sort(byEnd), [mUp, mPast] = split(inMonth);
-  return `${pageHead('My events', 'Your saved events, month by month.', PH.my_events ? 'my_events' : 'target')}<div class="wrap narrow"><a class="btn gold block mcc-quick" href="#/cards">🪪 My membership cards${MCD.list.length ? ` (${MCD.list.length})` : ''}</a>  <div class="calnav"><button id="pm" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button id="nm" aria-label="Next month">›</button></div>
+  return `${PH.my_events ? `<section class="phead myevents-head"><div class="wrap"><h1>My events</h1><p>Your saved events, month by month.</p></div></section>` : pageHead('My events', 'Your saved events, month by month.', 'target')}<div class="wrap narrow"><a class="btn gold block mcc-quick" href="#/cards">🪪 My membership cards${MCD.list.length ? ` (${MCD.list.length})` : ''}</a>  <div class="calnav"><button id="pm" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button id="nm" aria-label="Next month">›</button></div>
   <div class="grid">${g}</div>
   ${CD && CD.slice(0, 7) === iso(first).slice(0, 7) ? dayPanel(CD, byDay[CD] || []) : ''}
   ${clashPairsHtml()}
@@ -1855,7 +1854,8 @@ function vCalendar(){
   ${up.length ? `<button class="btn block" id="icsAll">▦ Export all to phone calendar (.ics)</button>` : `<div class="empty">Nothing saved yet. Tap ☆ on events in <a href="#/browse">Find events</a>.</div>`}</div>`;
 }
 function bindCalendar(){
-  document.querySelectorAll('.grid [data-day]').forEach(c => { c.onclick = () => { const k = c.dataset.day; const evs = [...(dayMine[k] || []), ...(followed().length ? folOnDay(k) : [])].filter((x, i, a) => a.findIndex(y => y.id === x.id) === i); if (evs.length === 1 && !(CSHOOT[k] || []).length) { openShootFromCal(evs[0].id, k < iso(today()) || isPast(evs[0])); return; } CD = CD === k ? '' : k; render(); const p = $('#dayPanel'); if (p) p.scrollIntoView({block: 'nearest', behavior: 'smooth'}); };
+  document.querySelectorAll('.grid [data-day]').forEach(c => { c.onclick = () => { const k = c.dataset.day; const evs = [...(dayMine[k] || []), ...(followed().length ? folOnDay(k) : [])].filter((x, i, a) => a.findIndex(y => y.id === x.id) === i); CD = CD === k ? '' : k;   // any day (1 event or many) opens the inline day panel; never jump to the event page (owner 26 Dec 2026)
+    render(); const p = $('#dayPanel'); if (p) p.scrollIntoView({block: 'nearest', behavior: 'smooth'}); };
     c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } }; });
   const dx = $('#dpX'); if (dx) dx.onclick = () => { CD = ''; render(); };
   const df = $('#dpFind'); if (df) df.onclick = () => { Object.assign(BF, {day: df.dataset.day, state: df.dataset.st || '', q: '', disc: '', cat: '', ost: '', club: '', clubId: '', mc: false, scope: 'all', past: false, limit: 60}); };
@@ -4230,7 +4230,8 @@ function route(){
   // Keep a pre-saved calendar scroll if the hash change already jumped to the top.
   if (last && (scrollY > 0 || IBACK[last] == null || last.startsWith('#/shoot/'))) IBACK[last] = scrollY;
   render();
-  window.scrollTo(0, last && last.startsWith('#/shoot/') && IBACK[h] != null ? IBACK[h] : 0); gcPage(); spNav(); }
+  // Event pages always open at the very top so the title is never left under the sticky header (owner 26 Dec 2026).
+  window.scrollTo(0, !h.startsWith('#/shoot/') && last && last.startsWith('#/shoot/') && IBACK[h] != null ? IBACK[h] : 0); gcPage(); spNav(); }
 function render(){
   const h0 = location.hash || '#/home', h = h0.split('?')[0], HQ = new URLSearchParams(h0.split('?')[1] || ''), [, p, arg] = h.split('/'), v = $('#view');
   if (ROUTE_ALIAS[p]) { location.replace(ROUTE_ALIAS[p] + (h0.includes('?') ? '?' + h0.split('?')[1] : '')); return; }
