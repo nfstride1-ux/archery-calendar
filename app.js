@@ -1916,7 +1916,7 @@ function vSettings(){
 <section class="settings-card settings-backup">
   <h2>Backup</h2><p class="note">${AUTH.on && AUTH.user && AUTH.sync && AUTH.sync.linked() ? 'Your events and entries are saved on this device and synced to your <a href="#/account">account</a>.' : 'Your events and entries are stored only on this device.'}${AUTH.on && !AUTH.user ? ' <a href="#/account">Sign in</a> to keep them on all your devices.' : ''}</p>
   <div class="row"><button class="btn alt" id="exp">⇩ Export backup</button><label class="btn alt" style="margin:0">⇧ Import<input type="file" id="imp" accept="application/json" hidden></label></div>
-  <p class="note">Data: ${EV.length} events from ${ORGS.length} organisations. Sources: ${AUS() ? 'World Archery calendar (Australian events),' : 'World Archery calendar,'} ABA 2026 National Calendar, Archery Australia, Archery WA, organiser sites. ${dataCheckedLabel()}</p></section>
+  <p class="note">Data: ${EV.length} events from ${ORGS.length} organisations. Sources: ${AUS() ? 'World Archery calendar (Australian events),' : 'World Archery calendar,'} ABA National Shoot Calendars, Archery Australia, Archery WA, organiser sites. ${dataCheckedLabel()}</p></section>
 </div></div>`;
 }
 function bindSettings(){
@@ -2035,12 +2035,17 @@ function downloadIcs(list, name){
 function dl(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 
 /* ---------- org calendars (rebuilt from our data) ---------- */
-const CALS = {aba:{name:'ABA', full:'Australian Bowhunters Association', src:'ABA 2026 National Calendar (12 Jun 2026)', url:'https://www.bowhunters.org.au/aba-shoot-calendar/', by:'Branch'},
+const CALS = {aba:{name:'ABA', full:'Australian Bowhunters Association', src:'ABA National Shoot Calendars 2026 and 2027', url:'https://www.bowhunters.org.au/aba-shoot-calendar/', by:'Branch'},
   aa:{name:'Archery Australia', full:'Archery Australia (national, state and club events)', src:'Archery Australia events + World Archery calendar (Australian events)', url:'https://www.archery.org.au/events/', by:'State'},
   awa:{name:'Archery WA', full:'Archery WA (state events, QREs and club events)', src:'Archery WA events', url:'https://www.archerywa.com.au/', by:'State'},
-  taa:{name:'TAA', full:'Traditional Archery Australia (musters and club events)', src:'TAA Club Events Calendar 2026 + club event calendars', url:'https://www.traditionalarcheryaustralia.org/club-shoot-calendars', by:'State'}};
+  taa:{name:'TAA', full:'Traditional Archery Australia (musters and club events)', src:'TAA Club Events Calendar 2026 + club 2027 calendars', url:'https://www.traditionalarcheryaustralia.org/club-shoot-calendars', by:'State'}};
 let CF = {org:'aba', where:'', disc:'', cat:'', club:'', mc:false, past:true};
-const calWhere = x => x.org_group === 'aba' ? (x.branch ? `${x.branch} – ${x.branch_name || ''}` : (x.state_code || '')) : (x.state_code || '');
+/* ABA branch for the branch picker. An ABA event with no branch tag used to fall back to its bare state code, which made stray
+   tiles ("WA" beside "J – WA", plus "NSW", "QLD", "VIC") that hid the branch's events. States with one branch map to it;
+   a multi-branch state with no branch stays on "All branches" only, never as its own tile. */
+const ABA_BRANCHES = {A: 'NT', B: 'QLD (North)', C: 'QLD (Central)', D: 'QLD (South)', E: 'NSW (North)', F: 'NSW (South) / ACT', G: 'VIC (East)', H: 'VIC (West)', I: 'SA', J: 'WA'};
+const abaBranchOf = x => { if (x.branch) return x.branch; const bs = Object.keys(ABA_BRANCHES).filter(b => ABA_BRANCHES[b] === x.state_code || ABA_BRANCHES[b].startsWith(x.state_code + ' ')); return bs.length === 1 ? bs[0] : ''; };
+const calWhere = x => { if (x.org_group !== 'aba') return x.state_code || ''; const b = abaBranchOf(x); return b ? `${b} – ${ABA_BRANCHES[b] || x.branch_name || ''}` : ''; };
 /* ---------- Month calendar (owner 4 Nov 2026, items 1–2): each organisation and each country page shows a real month grid
    instead of one long list. ‹ › change month; tap a day to see just that day; the month's events are listed under the grid.
    Built only from the events already loaded (data/events.json / data/intl.json): nothing invented. ---------- */
