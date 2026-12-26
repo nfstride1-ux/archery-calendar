@@ -1897,21 +1897,27 @@ function vSettings(){
   const ausHtml = `<h2>States &amp; territories</h2><p class="note">Pick the states you shoot in. Leave all unticked to see the whole of Australia. National events always show.</p>
   <div class="list-check">${STATES.map(([c, n]) => `<label><input type="checkbox" data-s="${c}" ${S.states.includes(c) ? 'checked' : ''}> <span style="flex:1">${n} (${c})</span><span class="note">${cnt(x => x.state_code === c)} events</span></label>`).join('')}</div>
   <h2>Organisations</h2><div class="list-check">${GROUPS.map(([g, n, d]) => `<label><input type="checkbox" data-g="${g}" ${S.groups.includes(g) ? 'checked' : ''}> <span style="flex:1"><b>${n}</b><br><span class="note">${d}</span></span><span class="note">${cnt(x => x.org_group === g)} events</span></label>`).join('')}</div>`;
-  return `${pageHead('Settings', 'Choose your clubs, calendars and reminders.', 'indoor')}<div class="wrap narrow">${clubSettings()}${AUS() ? ausHtml : `<h2>Countries</h2><p class="note">Shows each country's national calendar. Pick as many as you like.</p>
+  return `<section class="phead settings-head"><div class="wrap"><h1>Settings</h1><p>Choose your clubs, calendars and reminders.</p></div></section>
+<div class="wrap settings-wrap"><div class="settings-grid">
+<section class="settings-card settings-clubs">${clubSettings()}</section>
+<section class="settings-card settings-scope">${AUS() ? ausHtml : `<h2>Countries</h2><p class="note">Shows each country's national calendar. Pick as many as you like.</p>
   <input type="search" id="cq" placeholder="Find a country…" aria-label="Find a country">
   <div class="list-check" id="clist">${countries.map(([c, n]) => `<label data-n="${esc(n.toLowerCase())}"><input type="checkbox" data-c="${c}" ${S.countries.includes(c) ? 'checked' : ''}> <span style="flex:1">${esc(n)}</span><span class="note">${counts[c] ? counts[c] + (counts[c] === 1 ? ' event' : ' events') : 'no calendar yet'}</span></label>`).join('')}</div>
   <h2>Organisations &amp; series</h2>
   <div class="list-check">${bodies.map(o => `<label><input type="checkbox" data-o="${o.id}" ${S.orgs.includes(o.id) ? 'checked' : ''}> <span style="flex:1">${esc(o.name)}</span></label>`).join('')}
-    <label><input type="checkbox" id="world" ${S.world ? 'checked' : ''}> <span style="flex:1"><b>🌐 World &amp; major events</b><br><span class="note">World Cup, Worlds, Indoor World Series, Vegas, Lancaster, TAC, ASA, Masters, Olympics</span></span></label></div>`}
+    <label><input type="checkbox" id="world" ${S.world ? 'checked' : ''}> <span style="flex:1"><b>🌐 World &amp; major events</b><br><span class="note">World Cup, Worlds, Indoor World Series, Vegas, Lancaster, TAC, ASA, Masters, Olympics</span></span></label></div>`}</section>
+<section class="settings-card settings-reminders">
   <h2>Reminders</h2>
   <label for="rd">Remind me this many days before an event</label><input id="rd" value="${esc(S.remindDays.join(', '))}">
   <label for="cd">…and before entries close (if not entered)</label><input id="cd" value="${esc(S.closeDays.join(', '))}">
   <p class="note">Phone notifications: <b>${esc(perm)}</b>. On iPhone, first tap Share → “Add to Home Screen”, then open from the icon (needs iOS 16.4+).</p>
   <button class="btn block" id="notif">🔔 ${S.notify && perm === 'granted' ? 'Notifications on – send a test' : 'Turn on notifications'}</button>
-  ${S.notify ? `<button class="btn alt block" id="notifOff">🔕 Turn notifications off</button>` : ''}
+  ${S.notify ? `<button class="btn alt block" id="notifOff">🔕 Turn notifications off</button>` : ''}</section>
+<section class="settings-card settings-backup">
   <h2>Backup</h2><p class="note">${AUTH.on && AUTH.user && AUTH.sync && AUTH.sync.linked() ? 'Your events and entries are saved on this device and synced to your <a href="#/account">account</a>.' : 'Your events and entries are stored only on this device.'}${AUTH.on && !AUTH.user ? ' <a href="#/account">Sign in</a> to keep them on all your devices.' : ''}</p>
   <div class="row"><button class="btn alt" id="exp">⇩ Export backup</button><label class="btn alt" style="margin:0">⇧ Import<input type="file" id="imp" accept="application/json" hidden></label></div>
-  <p class="note">Data: ${EV.length} events from ${ORGS.length} organisations. Sources: ${AUS() ? 'World Archery calendar (Australian events),' : 'World Archery calendar,'} ABA 2026 National Calendar, Archery Australia, Archery WA, organiser sites. ${dataCheckedLabel()}</p></div>`;
+  <p class="note">Data: ${EV.length} events from ${ORGS.length} organisations. Sources: ${AUS() ? 'World Archery calendar (Australian events),' : 'World Archery calendar,'} ABA 2026 National Calendar, Archery Australia, Archery WA, organiser sites. ${dataCheckedLabel()}</p></section>
+</div></div>`;
 }
 function bindSettings(){
   bindClubPicker();
@@ -4283,6 +4289,10 @@ function render(){
   document.body.classList.toggle('field-page', inFindEmb && BF.disc === 'Field' && !BF.cat && !!PH.field);
   GUIDE_PAGES.forEach(([cls, on]) => document.body.classList.toggle(cls, inFindEmb && on()));
   document.body.classList.toggle('myevents-page', p === 'calendar' && !!PH.my_events);
+  document.body.classList.toggle('settings-page', p === 'settings');
+  // Site-wide full-page archery background instead of the top banner (owner 26 Dec 2026): Home, Find events landing, Near me, News, Fans, Cards, Calendars overview.
+  const calsOverview = p === 'calendars' && !['club-events', 'clubs', 'club'].includes(arg || '');
+  document.body.classList.toggle('fullbg-page', p === 'home' || p === 'settings' || (p === 'browse' && !findHasSelection()) || ['near', 'news', 'fans', 'cards'].includes(p) || calsOverview);
   const cbp = clubBrandPage(p, arg, h0);
   document.body.classList.toggle('club-brand-page', !!cbp);
   document.body.classList.toggle('shoot-brand', !!cbp && p === 'shoot');
