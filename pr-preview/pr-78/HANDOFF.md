@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-25 08:05 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Newsletter Nathe approved for Christmas morning, Friday 25 December 2026. `/newsletter/merry-christmas-january-2027-major-events/`. Title and body are the approved copy. No photo. Newest issue on the Newsletter list; older issues stay listed. `NEWS` has this story first, `current: true`, `plain: true`, `global: true`. The 19 December squads and Commonwealth Games stories stay in `NEWS` without `current`, so Latest news is this Christmas card only. `newsItems()` now includes a `global` story on every country home, because `where: ['AUS']` alone would have hidden it from visitors outside Australia. Sitemap, llms.txt, and the generator lines in `scripts/build_seo.py` are updated. Cache `archcal-xmas1225`. `app.js` and `whatsnew.js` `?v=xmas1225`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check the live article, the Newsletter list, and Latest news on the Australian home and a country home such as the United States.
+- **Decisions:** No image, matching the Hicks and squads text-only newsletters. The approved body is used as written, including the two event lists. No extra greeting, sources, or invented photo.
+
+— [Grok Bot]
+
 ## 2026-12-22 09:46 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
@@ -385,3 +395,14 @@ The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait i
 - **Decisions:** Pages stays on `main` `/`, because the daily refresh publishes by pushing to `main`. A separate `gh-pages` branch would not be served, and switching the source would risk the live site. The preview is a folder on `main` instead, and only after the smoke test passes, so a failing pull request is not copied onto the public site. The smoke test reads the committed site and does not run `tools/build_public.py`. Only `smoke` should become a required check. `preview` must not be required, because it does not run on every push.
 
 — Cursor
+
+## 25 Dec 2026 – Home page redesign (Draft PR, branch `home-redesign`, on top of `ux-stages-1-2`)
+
+- Rebuilt `vHome()` (Australia) and `vCountryHome()` (other countries) in the deep navy / royal & neon blue poster theme (#081938 / #0c234d / #07152e, accents #52b8ff / #60bdff, no purple). Gold only on the primary Find events button.
+- Hero: navy gradient with headline, short lead, gold **Find events** → `#/browse`, **Near me** → `#/near`, **My events** → `#/calendar`, plus the existing search box.
+- New **⭐ Your upcoming events** card: saved Australian and international events with countdowns and entry status, reminders underneath, link to My events; compact ☆ prompt when nothing is saved.
+- **Archery Calendar News** kept on Home in a navy card and shown as cards on phones too (the closed news drop-down stays hidden there).
+- Removed the duplicate quick-links panel and bottom "Open Find events" button. Kept This weekend & coming up, Your clubs, About, app video and Send us your flyer, restyled navy.
+- Cache bumped to `?v=ux1225e`.
+
+— [Jarvis]

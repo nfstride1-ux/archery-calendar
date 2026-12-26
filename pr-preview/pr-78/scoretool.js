@@ -4,7 +4,7 @@
    and is shown to copy for installed-app users. Until the SQL is run, everything here quietly does nothing. */
 const STL = {uid: null, rows: null, missing: false, busy: false, links: null, photos: {}};
 const STL_ICO = '<svg class="stl-ico" viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';   // plain line icon, no emoji
-const STL_TARGETS = {demo: 'https://scoretool.archerycalendars.com/', lab: 'https://scoretool.archerycalendars.com/'};
+const STL_TARGETS = {demo: 'https://nfstride1-ux.github.io/scoretool-demo/', lab: 'https://nfstride1-ux.github.io/scoretool-lab/'};
 const stlMissing = e => !!e && (/PGRST20[25]|42P01|42883/.test(String(e.code || '')) || /does not exist|Could not find/i.test(String(e.message || '')));
 async function stlLoad(){
   if (!AUTH.on || !AUTH.client || !AUTH.user || STL.busy) return; STL.busy = true;

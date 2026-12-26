@@ -27,6 +27,7 @@ const DEFAULT = {
 };
 let S = load(), EV = [], ORGS = [], CLUBS = [], CLUB = {}, BYID = {}, CMAP = {}, PH = {}, SCOPE = 'WORLD';
 const STATES = [['WA','Western Australia'],['SA','South Australia'],['VIC','Victoria'],['NSW','New South Wales'],['ACT','Australian Capital Territory'],['QLD','Queensland'],['TAS','Tasmania'],['NT','Northern Territory']];
+const AU_VENUE_ORGS = {'indoor-archery-wa':'Indoor Archery WA', 'lingkana-archery':'Lingkana Archery', 'benchmark-3d':'Benchmark 3D'};
 const GROUPS = [['aa','Archery Australia','State associations (RGBs) and clubs – target, field, indoor, clout, QREs'],['aba','Australian Bowhunters Association (ABA)','All 10 branches (A–J) – field, 3D, IFAA'],['awa','Archery WA','WA state events, QREs and club events'],['taa','Traditional Archery Australia (TAA)','Traditional archery musters and club events from TAA-affiliated clubs']];
 const AUS = () => SCOPE === 'AUS';
 const SITE = Object.assign({flyers:'local', ads:true, contact:'nfshold@gmail.com'}, window.SITE || {});
@@ -91,7 +92,7 @@ function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add(
 
 async function boot(){
   $('#todayLbl').textContent = today().toLocaleDateString(LOC(), {weekday:'short', day:'numeric', month:'short'});
-  const [e, o, ph, cl] = await Promise.all([fetch('data/events.json').then(r => r.json()), fetch('data/organisations.json').then(r => r.json()), fetch('img/credits.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({})), fetch('data/clubs.json').then(r => r.json()).catch(() => ({clubs: []})), fetch('data/club_logos.json').then(r => r.json()).then(j => { LOGO = j.logos || {}; }).catch(() => {}), fetch('data/intl_countries.json').then(r => r.json()).then(j => { ICTRY = j; }).catch(() => {}), fetch('data/results.json').then(r => r.json()).then(j => { RES = j.results || {}; CSHOOT = j.club_shoots || {}; }).catch(() => {}), fetch('data/news-events.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { NEWS_EVENTS = j.stories || []; }).catch(() => { NEWS_EVENTS = []; })]);
+  const [e, o, ph, cl] = await Promise.all([fetch('data/events.json').then(r => r.json()), fetch('data/organisations.json').then(r => r.json()), fetch('img/credits.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({})), fetch('data/clubs.json').then(r => r.json()).catch(() => ({clubs: []})), fetch('data/club_logos.json').then(r => r.json()).then(j => { LOGO = j.logos || {}; }).catch(() => {}), fetch('data/club_branding.json').then(r => r.json()).then(j => { BRAND = j.clubs || {}; }).catch(() => {}), fetch('data/intl_countries.json').then(r => r.json()).then(j => { ICTRY = j; }).catch(() => {}), fetch('data/results.json').then(r => r.json()).then(j => { RES = j.results || {}; CSHOOT = j.club_shoots || {}; }).catch(() => {}), fetch('data/news-events.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { NEWS_EVENTS = j.stories || []; }).catch(() => { NEWS_EVENTS = []; })]);
   CLUBS = cl.clubs || []; CLUBS.forEach(c => CLUB[c.id] = c);
   PH = ph; SCOPE = e.scope || 'WORLD';
   migrateSettings();
@@ -123,6 +124,22 @@ async function boot(){
   if (bare && S.homeCountry && S.homeCountry !== 'AUS') history.replaceState(null, '', homeHash(S.homeCountry));
   route(); setHomeLinks(); window.addEventListener('hashchange', () => { geoLand.moved = true; setHomeLinks(); }, {once: false});
   { const sw = $('#ctrySw'); if (sw) sw.onclick = ctryMenu; }
+{
+  const mb = $('#navMoreBtn'), mm = $('#navMoreMenu');
+  if (mb && mm) {
+    // The menu lives on <body> and is position:fixed, so the header's overflow-x:clip (which iPhone Safari also applies vertically) can never cut it off.
+    if (mm.parentElement !== document.body) document.body.appendChild(mm);
+    const placeMore = () => { const r = mb.getBoundingClientRect(); mm.style.position = 'fixed'; mm.style.top = (r.bottom + 8) + 'px'; const w = mm.offsetWidth || 200; mm.style.left = Math.max(8, Math.min(r.right - w, innerWidth - w - 8)) + 'px'; mm.style.right = 'auto'; };
+    const closeMore = () => { mm.hidden = true; mb.setAttribute('aria-expanded', 'false'); };
+    mb.onclick = e => { e.stopPropagation(); const open = mm.hidden; if (open) placeMore(); mm.hidden = !open; mb.setAttribute('aria-expanded', String(open)); if (open) { const first = mm.querySelector('a:not([hidden])'); first && first.focus({preventScroll: true}); } };
+    mm.addEventListener('click', e => { if (e.target.closest('a,button')) closeMore(); });
+    document.addEventListener('click', e => { if (!mm.hidden && !e.target.closest('.nav-more-wrap') && !mm.contains(e.target)) closeMore(); });
+    window.addEventListener('resize', () => { if (!mm.hidden) placeMore(); });
+    window.addEventListener('scroll', () => { if (!mm.hidden) placeMore(); }, {passive: true});
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { closeMore(); mb.focus(); } });
+    window.addEventListener('hashchange', closeMore);
+  }
+}
   if (!S.homeCountry) geoLand().catch(() => {});   // deep links too (e.g. #/fans), so country-aware pages follow the visitor's country
   setTimeout(() => loadIntl().then(j => { considerGenerated(j && j.generated); setHomeLinks(); }).catch(() => {}), 2500); window.LIVEP = Promise.all([loadLiveSubs(), loadClubApi()]).then(([n, k]) => loadOverrides().then(m => { if (n || k || m) softRender(); })); cardsLoad().catch(() => {});
   if (Object.keys(S.saved).concat(Object.keys(S.entries)).some(id => !BYID[id])) loadIntl().then(() => { const y = scrollY; render(); scrollTo(0, y); }).catch(() => {}); checkReminders(); setInterval(checkReminders, 60 * 60 * 1000);
@@ -165,6 +182,7 @@ function visible(x, anyState){
   return false;
 }
 const THEMES = {field:['🌲','Field'], '3d':['🦌','3D'], target:['🎯','Target'], indoor:['🏠','Indoor'], mixed:['🏹','Archery']};
+const GUIDE_PAGES = [['target-page', () => BF.disc === 'Target' && !BF.cat && !!PH.target], ['disc3d-page', () => BF.disc === '3D' && !BF.cat && !!PH['3d']], ['indoor-page', () => BF.disc === 'Indoor' && !BF.cat && !!PH.indoor], ['clout-page', () => BF.disc === 'Clout' && !BF.cat && !!PH.clout], ['coach-page', () => BF.cat === 'coaching' && !!PH.coach], ['club-page', () => BF.cat === 'club' && !!PH.club], ['youth-page', () => BF.cat === 'youth' && !!PH.youth], ['cometry-page', () => BF.cat === 'come_try' && !!PH.come_try]];
 const photo = t => PH[t === 'mixed' ? 'hero' : t] || PH.hero || {};
 const cHero = code => 'c_' + String(iIso(code) || '').toLowerCase();   // per-country hero key in img/credits.json (c_us, c_gb, c_dk…); falls back to the generic photo
 // ABA pages never show Archery Australia / World Archery team imagery: ABA events use their own bush / 3D animal photo set.
@@ -177,6 +195,8 @@ const evPhoto = x => photo(evTheme(x));
 /* Host mark: each event shows its HOST CLUB's logo (img/clubs/, sources in img/clubs/logos.json), never a person's photo.
    No club logo found: ABA events show the ABA logo; everyone else gets a navy/gold initials badge. Logos are never invented. */
 let LOGO = {};
+let BRAND = {};   // dedicated club pages: each club's own homepage capture (img/club-bg/), sources in data/club_branding.json
+const CLUB_BG_FALLBACK = 'img/newsletter-archery-range-galston-gorge-2022.jpg';   // clean archery range photo for clubs without their own homepage yet
 const ORG_HOST = {aba: 'Australian Bowhunters Association', 'archery-wa': 'Archery WA', 'archery-australia': 'Archery Australia', 'wa-aus': 'Archery Australia', 'world-archery': 'World Archery'};
 const hslug = n => (n || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function clubByName(n){
@@ -196,6 +216,26 @@ function initials(n){
   if (w.length === 1 && /^[A-Z]{2,4}$/.test(w[0])) return w[0];
   let i = w.map(s => s[0]).join('').toUpperCase(); if (i.length < 2) i = (w[0] || 'AC').slice(0, 2).toUpperCase();
   return i.slice(0, 4);
+}
+/* Dedicated club page logo: the club's real logo (data/club_logos.json), else the same navy/gold initials badge. */
+function clubBrandLogo(c){
+  const L = LOGO[c.id];
+  if (L) return `<span class="club-brand-logo"${L.bg ? ` style="background:${esc(L.bg)}"` : ''}><img src="${esc(L.file)}" alt="${esc(c.name)} logo" decoding="async"></span>`;
+  const i = initials(c.name);
+  return `<span class="hm hm-ini big club-brand-ini" data-n="${i.length}" role="img" aria-label="${esc(c.name)}"><b aria-hidden="true">${esc(i)}</b></span>`;
+}
+function clubBrandPage(p, arg, h){
+  // Event detail pages (#/shoot/<id>) use the same full-page background as the hosting club's page (owner 26 Dec 2026:
+  // "sub page after clicking calendar day. id like this page to match that clubs page backround including the removal of banners.. this goes for all").
+  if (p === 'shoot') {
+    const id = decodeURIComponent(arg || ''), x = BYID[id];
+    if (!x) return {id: ''};
+    if (x._intl) { const ih = typeof iHost === 'function' ? iHost(x) : null; return {id: ih && ih.id && BRAND[ih.id] ? ih.id : ''}; }
+    const hid = hostOf(x).id;
+    return {id: (x.club_id && CLUB[x.club_id]) ? x.club_id : (hid && (CLUB[hid] || BRAND[hid] || LOGO[hid]) ? hid : '')};
+  }
+  const id = p === 'club' ? decodeURIComponent(arg || '') : (p === 'calendars' && arg === 'club') ? decodeURIComponent((h.split('/')[3] || '').split('?')[0]) : '';
+  return id && CLUB[id] ? CLUB[id] : null;
 }
 function hostMark(x, big){
   const h = hostOf(x), L = LOGO[h.id];
@@ -241,7 +281,7 @@ const catOf = x => CATS[x.category] ? x.category : 'competition';
 const isShoot = x => ['competition', 'club'].includes(catOf(x));   // real events (have a discipline theme), vs courses / programs
 const catTag = x => catOf(x) === 'competition' ? '' : `<span class="tag cat cat-${catOf(x)}">${CATS[catOf(x)][0]} ${CATS[catOf(x)][1]}</span>`;
 const TSEL = [['competition','🏹 Competitions'], ['club','👥 Club events'], ['coaching','🎓 Coaching & judging'], ['youth','🧒 Youth'], ['come_try','👋 Come & try'], ['seminar','🎤 Seminars'], ['','All']];
-const typeSel = (cur, counts) => `<div class="typesel" role="group" aria-label="Type of event">${TSEL.map(([k, l]) => `<button type="button" class="tsel" data-tcat="${k}" aria-pressed="${(cur || '') === k}">${l}${counts ? ` <small>${counts[k] || 0}</small>` : ''}</button>`).join('')}</div>`;
+const typeSel = (cur, counts, hideEmpty) => `<div class="typesel" role="group" aria-label="Type of event">${TSEL.filter(([k]) => !hideEmpty || !counts || k === '' || (counts[k] || 0) > 0 || (cur || '') === k).map(([k, l]) => `<button type="button" class="tsel" data-tcat="${k}" aria-pressed="${(cur || '') === k}">${l}${counts ? ` <small>${counts[k] || 0}</small>` : ''}</button>`).join('')}</div>`;
 const typeCounts = list => list.reduce((c, x) => (c[catOf(x)] = (c[catOf(x)] || 0) + 1, c['']++, c), {'': 0});
 const tagHtml = t => `<span class="tag">${THEMES[t][0]} ${THEMES[t][1]}</span>`;
 const isPast = x => x.end_date && daysTo(x.end_date) < 0;
@@ -396,10 +436,10 @@ function setTitle(t){ document.title = t === 'Archery Calendars' ? 'Archery Cale
 /* Banners: wide photos fill the banner (with a per-photo focal point, credits.json "pos"); group photos ("layout":"split")
    sit beside the text at their full 16:9 frame so nobody's face is cut off. */
 function heroOpen(cls, p){
-  return p.layout === 'split' ? `<section class="${cls} split${p.keep || p.shape === 'wide' ? ' keep' : ''}${p.shape === 'wide' ? ' wide' : ''}"><div class="wrap split-row"><div class="split-txt">`
+  return p.layout === 'split' ? `<section class="${cls} split${p.keep || p.shape === 'wide' ? ' keep' : ''}${p.shape === 'wide' ? ' wide' : p.shape === 'poster' ? ' poster' : ''}"><div class="wrap split-row"><div class="split-txt">`
     : `<section class="${cls}" style="--img:url('${esc(p.file)}');--pos:${esc(p.pos || 'center 35%')}"><div class="wrap">`;
 }
-const heroClose = p => p.layout === 'split' ? `</div><figure class="split-img${p.shape === 'portrait' ? ' tall' : p.shape === 'wide' ? ' wide' : ''}">${p.webp ? `<picture><source type="image/webp" srcset="${esc(p.webp)}">` : ''}<img src="${esc(p.file)}" onerror="this.closest('figure').remove()" alt="${esc(p.alt || p.title || '')}" style="object-position:${esc(p.shape === 'portrait' ? 'center' : (p.pos || 'center'))}" width="${p.shape === 'portrait' ? 960 : p.shape === 'wide' ? 2000 : 1600}" height="${p.shape === 'portrait' ? 1200 : p.shape === 'wide' ? 875 : 900}">${p.webp ? '</picture>' : ''}</figure></div></section>` : `</div></section>`;
+const heroClose = p => p.layout === 'split' ? `</div><figure class="split-img${p.shape === 'portrait' ? ' tall' : p.shape === 'wide' ? ' wide' : p.shape === 'poster' ? ' poster' : ''}">${p.webp ? `<picture><source type="image/webp" srcset="${esc(p.webp)}">` : ''}<img src="${esc(p.file)}" onerror="this.closest('figure').remove()" alt="${esc(p.alt || p.title || '')}" style="object-position:${esc(p.shape === 'portrait' ? 'center' : (p.pos || 'center'))}" width="${p.shape === 'portrait' ? 960 : p.shape === 'wide' ? 2000 : p.shape === 'poster' ? 1080 : 1600}" height="${p.shape === 'portrait' ? 1200 : p.shape === 'wide' ? 875 : p.shape === 'poster' ? 1440 : 900}">${p.webp ? '</picture>' : ''}</figure></div></section>` : `</div></section>`;
 const srcTxt = v => /^correction/i.test(v) ? v : 'from ' + v;
 function pageHead(title, sub, t = 'mixed'){
   const p = (t === 'youth' || t === 'come_try') ? Object.assign({keep: true}, PH[t] || photo('mixed')) : photo(t);
@@ -570,10 +610,19 @@ function regRead(p){
 }
 const regFirstUrl = L => (L.find(o => o.url) || {}).url || null;
 /* Event page: one clean block, a button or line per method. */
-function regSection(x){
-  const hasPay = !!payBox(x), L = regOf(x).filter(o => !(hasPay && o.m === 'bank')); if (!L.length) return '';
+function regSection(x, primaryUrl = ''){
+  const normU = u => String(u || '').trim().replace(/\/+$/, '').toLowerCase();
+  const pNorm = normU(primaryUrl);
+  const hasPay = !!payBox(x);
+  const L = regOf(x).filter(o => !(hasPay && o.m === 'bank')).filter(o => !(pNorm && (REG_M[o.m] || REG_M.other).kind === 'url' && normU(safeHttp(o.url)) === pNorm));
+  if (!L.length) return '';
+  let usedPrimaryBtn = !!pNorm;
   const row = o => { const d = REG_M[o.m] || REG_M.other, note = o.note ? `<p class="note">${esc(o.note)}</p>` : '';
-    if (d.kind === 'url' && safeHttp(o.url)) return `<li><a class="btn gold block" href="${esc(safeHttp(o.url))}" target="_blank" rel="noopener">${o.wa ? '↗ Enter via World Archery' : o.m === 'website' || o.m === 'online_form' ? '↗ Register online' : `↗ Register on ${esc(d.label)}`}</a>${o.m === 'website' || o.m === 'online_form' ? `<p class="note">${esc(d.label)}</p>` : ''}${note}</li>`;
+    if (d.kind === 'url' && safeHttp(o.url)) {
+      const lbl = o.wa ? '↗ Enter via World Archery' : o.m === 'website' || o.m === 'online_form' ? '↗ Register online' : `↗ Register on ${esc(d.label)}`;
+      if (!usedPrimaryBtn) { usedPrimaryBtn = true; return `<li><a class="btn gold block" href="${esc(safeHttp(o.url))}" target="_blank" rel="noopener">${lbl}</a>${o.m === 'website' || o.m === 'online_form' ? `<p class="note">${esc(d.label)}</p>` : ''}${note}</li>`; }
+      return `<li><a href="${esc(safeHttp(o.url))}" target="_blank" rel="noopener">${lbl}</a>${note}</li>`;
+    }
     if (d.kind === 'url') return `<li><b>${esc(d.label)}</b>${note}</li>`;
     if (d.kind === 'contact') return !(o.href || o.email) ? `<li><b>✉ Contact${o.name ? ' ' + esc(o.name) : ''}</b>${note}</li>` : `<li><a class="btn alt block" href="${esc(o.href || 'mailto:' + o.email + '?subject=' + encodeURIComponent('Entry: ' + x.name))}">✉ Email ${esc(o.name || o.email)}</a><p class="note">${esc(o.email)}${o.phone && o.phone_src === 'flyer' ? ' · ' + esc(o.phone) + ' (from the flyer)' : ''}</p>${note}</li>`;
     if (d.kind === 'bank') return `<li class="reg-bank"><b>💳 Bank transfer</b>${note}</li>`;
@@ -608,7 +657,7 @@ document.addEventListener('click', async ev => {
 function reminders(){
   const out = [], pl = n => `${n} day${n !== 1 ? 's' : ''}`;
   for (const id of Object.keys(S.saved)) {
-    const x = BYID[id]; if (!x || !x.start_date || isPast(x) || x.info_only) continue;
+    const x = BYID[id]; if (!x || !x.start_date || (x._intl ? iPast(x) : isPast(x)) || x.info_only) continue;
     const dt = daysTo(x.start_date), st = ST(id);
     for (const d of S.remindDays) if (dt <= d && dt >= 0) { out.push({key:`${id}:shoot:${d}`, x, when:dt, kind:'shoot', st, text: dt === 0 ? 'is TODAY' : `starts in ${pl(dt)}`}); break; }
     if (st === 'none' && x.entry_close_date) {           // enter-now reminder only while NOT entered
@@ -709,11 +758,14 @@ function appVideoBox(){
 }
 // Latest news: one-line cards linking to newsletter issues (static pages under /newsletter/), newest first. Update NEWS when a new issue goes up.
 // where: which home pages show the card (AUS = Australian home, otherwise the country's home page by code).
+// global: the story is for every visitor, so every country home shows it, not only the countries in where.
 // current: home Latest news cards, on the Australian home and every other country home, show only this batch.
+// Each new batch replaces the previous one. Set current:true on the new articles and take it off the old ones.
 // The Newsletter list (/newsletter/) and the News tab still list every issue. Do not delete an old article.
 const NEWS = [
-  {url: 'newsletter/archery-australia-2027-national-squads/', date: 'Sat 19 Dec 2026', title: 'Archery Australia names its 2027 National Squads, including a new Paralympic Development Squad', where: ['AUS'], current: true, plain: true},
-  {url: 'newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/', date: 'Sat 19 Dec 2026', title: 'Archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032', where: ['AUS', 'IND', 'CAN', 'MAS', 'NZL', 'RSA', 'SGP', 'GBR'], current: true},
+  {url: 'newsletter/merry-christmas-january-2027-major-events/', date: 'Fri 25 Dec 2026', title: 'Merry Christmas and Major January 2027 Archery Events', where: ['AUS'], current: true, plain: true, global: true},
+  {url: 'newsletter/archery-australia-2027-national-squads/', date: 'Sat 19 Dec 2026', title: 'Archery Australia names its 2027 National Squads, including a new Paralympic Development Squad', where: ['AUS'], plain: true},
+  {url: 'newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/', date: 'Sat 19 Dec 2026', title: 'Archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032', where: ['AUS', 'IND', 'CAN', 'MAS', 'NZL', 'RSA', 'SGP', 'GBR']},
   {url: 'newsletter/australia-asia-cup-hangzhou-compound-gold-2026/', date: 'Tue 15 Dec 2026', title: 'Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup', where: ['AUS']},
   {url: 'newsletter/rio-indoor-250-2026-results/', date: 'Wed 9 Dec 2026', title: 'Rio Indoor 250: D\u2019Almeida wins on home turf as Brazil sweeps the recurve women\u2019s podium', where: ['AUS']},
   {url: 'newsletter/oliver-hicks-barebow-indoor-world-record-2026/', date: 'Wed 9 Dec 2026', title: 'Hicks breaks the indoor barebow world record with 578', where: ['AUS'], plain: true},
@@ -784,7 +836,7 @@ function newsForHome(n, code){
 }
 const newsItems = code => {
   const c = code || 'AUS';
-  return NEWS.filter(n => n.where.includes(c) || (n.current && n.url === CWG_NEWS)).map(n => newsForHome(n, c));
+  return NEWS.filter(n => n.global || n.where.includes(c) || (n.current && n.url === CWG_NEWS)).map(n => newsForHome(n, c));
 };
 /* News tab (owner 3 Nov 2026): the newsletters for the country the home page is set to (the flag button), newest first.
    World events shows every issue. A country with none yet says so and links to all issues. */
@@ -801,6 +853,12 @@ function vNews(arg){
     `<p class="wn-back"><a href="newsletter/">All newsletters</a> · <a href="#/whatsnew">What’s new on the site</a></p></div>`;
 }
 // The News tab opens the country being looked at: the country home page you came from, else your home country.
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.nav a[data-tab=browse]');
+  if (b) { resetBrowseFilters(); if ((location.hash || '').startsWith('#/browse')) { e.preventDefault(); render(); window.scrollTo(0, 0); } return; }
+  const h = e.target.closest && e.target.closest('.nav a[data-tab=home], .site-head .logo');
+  if (h) { const th = h.getAttribute('href') || '#/home'; if ((location.hash || '#/home').split('?')[0] === th) { e.preventDefault(); render(); window.scrollTo(0, 0); } }
+});
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-tab=news]'); if (a) a.setAttribute('href', '#/news/' + (curHomePage() || homeCode())); }, true);
 function bindNews(arg){
   const a = arg && (arg.toUpperCase() === 'WORLD' ? 'WORLD' : iso3of(arg)), b = $('#ctrySw'); if (!a || !b) return;   // flag button shows the country the news is for
@@ -823,8 +881,8 @@ const HELP_ORGS = {USA: 'USA Archery, NASP, NFAA, IBO and the Archery Shooters A
 function seoAbout(){
   const slug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   return `<section class="panel seo-about"><h2 class="sec-h">About Archery Calendars</h2>
-    <p>Archery Calendars lists archery events in Australia in one calendar: field, 3D, target and indoor shoots from Archery Australia, the ABA (Australian Bowhunters Association), Archery WA and clubs. It also covers the USA, Denmark, New Zealand, Canada and more. It is free, and every event links to the organiser's entry page and flyer.</p>
-    <p class="seo-chips">${STATES.map(z => `<a class="chip" href="/australia/${slug(z[1])}/">${esc(z[1])}</a>`).join('')}<a class="chip" href="/australia/">All of Australia</a><a class="chip" href="/organisers/aba/">ABA shoots</a><a class="chip" href="/organisers/archery-wa/">Archery WA calendar</a><a class="chip" href="/organisers/taa/">Traditional Archery Australia</a><a class="chip" href="/countries/">Events in other countries</a></p></section>`;
+    <p>Archery Calendars lists archery events in Australia in one calendar: field, 3D, target and indoor events from Archery Australia, the ABA (Australian Bowhunters Association), Archery WA and clubs. It also covers the USA, Denmark, New Zealand, Canada and more. It is free, and every event links to the organiser's entry page and flyer.</p>
+    <p class="seo-chips">${STATES.map(z => `<a class="chip" href="/australia/${slug(z[1])}/">${esc(z[1])}</a>`).join('')}<a class="chip" href="/australia/">All of Australia</a><a class="chip" href="/organisers/aba/">ABA events</a><a class="chip" href="/organisers/archery-wa/">Archery WA calendar</a><a class="chip" href="/organisers/taa/">Traditional Archery Australia</a><a class="chip" href="/countries/">Events in other countries</a></p></section>`;
 }
 function helpAbout(){
   let c = ''; try { const [, p, a] = (location.hash || '').split('?')[0].split('/'); if (p === 'home' && !a) return ''; if ((p === 'home' || p === 'intl') && a) c = iso3of(decodeURIComponent(a)) || ''; } catch {}
@@ -835,43 +893,67 @@ function helpAbout(){
   const the = /^(United|Netherlands)/.test(nm) ? 'the ' : '', o = HELP_ORGS[c];
   return `<p>Archery Calendars puts archery events from around ${the}${esc(nm)} (and overseas) in one place${o ? `, including events from ${esc(o)}` : ''}. It's free.</p><p>Tap any event for dates, venue, entry details and the flyer.</p>`;
 }
+function homeUpcomingHtml(savedCount){
+  const pool = uniqueEvents(EV.filter(x => !x._ownerOnly && !isHist(x) && !isPast(x) && !x.cancelled && x.status !== 'cancelled' && !onHold(x) && visible(x) && /^\d{4}-\d\d-\d\d$/.test(x.start_date || '')))
+    .sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
+  const items = pool.slice(0, 6);
+  const rows = items.map(x => {
+    const p = pd(x.start_date);
+    const place = [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
+    const dTo = daysTo(x.start_date);
+    const soon = dTo <= 0 ? '<span class="b soon">Today</span>' : dTo <= 3 ? '<span class="b soon">This weekend</span>' : cdBadge(x);
+    return `<a class="hu-row" href="#/shoot/${esc(encodeURIComponent(x.id))}"><span class="hu-date" aria-hidden="true"><b>${p.getDate()}</b><small>${MONL[p.getMonth()].slice(0, 3)}</small></span><span class="hu-body"><b class="hu-title">${esc(x.name)}</b><span class="hu-meta">📅 ${esc(range(x))}${place ? ' · 📍 ' + esc(place) : ''}${x.discipline ? ' · 🏹 ' + esc(x.discipline) : ''}</span><span class="badges">${soon}${catTag(x)}</span></span></a>`;
+  }).join('');
+  return `<section class="panel home-upcoming" aria-labelledby="homeUpH"><div class="hu-head"><h2 class="sec-h" id="homeUpH">This weekend &amp; coming up</h2><div class="hu-links">${savedCount ? `<a class="hu-saved" href="#/calendar">★ ${savedCount} saved</a>` : ''}<a class="hu-all" href="${auFind()}">See all events →</a></div></div>${rows ? `<div class="hu-list">${rows}</div>` : '<p class="note">No upcoming events match your current Settings filters. <a href="#/browse">Browse all events</a>.</p>'}</section>`;
+}
+/* ===== PR #85: Home redesign in the deep navy / royal-blue poster theme (owner 25 Dec 2026) ===== */
+function homeSavedUpcoming(){
+  return uniqueEvents(mySavedEvents()).filter(x => x && !(x._intl ? iPast(x) : isPast(x)))
+    .sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : (a.start_date || '9') > (b.start_date || '9') ? 1 : 0);
+}
+function homeSavedHtml(){
+  const up = homeSavedUpcoming();
+  const row = x => {
+    const ok = /^\d{4}-\d\d-\d\d$/.test(x.start_date || ''), p = ok ? pd(x.start_date) : null;
+    const place = [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
+    const ctry = x._intl && x.country_code ? (() => { try { return iName(x.country_code); } catch { return ''; } })() : '';
+    const dTo = ok ? daysTo(x.start_date) : null;
+    const cd = cdBadge(x) || (dTo === null ? '' : `<span class="b hs-in">${dTo <= 0 ? 'On now' : dTo === 1 ? 'Tomorrow' : `In ${dTo} days`}</span>`);
+    const st = x.info_only ? '' : `<span class="hs-st">${esc(ST_TXT[ST(x.id)] || '')}</span>`;
+    return `<a class="hs-row" href="#/shoot/${esc(encodeURIComponent(x.id))}"><span class="hs-date" aria-hidden="true"><b>${p ? p.getDate() : '–'}</b><small>${p ? MONL[p.getMonth()].slice(0, 3) : ''}</small></span><span class="hs-body"><b class="hs-title">${esc(x.name)}</b><span class="hs-meta">📅 ${esc(range(x))}${place ? ' · 📍 ' + esc(place) : ''}${ctry ? ' · ' + esc(ctry) : ''}</span><span class="badges">${cd}${st}</span></span></a>`;
+  };
+  const body = up.length ? `<div class="hs-list">${up.slice(0, 5).map(row).join('')}</div>${up.length > 5 ? `<p class="hs-more">${up.length - 5} more saved event${up.length - 5 === 1 ? '' : 's'} in My events.</p>` : ''}`
+    : `<div class="hs-empty"><span class="hs-star" aria-hidden="true">☆</span><p>No saved events yet. Tap ☆ on any event in <a href="#/browse">Find events</a> and it will show up here with its countdown and reminders.</p></div>`;
+  return `<section class="panel home-saved" aria-labelledby="homeSavedH"><div class="hs-head"><h2 class="sec-h" id="homeSavedH"><span aria-hidden="true">⭐</span> Your upcoming events</h2><a class="hs-all" href="#/calendar">★ My events${up.length ? ` (${up.length})` : ''} →</a></div>${body}</section>`;
+}
+function homeNewsHtml(code){
+  const inner = newsCard(code);
+  if (!inner) return '';
+  return `<section class="panel home-news" aria-labelledby="homeNewsH"><div class="hs-head"><h2 class="sec-h" id="homeNewsH">Archery Calendar News</h2><a class="hs-all" href="#/news/${esc(code || 'AUS')}">All news →</a></div>${inner}</section>`;
+}
+function homeHeroActions(find){
+  return `<div class="hh-actions"><a class="btn gold hh-cta" id="homeFind" href="${find || '#/browse'}">Find events →</a><a class="btn hh-sec" href="#/near">📍 Near me</a><a class="btn hh-sec" href="#/calendar">⭐ My events</a></div>`;
+}
 function vHome(){
   setTitle('Archery Calendars');
-  const mine = mySavedEvents();
-  const up = mine.filter(x => !isPast(x)).sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
-  const nEnt = up.filter(x => ST(x.id) !== 'none').length, nPay = up.filter(x => ST(x.id) === 'entered').length, nTodo = up.filter(x => ST(x.id) === 'none' && !x.info_only).length;
-  const rem = reminders();
-  const next = up.find(x => x.start_date);
-  const h = photo('mixed');
   return `
-  <section class="hero" style="--img:url('${esc(h.file)}');--pos:${esc(h.pos || 'center 35%')}"><div class="wrap hero-grid">
-    <div class="hero-copy"><p class="kicker">Field · 3D · Target · Indoor</p><h1>Every archery event.<br><span>One calendar.</span></h1>
-      <p class="lead">${AUS() ? 'Find archery events across Australia – Archery Australia, ABA and Archery WA.' : 'Find events across WA, Australia and the world.'} Save them, get reminders before entries close, and keep track of what you've paid.</p>
-      <form class="hero-search" id="heroSearch" role="search"><input type="search" id="hq" placeholder="Search an event, club or town…" aria-label="Search events"><button class="btn gold" type="submit">Find events</button></form><p class="hero-near"><a class="nm-hero-btn" href="#/near"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Find clubs near me</a></p></div>
-    ${next ? `<a class="next-card" href="#/shoot/${esc(next.id)}"><span class="kicker">Your next event</span>${bigCd(next)}
-      <span class="nm">${esc(next.name)}</span><span>${esc(range(next))}</span><span class="st">${ST_TXT[ST(next.id)]}</span></a>` : ''}
-  </div>${credit('mixed')}${spHero('', 'home')}</section>
-  <div class="wrap home-wrap">${spRails('')}
-    <div class="stats four"><a class="stat" href="#/calendar"><b>${up.length}</b><span>★ My events</span></a><a class="stat" href="#/entries"><b>${nEnt}</b><span>✓ Entered</span></a><a class="stat" href="#/entries"><b>${nTodo}</b><span>☐ To enter</span></a><a class="stat" href="#/entries"><b>${nPay}</b><span>$ To pay</span></a></div>
-    ${newsCard('AUS')}
+  <section class="hero home-hero"><div class="wrap hero-grid hh-grid">
+    <div class="hero-copy"><p class="kicker">Field · 3D · Target · Indoor · Clout</p><h1>Every archery event.<br><span>One calendar.</span></h1>
+      <p class="lead">${AUS() ? 'Find archery events across Australia – Archery Australia, ABA and Archery WA.' : 'Find events across WA, Australia and the world.'} Save them with ☆, get reminders before entries close, and keep track of what you've paid.</p>
+      ${homeHeroActions('#/browse')}
+      <form class="hero-search hh-search" id="heroSearch" role="search"><input type="search" id="hq" placeholder="Try “March Japan” or a club/town…" aria-label="Search events"><button class="btn hh-search-btn" type="submit" aria-label="Search">🔍 Search</button></form></div>
+  </div>${spHero('', 'home')}</section>
+  <div class="wrap home-wrap home-rd">${spRails('')}
+    ${homeSavedHtml()}
+    ${homeNewsHtml('AUS')}
+    ${homeUpcomingHtml(homeSavedUpcoming().length)}
     ${spStrip()}
     ${pendStrip()}
     ${adSlot('banner')}
-    <h2 class="sec-h">Pick your discipline</h2>
-    <div class="types">${['field','3d','target','indoor'].map(t => `<a class="type th-${t}" href="${auFind()}" data-th="${t}" style="--img:url('${esc(photo(t === 'field' ? 'aba_field' : t).sm)}');--pos:${esc(photo(t === 'field' ? 'aba_field' : t).pos || 'center')}"><span class="type-name">${THEMES[t][0]} ${THEMES[t][1]}</span><span class="type-sub">${{field:'Bush courses, marked & unmarked', '3d':'Foam animals in the bush', target:'Outdoor ranges, 18–90 m', indoor:'18 m halls, 3-spot & Vegas'}[t]}</span></a>`).join('')}</div>
-    <div class="cats-row" aria-label="Club events, coaching and judging, youth and come & try">${['club', 'coaching', 'youth', 'come_try'].map(c => `<a class="cat-link cat-${c}" href="${c === 'club' ? '#/calendars/club-events' : auFind()}" data-cat="${c === 'club' ? '' : c}">${(k => PH[k] ? `<span class="cat-img" aria-hidden="true" style="background-image:url('${esc(PH[k].sm)}');background-position:${esc(PH[k].pos || 'center')}"></span>` : '')({club: 'us_field', coaching: 'aba_field', youth: 'youth', come_try: 'come_try'}[c])}<span class="ci" aria-hidden="true">${CATS[c][0]}</span><b>${CATS[c][2]}</b><span>${EV.filter(x => catOf(x) === c && visible(x) && !isPast(x)).length} coming up</span></a>`).join('')}</div>
     ${homeClubs()}
-    <div class="two">
-      <section><h2 class="sec-h">Reminders</h2>
-      ${rem.length ? rem.map(r => `<div class="panel rem" data-open="${esc(r.x.id)}" role="link" tabindex="0"><b><span aria-hidden="true">${REM_ICON[r.kind]}</span> ${esc(r.x.name)}</b><div>${esc(r.text)}</div><div class="badges">${r.kind === 'close' ? '<span class="b close">⏳ Enter now</span>' : r.kind === 'pay' ? '<span class="b ent">$ Pay now</span>' : REM_BADGE[r.st]}</div></div>`).join('')
-        : `<p class="note">Nothing due. You'll get reminders ${S.remindDays.join(', ')} days before each event, and ${S.closeDays.join(' / ')} days before entries close (only if you haven't entered), plus a pay reminder if you've entered but not paid.</p>`}</section>
-      <section><h2 class="sec-h">Coming up in my events</h2>
-      ${up.length ? monthCal('home-mine', up, x => mcRow(x, [x.location, x.state].filter(Boolean).join(', '), ''), {sig: up.map(x => x.id).join(','), cc: homeCode(), past: x => x._intl ? iPast(x) : isPast(x), label: 'My events'}) : `<div class="empty">No events yet. Tap ☆ on any event in <a href="#/browse">Find events</a>.</div>`}</section>
-    </div>
     ${seoAbout()}
     ${appVideoBox()}
     ${clubCta()}
-    <p class="center see-all"><a class="btn" href="${auFind()}" id="seeAll">See all events →</a></p>
   </div>`;
 }
 /* ---------- smart search: every word must match (AND); synonyms, state names/capitals, months, status; light typo tolerance ---------- */
@@ -962,126 +1044,436 @@ const matchQ = (x, Q) => (!Q.games || nameHasGames(x)) && (!Q.states.length || Q
   w === 'fita' ? !NOT_FITA.test(discTxt(x)) && wordHit(w, hay(x))
   : DISC_Q[w] && x.discipline ? DISC_Q[w].test(discTxt(x))
   : wordHit(w, hay(x)));
-let BF = {day:'', q:'', disc:'', cat:'', ost:'', scope:'all', state:'', club:'', clubId:'', mc:false, past:false, hist:false, hideClash:false, limit:60};
+let BF = {day:'', q:'', disc:'', cat:'', ost:'', scope:'all', state:'', ctry:'', club:'', clubId:'', mc:false, past:false, hist:false, hideClash:false, allEvents:false, filtersOpen:false, findMon:'', findN:0, findListOpen:false, limit:60};
 /* Disciplines listed on an event: 'Field, Target, 3D' -> [Field, Target, 3D]; 'Target (outdoor, 720)' -> [Target]; 'Target / Para' -> [Target, Para]. */
 const discsOf = x => [...new Set(String(x.discipline || '').replace(/\([^)]*\)/g, ' ').split(/[,/]/).map(t => t.trim().split(/\s+/)[0]).filter(Boolean))];
-function vBrowse(){
-  setTitle('Find events');
-  // Club events have their own calendar (owner 10 Nov 2026). The Club events pill opens it; this page stays the main calendar.
-  if (BF.cat === 'club') BF.cat = '';
-  // Archery WA is the state body for Western Australia, not a national organisation (owner 10 Nov 2026).
-  // Its events stay on the calendar and open from the Western Australia state control.
-  if (AUS() && BF.scope === 'g:awa') { BF.scope = 'all'; if (!BF.state) BF.state = 'WA'; }
-  const grp = AUS() && BF.scope.startsWith('g:') ? BF.scope.slice(2) : null;
-  if (AUS() && grp && !GROUPS.some(g => g[0] === grp)) BF.scope = 'all';
-  // A chip always wins over Settings: ABA chip = every ABA event (only the page's own state filter applies).
-  // Picking a state on this page overrides 'My states' from Settings.
-  const Q = BF.q ? parseQuery(BF.q) : null, qState = !!(Q && Q.states.length);
-  // A state named in the search (e.g. 'target sa') also overrides 'My states' from Settings.
-  const vis = grp ? EV.filter(x => inGrp(x, grp)) : Q ? EV.slice() : EV.filter(x => visible(x, !!BF.state || qState));   // a typed search looks at every event, whatever Settings hide
-  const scopes = AUS() ? [['all','All Australia'], ...GROUPS.filter(g => g[0] !== 'awa').map(g => ['g:' + g[0], {aa:'Archery Australia', aba:'ABA', taa:'TAA'}[g[0]]])] : [['all','All'], ['world','🌐 World'], ...S.countries.map(c => [c, CMAP[c] || c]), ...S.orgs.map(o => [o, (ORGS.find(x => x.id === o) || {}).name?.replace(/\s*\(.*\)/,'') || o])];
-  const discs = [...new Set(vis.filter(x => (BF.past || !isPast(x)) && isShoot(x) && !/^(meeting|judging|coaching)/i.test(x.discipline || '')).flatMap(discsOf))].sort();   // only disciplines with events to show
-  if (BF.disc && !discs.includes(BF.disc)) discs.push(BF.disc);   // never hide an active filter behind 'All disciplines'
-  let list = vis.filter(x => !x._ownerOnly);
-  if (BF.scope.startsWith('g:')) list = list.filter(x => inGrp(x, BF.scope.slice(2)));
-  else if (BF.scope === 'world') list = list.filter(x => x.world_level);
-  else if (BF.scope !== 'all') list = list.filter(x => x.country_code === BF.scope && !x.world_level && !['aba','archery-wa'].includes(x.org_id) || x.org_id === BF.scope);
-  if (BF.clubId) list = EV.filter(x => x.club_id === BF.clubId);
-  else if (BF.club) list = EV.filter(clubFilter(BF.club));
-  let stBase = list;
-  if (!BF.clubId && !BF.club && !Q) stBase = list.filter(x => clubOk(x, Q));
-  const stCount = {};
-  stBase.forEach(x => { if (x.state_code && (BF.past || !isPast(x))) stCount[x.state_code] = (stCount[x.state_code] || 0) + 1; });
-  if (BF.state && !BF.clubId) list = list.filter(x => x.state_code === BF.state);
-  const nHiddenClub = (BF.clubId || BF.club || Q) ? 0 : list.filter(x => !clubOk(x, Q) && (BF.past || !isPast(x))).length;
-  if (!BF.clubId && !BF.club && !Q) list = list.filter(x => clubOk(x, Q));
-  const active = [BF.day && `on ${esc(pd(BF.day).toLocaleDateString(LOC(), {weekday:'short', day:'numeric', month:'short', year:'numeric'}))}`, BF.q && `search “${esc(BF.q)}”`, BF.state && (STATES.find(s => s[0] === BF.state) || [, BF.state])[1], BF.disc && `discipline ${esc(BF.disc)}`, BF.cat && CATS[BF.cat] && CATS[BF.cat][2], BF.ost && OST[BF.ost] && OST[BF.ost][2], BF.club && CLUBF[BF.club], BF.clubId && CLUB[BF.clubId] && `club: ${esc(CLUB[BF.clubId].name)}`, BF.cat === 'club' && BF.mc && 'only my clubs', qState && `state from your search: ${Q.states.join(', ')}${!grp && !BF.state && S.states.length ? ' (overrides your Settings states)' : ''}`, !grp && !BF.state && !qState && S.states.length && AUS() && `your states in Settings (${S.states.join(', ')})`].filter(Boolean);
-  if (BF.day) list = list.filter(x => datable(x) && x.start_date <= BF.day && evEnd(x) >= BF.day);
-  if (BF.disc) list = list.filter(x => discsOf(x).includes(BF.disc));
-  const tc = typeCounts(list.filter(x => BF.past || !isPast(x)));
-  if (BF.cat) list = list.filter(x => catOf(x) === BF.cat);
-  if (BF.cat === 'club' && BF.mc) list = list.filter(x => followed().includes(x.club_id));
-  if (BF.ost) list = list.filter(x => x.org_status === BF.ost);
-  if (Q) list = list.filter(x => matchQ(x, Q));
-  // A search covers every shoot everywhere: overseas events (data/intl.json) join the results unless a state/club/group filter narrows to Australia.
-  if (Q && !grp && !BF.state && !qState && !BF.clubId && !BF.club && !BF.scope.startsWith('g:')) {
-    if (!INTL) loadIntl().then(() => { if ((location.hash || '').startsWith('#/browse') && BF.q) { const y = scrollY, a = document.activeElement && document.activeElement.id; BF.typing = a === 'q'; render(); BF.typing = false; scrollTo(0, y); const e = a && $('#' + a); if (e && e.setSelectionRange) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } } }).catch(() => {});
-    else { const have = new Set(list.map(x => x.id)); let ix = INTL.events.filter(x => !x._ownerOnly && !have.has(x.id) && matchQ(x, Q));
-      if (BF.day) ix = ix.filter(x => datable(x) && x.start_date <= BF.day && evEnd(x) >= BF.day);
-      if (BF.disc) ix = ix.filter(x => discsOf(x).includes(BF.disc));
-      if (BF.cat) ix = ix.filter(x => catOf(x) === BF.cat);
-      if (BF.ost) ix = ix.filter(x => x.org_status === BF.ost);
-      list = list.concat(ix); }
+const findDiscRe = {
+  Target: /\b(target|outdoor|720|1440|900|wa ?\d{3}|fita|qre)\b/i,
+  Field: /\bfield\b/i,
+  '3D': /\b(3d|3-d|aba|ibo|asa|bowhunter|animal)\b/i,
+  Indoor: /\b(indoor|18m|25m|vegas|3-spot)\b/i,
+  Clout: /\bclout\b/i
+};
+function matchFindDisc(x, d){
+  if (!d) return true;
+  if (discsOf(x).some(t => t.toLowerCase() === d.toLowerCase())) return true;
+  const re = findDiscRe[d];
+  return re ? re.test((x.discipline || '') + ' ' + (x.name || '')) : false;
+}
+function findHasSelection(){
+  return !!(BF.disc || BF.cat || (BF.q && BF.q.trim()) || BF.scope !== 'all' || BF.state || BF.ctry || BF.ost || BF.club || BF.clubId || BF.day || BF.past || BF.hist || BF.hideClash || BF.allEvents);
+}
+function resetBrowseFilters(){
+  Object.assign(BF, {day:'', q:'', disc:'', cat:'', ost:'', scope:'all', state:'', ctry:'', club:'', clubId:'', mc:false, past:false, hist:false, hideClash:false, allEvents:false, filtersOpen:false, findMon:'', findN:0, findListOpen:false, limit:60});
+}
+function browseCountryCode(arg){
+  if (arg) {
+    const u = String(decodeURIComponent(arg)).toUpperCase();
+    if (u === 'WORLD') return 'WORLD';
+    const c = iso3of(u);
+    if (c) return c;
   }
+  return homeCode();
+}
+/* Banner above Find events results for a natural-language search: what was understood, with one-tap clear. */
+function smartBrowseBanner(P, relaxed, total){
+  const chips = (P.chips || []).map(c => `<span class="chip ss-chip">${esc(c)}</span>`).join('');
+  let h = `<div class="ss-understood" id="ssUnderstood"><span class="ss-label">Showing</span> ${chips || '<span class="chip ss-chip">Upcoming</span>'} <button type="button" class="chip ss-clear" id="ssClear" aria-label="Clear this search">✕ Clear</button></div>`;
+  if (relaxed) {
+    const place = P.places.map(p => p.label).join(', ');
+    const what = [place ? 'in ' + place : '', P.dateLabel ? (place ? 'for ' : 'in ') + P.dateLabel : ''].filter(Boolean).join(' ');
+    h += `<p class="note" id="ssRelaxed">No events listed ${esc(what || 'for that search')}${P.keywords.length ? ' matching “' + esc(P.keywords.join(' ')) + '”' : ''}. ${total ? `Showing ${total} other ${esc(place ? place + ' ' : '')}event${total === 1 ? '' : 's'} instead.` : ''}</p>`;
+  }
+  return h;
+}
+function vBrowse(arg){
+  const cc = browseCountryCode(arg);
+  const isAU = cc === 'AUS', isWorld = cc === 'WORLD', isUSA = cc === 'USA';
+  const ctryName = isAU ? 'Australia' : isWorld ? 'World events' : iName(cc);
+  const ctryFlag = isAU ? flag('AU') : isWorld ? '🌐' : flag(iIso(cc));
+  const pastFn = x => x._intl ? iPast(x) : isPast(x);
+  setTitle(isAU ? 'Find events' : `Find events – ${ctryName}`);
+
+  if (!isAU && !INTL) {
+    loadIntl().then(() => { if ((location.hash || '').startsWith('#/browse')) render(); }).catch(() => {});
+    const lHead = pageHead('Find an event', `Loading ${ctryName} events…`, 'mixed');
+    return `${lHead}<div class="wrap find-flow"><p class="loading">Loading ${esc(ctryName)} events…</p></div>`;
+  }
+
+  // Country pool for tile counts and filtering
+  const countryPool = isAU
+    ? EV.filter(x => !x._ownerOnly)
+    : isWorld
+      ? (INTL ? INTL.events : []).filter(x => !x._ownerOnly && ((x.country_code !== 'USA' && x.world_page !== false) || x.world_major))
+      : (INTL ? INTL.events : []).filter(x => !x._ownerOnly && x.country_code === cc);
+
+  const upBase = countryPool.filter(x => !pastFn(x) && !isHist(x) && x.status !== 'cancelled');
+  const upVisible = isAU ? upBase.filter(x => visible(x, false) && clubOk(x, null)) : upBase;
+
+  // LANDING STATE: Poster tiles grid with NO event list open yet (owner 25 Dec 2026)
+  if (!findHasSelection()) {
+    const head = pageHead('Find an event', `Pick a discipline or category in ${ctryName}. Use the gold flag button above to switch countries.`, 'mixed');
+    const discTiles = [
+      ['Target', 'target', '🎯 Target', 'Outdoor ranges, 18–90 m'],
+      ['Indoor', 'indoor', '🏠 Indoor', '18 m halls, 3-spot & Vegas'],
+      ['Field', 'field', '🌲 Field', 'Bush courses, marked & unmarked'],
+      ['3D', '3d', isAU ? '🦌 3D & ABA' : '🦌 3D', 'Foam animals in the bush'],
+      ['Clout', 'clout', '🏹 Clout', 'Long shots at a ground target']
+    ].map(([d, k, lbl, sub]) => {
+      const n = upVisible.filter(x => matchFindDisc(x, d)).length;
+      const ph = PH[k] || photo(k);
+      const isP = !!(ph && ph.shape === 'poster');
+      return `<button type="button" class="type th-${k}${isP ? ' type-poster' : ''} find-tile" data-ftile-disc="${esc(d)}" style="--img:url('${esc(isP ? ph.file : ph.sm)}');--pos:${esc(isP ? 'center' : (ph.pos || 'center'))}"><span class="type-name">${lbl}</span><span class="type-sub">${sub} · <b>${n} coming up</b></span></button>`;
+    });
+    const catTiles = [
+      ['club', 'club', '👥 Club events', 'Local club shoots & social days'],
+      ['coaching', 'coach', '🎓 Coaching & judging courses', 'Accreditation & official courses'],
+      ['youth', 'youth', '🧒 Youth training', 'Junior squads & youth sessions'],
+      ['come_try', 'come_try', '👋 Come & try', 'Beginner sessions & have-a-go days']
+    ].map(([c, k, lbl, sub]) => {
+      const n = upBase.filter(x => catOf(x) === c).length;
+      const ph = PH[k] || photo('mixed');
+      const isP = !!(ph && ph.shape === 'poster');
+      return `<button type="button" class="type find-tile find-tile-cat cat-${c}${isP ? ' type-poster' : ''}" data-ftile-cat="${esc(c)}" style="--img:url('${esc(isP ? ph.file : ph.sm)}');--pos:${esc(isP ? 'center' : (ph.pos || 'center'))}"><span class="type-name">${lbl}</span><span class="type-sub">${sub} · <b>${n} coming up</b></span></button>`;
+    });
+    return `${head}<div class="wrap find-flow find-landing">
+      <div class="find-mob-bar">
+        <label for="q" class="sr">Search events in ${esc(ctryName)}</label>
+        <input type="search" id="q" placeholder="Search ${esc(ctryName)} events, clubs, towns…" value="${esc(BF.q)}" aria-label="Search events in ${esc(ctryName)}" enterkeyhint="search">
+      </div>
+      <p class="find-ctry-bar" id="findCtryBar"><span class="find-ctry-pill">${ctryFlag} <b>${esc(ctryName)}</b></span><span class="note">${upVisible.length} upcoming event${upVisible.length === 1 ? '' : 's'} · tap any tile to browse</span></p>
+      <div class="types find-tiles" id="findTiles" aria-label="Disciplines and event categories">${discTiles.concat(catTiles, [(() => { const nSaved = mySavedEvents().filter(x => !(x._intl ? iPast(x) : isPast(x))).length; const ph = PH.my_events || photo('target'); const isP = !!(ph && ph.shape === 'poster'); return `<a class="type find-tile find-tile-cat cat-myevents${isP ? ' type-poster' : ''}" href="#/calendar" style="--img:url('${esc(isP ? ph.file : ph.sm)}');--pos:${esc(isP ? 'center' : (ph.pos || 'center'))}"><span class="type-name">★ My events</span><span class="type-sub">Your saved shoots, reminders &amp; calendar · <b>${nSaved} saved</b></span></a>`; })()]).join('')}</div>
+      <p class="center find-all-cta"><button type="button" class="btn alt" id="findBrowseAll">Browse all ${upVisible.length} upcoming ${esc(ctryName)} events →</button></p>
+    </div>`;
+  }
+
+  // EMBEDDED FILTERED VIEW (inside Find events)
+  if (isAU && BF.scope === 'g:awa') { BF.scope = 'all'; if (!BF.state) BF.state = 'WA'; }
+  const grp = isAU && BF.scope.startsWith('g:') ? BF.scope.slice(2) : null;
+  if (isAU && grp && !GROUPS.some(g => g[0] === grp)) BF.scope = 'all';
+  if (isAU && BF.scope.startsWith('o:') && !AU_VENUE_ORGS[BF.scope.slice(2)]) BF.scope = 'all';
+
+  const SP = isAU && BF.q && typeof parseSmartSearch === 'function' ? parseSmartSearch(BF.q) : null;
+  const SM = !!(SP && SP.smart && !SP.nearMe);
+  const Q = isAU && BF.q ? parseQuery(SM ? SP.keywordQuery : BF.q) : null;
+  const qState = !!(Q && Q.states.length);
+
+  // Find events lists every state straight away (owner 26 Dec 2026: "Individual states only show up after reset search filters").
+  // The saved "your states" setting no longer narrows Find events; the State filter in the drawer does that instead.
+  let vis = isAU
+    ? (Q || grp ? countryPool.slice() : countryPool.filter(x => visible(x, true)))
+    : countryPool.slice();
+
+  // Organisations that actually have events in this country + discipline/category pool (owner 26 Dec 2026: Indoor should list only indoor organisations).
+  const orgPoolBase = countryPool.filter(x => !x._ownerOnly && (BF.hist ? isHist(x) : (BF.past || !pastFn(x)) && !isHist(x)) && x.status !== 'cancelled');
+  const inBrowsePool = x => (!BF.disc || matchFindDisc(x, BF.disc)) && (!BF.cat || catOf(x) === BF.cat);
+  const auOrgOf = x => {
+    if (x.org_id === 'indoor-archery-wa' || x.org_id === 'lingkana-archery' || x.org_id === 'benchmark-3d') return 'o:' + x.org_id;
+    if (inGrp(x, 'aba')) return 'g:aba';
+    if (inGrp(x, 'taa')) return 'g:taa';
+    if (inGrp(x, 'aa') || x.org_id === 'archery-australia') return 'g:aa';
+    return '';   // Archery WA stays a state body (shown under Western Australia), not an organisation option
+  };
+  const auOrgLabel = k => k === 'g:aa' ? 'Archery Australia' : k === 'g:aba' ? (BF.disc === 'Indoor' ? 'IFAA' : 'ABA') : k === 'g:taa' ? 'TAA' : (AU_VENUE_ORGS[k.slice(2)] || k);
+  const auOrgMatch = (x, k) => auOrgOf(x) === k || (k === 'g:aa' && (x.also_groups || []).includes('aa'));
+  const poolShown = x => !isAU || BF.clubId || BF.club || Q || BF.cat === 'club' || clubOk(x, Q);
+  const discPool = orgPoolBase.filter(x => inBrowsePool(x) && poolShown(x));
+  if (isAU && BF.state && !discPool.some(x => x.state_code === BF.state)) BF.state = '';
+  if (isUSA && BF.state && !discPool.some(x => x.us_state === BF.state)) BF.state = '';
+  let orgPool = discPool;
+  if (isAU && BF.state) orgPool = orgPool.filter(x => x.state_code === BF.state);
+  if (!isAU && !isWorld && BF.state) orgPool = orgPool.filter(x => x.us_state === BF.state);
+  const scopes = isAU
+    ? (() => {
+        const present = new Set(orgPool.map(auOrgOf).filter(Boolean));
+        const order = ['g:aa', 'o:indoor-archery-wa', 'o:lingkana-archery', 'g:aba', 'g:taa', 'o:benchmark-3d'];
+        return [['all', 'All Australia'], ...order.filter(k => present.has(k)).map(k => [k, auOrgLabel(k)])];
+      })()
+    : isWorld
+      ? []
+      : (() => {
+          const pool = orgPool;
+          const have = new Set(pool.map(iOrgKey).filter(Boolean));
+          return [['all', `All ${ctryName}`], ...iOrgs(cc, pool).filter(([k]) => have.has(k))];
+        })();
+  if (BF.scope !== 'all' && !scopes.some(s => s[0] === BF.scope)) BF.scope = 'all';
+
+
+  const discs = isAU
+    ? [...new Set(vis.filter(x => (BF.past || !pastFn(x)) && isShoot(x) && !/^(meeting|judging|coaching)/i.test(x.discipline || '')).flatMap(discsOf))].sort()
+    : ['Target', 'Field', '3D', 'Indoor', 'Clout'].filter(d => vis.some(x => (BF.past || !pastFn(x)) && matchFindDisc(x, d)));
+  if (BF.disc && !discs.includes(BF.disc)) discs.push(BF.disc);
+
+  let list = vis;
+  if (isAU) {
+    if (BF.scope.startsWith('g:') || BF.scope.startsWith('o:')) list = list.filter(x => auOrgMatch(x, BF.scope));
+    else if (BF.scope === 'world') list = list.filter(x => x.world_level);
+    else if (BF.scope !== 'all') list = list.filter(x => x.country_code === BF.scope && !x.world_level && !['aba','archery-wa'].includes(x.org_id) || x.org_id === BF.scope);
+    if (BF.clubId) list = countryPool.filter(x => x.club_id === BF.clubId);
+    else if (BF.club) list = countryPool.filter(clubFilter(BF.club));
+  } else if (!isWorld && BF.scope !== 'all') {
+    list = list.filter(x => iOrgKey(x) === BF.scope);
+  }
+  if (isWorld && BF.ctry) list = list.filter(x => x.country_code === BF.ctry);
+
+  let stBase = list;
+  if (isAU && !BF.clubId && !BF.club && !Q && BF.cat !== 'club') stBase = list.filter(x => clubOk(x, Q));
+  const stCount = {};
+  stBase.forEach(x => {
+    const sc = isAU ? x.state_code : isUSA ? x.us_state : '';
+    if (sc && (BF.past || !pastFn(x))) stCount[sc] = (stCount[sc] || 0) + 1;
+  });
+  if (BF.state && !BF.clubId) list = list.filter(x => (isAU ? x.state_code : x.us_state) === BF.state);
+
+  const nHiddenClub = (isAU && !BF.clubId && !BF.club && !Q && BF.cat !== 'club') ? list.filter(x => !clubOk(x, Q) && (BF.past || !pastFn(x))).length : 0;
+  if (isAU && !BF.clubId && !BF.club && !Q && BF.cat !== 'club') list = list.filter(x => clubOk(x, Q));
+
+  const stateLabel = code => isAU ? ((STATES.find(s => s[0] === code) || [, code])[1]) : (US_ST[code] || code);
+  const scopeLabel = k => (scopes.find(x => x[0] === k) || [, k])[1];
+
+  const active = [
+    BF.day && `on ${esc(pd(BF.day).toLocaleDateString(LOC(), {weekday:'short', day:'numeric', month:'short', year:'numeric'}))}`,
+    BF.q && `search “${esc(BF.q)}”`,
+    BF.scope !== 'all' && esc(scopeLabel(BF.scope)),
+    BF.ctry && isWorld && esc(iName(BF.ctry)),
+    BF.state && esc(stateLabel(BF.state)),
+    BF.disc && `discipline ${esc(BF.disc)}`,
+    BF.cat && CATS[BF.cat] && CATS[BF.cat][2],
+    BF.ost && OST[BF.ost] && OST[BF.ost][2],
+    BF.club && CLUBF[BF.club],
+    BF.clubId && CLUB[BF.clubId] && `club: ${esc(CLUB[BF.clubId].name)}`
+  ].filter(Boolean);
+
+  if (BF.day) list = list.filter(x => datable(x) && x.start_date <= BF.day && evEnd(x) >= BF.day);
+  if (BF.disc) list = list.filter(x => matchFindDisc(x, BF.disc));
+  const tc = typeCounts(list.filter(x => BF.past || !pastFn(x)));
+  if (BF.cat) list = list.filter(x => catOf(x) === BF.cat);
+  if (isAU && BF.cat === 'club' && BF.mc) list = list.filter(x => followed().includes(x.club_id));
+  if (isAU && BF.ost) list = list.filter(x => x.org_status === BF.ost);
+
+  if (BF.q && BF.q.trim()) {
+    if (isAU && Q) list = list.filter(x => matchQ(x, Q));
+    else list = list.filter(x => iMatch(x, BF.q));
+  }
+
+  let smartRelaxed = false;
+  if (isAU && SM) {
+    list = smartFilter(list, SP);
+    if (!list.some(x => !pastFn(x)) && (SP.codes || SP.ranges.length)) {
+      let alt = vis.filter(x => !x._ownerOnly);
+      if (Q) alt = alt.filter(x => matchQ(x, Q));
+      alt = SP.codes ? smartPlaceOnly(alt, SP) : alt;
+      if (alt.length) { list = alt; smartRelaxed = true; }
+    }
+  }
+
   const myD = myDated(), nClash = myD.length ? list.filter(x => !BF.past && !S.saved[x.id] && !S.entries[x.id] && clashes(x, myD).length).length : 0;
   if (BF.hideClash && myD.length) list = list.filter(x => S.saved[x.id] || S.entries[x.id] || !clashes(x, myD).length);
+
   let showPastNote = false;
   if (BF.hist) list = list.filter(x => isHist(x));
   else {
-    if (!Q) list = list.filter(x => !isHist(x));
-    if (!BF.past) { const up = list.filter(x => !isPast(x) || (Q && isHist(x))); if (!up.length && Q && list.length) showPastNote = true; else list = up; }
+    if (!BF.q.trim()) list = list.filter(x => !isHist(x));
+    if (!BF.past) {
+      const up = list.filter(x => !pastFn(x) || (BF.q.trim() && isHist(x)));
+      if (!up.length && BF.q.trim() && list.length) showPastNote = true;
+      else list = up;
+    }
   }
+
   const sk = x => x.book_anytime ? '9999-99' : x.start_date || '9999';
   const champQ = !!(Q && champQuery(Q.words));
   list.sort((a, b) => byChampThenDate(champQ, a, b, sk));
   const total = list.length;
   const undated = list.filter(x => !/^\d{4}-\d\d-\d\d$/.test(x.start_date || ''));
-  const stOpts = STATES.map(([c, n]) => [c, n, stCount[c] || 0]);
+
+  // State counts follow the discipline / category (and organisation) actually being browsed, but never the chosen state itself,
+  // so every other state stays listed after one is picked.
+  if (isAU || isUSA) {
+    let stSrc = stBase;
+    if (BF.disc) stSrc = stSrc.filter(x => matchFindDisc(x, BF.disc));
+    if (BF.cat) stSrc = stSrc.filter(x => catOf(x) === BF.cat);
+    if (BF.q && BF.q.trim() && isAU && Q) stSrc = stSrc.filter(x => matchQ(x, Q));
+    for (const k of Object.keys(stCount)) delete stCount[k];
+    stSrc.forEach(x => {
+      const sc = isAU ? x.state_code : isUSA ? x.us_state : '';
+      if (sc && (BF.hist ? isHist(x) : (BF.past || !pastFn(x)) && !isHist(x))) stCount[sc] = (stCount[sc] || 0) + 1;
+    });
+  }
+  const stOpts = isAU
+    ? STATES.filter(([c]) => (stCount[c] || 0) > 0 || BF.state === c).map(([c, n]) => [c, n, stCount[c] || 0])
+    : isUSA
+      ? Object.keys(stCount).sort((a, b) => (US_ST[a] || a).localeCompare(US_ST[b] || b)).map(c => [c, US_ST[c] || c, stCount[c] || 0])
+      : [];
+  const worldCtrs = isWorld
+    ? [...new Set(countryPool.filter(x => BF.past || !pastFn(x)).map(x => x.country_code).filter(Boolean))].sort((a, b) => iName(a).localeCompare(iName(b)))
+    : [];
+
   const browseRow = x => {
     const stt = ST(x.id);
     const stb = stt === 'paid' ? '<span class="b paid">✓$ Paid</span>' : stt === 'entered' ? '<span class="b ent">✓ Entered</span>' : '';
-    const place = x._intl ? [x.location, x.country_name].filter(Boolean).join(', ') : [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
-    return mcRow(x, place, stb + catTag(x) + clubBadge(x) + clashBadge(x));
+    let place = x._intl
+      ? [x.location, x.us_state && US_ST[x.us_state] && !String(x.location || '').includes(US_ST[x.us_state]) ? US_ST[x.us_state] : '', isWorld ? x.country_name : ''].filter(Boolean).join(', ')
+      : [x.location, x.state && x.state !== x.location ? x.state : ''].filter(Boolean).join(', ');
+    if (x.host && !place.toLowerCase().startsWith(String(x.host).toLowerCase())) place = [x.host, place].filter(Boolean).join(' · ');
+    if (x.host && String(x.name || '').toLowerCase().includes(String(x.host).toLowerCase())) {
+      const h = String(x.host).toLowerCase(), pl = place.toLowerCase();
+      if (pl.startsWith(h)) { const rest = place.slice(String(x.host).length).replace(/^[\s,·]+/, ''); if (rest) place = rest; }
+    }
+    return mcRow(Object.assign({}, x, {host: ''}), place, stb + catTag(x) + (isAU ? clubBadge(x) : '') + clashBadge(x));
   };
-  const head = pageHead('Find an event', 'Field, 3D, Target and Indoor events from the calendars you follow.', BF.cat === 'youth' && BF.scope !== 'g:aba' && PH.youth ? 'youth' : BF.cat === 'come_try' && PH.come_try ? 'come_try' : BF.scope === 'g:aba' ? abaKey(BF.disc === '3D' ? '3d' : 'field') : BF.disc === 'Field' && !['g:aa', 'g:awa'].includes(BF.scope) ? 'aba_field' : {Field:'field','3D':'3d',Target:'target',Indoor:'indoor'}[BF.disc] || 'mixed');
-  const orgHtml = `<section class="panel i-orgs" aria-labelledby="forgH"><h2 class="sec-h" id="forgH">Organisation</h2>
+
+  const ctxTitle = BF.cat && CATS[BF.cat] ? CATS[BF.cat][2] : BF.disc ? (BF.disc === '3D' && isAU ? '3D & ABA' : BF.disc) : 'All events';
+  const headPhoto = BF.cat === 'club' && PH.club ? 'club'
+    : BF.cat === 'youth' && BF.scope !== 'g:aba' && PH.youth ? 'youth'
+    : BF.cat === 'come_try' && PH.come_try ? 'come_try'
+    : BF.cat === 'coaching' && PH.coach ? 'coach'
+    : isAU && BF.scope === 'g:aba' ? abaKey(BF.disc === '3D' ? '3d' : 'field')
+    : BF.disc === 'Field' && PH.field ? 'field'
+    : {Field:'field','3D':'3d',Target:'target',Indoor:'indoor',Clout:'clout'}[BF.disc] || (isAU ? 'mixed' : PH[cHero(cc)] ? cHero(cc) : isUSA ? 'us_field' : '3d');
+  const head = pageHead(
+    BF.cat || BF.disc ? `${ctxTitle} – ${ctryName}` : `Find events – ${ctryName}`,
+    `${total} matching event${total === 1 ? '' : 's'} in ${ctryName}. Use Filters to narrow by organisation, state or discipline.`,
+    headPhoto
+  );
+
+  const nMobFilters = [BF.scope !== 'all', !!BF.state, !!BF.ctry, !!BF.disc, !!BF.cat, isAU && !!BF.ost, isAU && !!BF.club, isAU && !!BF.clubId, !!BF.past, !!BF.hist, !!BF.hideClash].filter(Boolean).length;
+  const fOpen = !!BF.filtersOpen;
+
+  const orgHtml = scopes.length > 1 ? `<section class="panel i-orgs" aria-labelledby="forgH"><h2 class="sec-h" id="forgH">Organisation</h2>
     ${mDrop('Organisation', 'scope', scopes.map(([k, l]) => [k, l, BF.scope === k && !BF.club]))}
-    <div class="chips has-mdrop" role="group" aria-label="Organisation">${scopes.map(([k, l]) => `<button class="chip" data-scope="${esc(k)}" aria-pressed="${BF.scope === k && !BF.club}">${k === 'g:aba' ? abaLogo(32, 'chip-logo') : ''}${esc(l)}</button>`).join('')}</div></section>`;
-  const stHtml = AUS() ? `<section class="panel i-sts" aria-labelledby="fstH"><h2 class="sec-h" id="fstH">State</h2><p class="note">Western Australia includes Archery WA. Archery WA is the state body, so it is not listed with the organisations.</p>${stateChips('State', stOpts, BF.state, 'All states')}</section>` : '';
-  return `${head}<div class="wrap find-flow">${clubNotice()}${orgHtml}${typeSel(BF.cat, tc)}${BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}${stHtml}
+    <div class="chips has-mdrop" role="group" aria-label="Organisation">${scopes.map(([k, l]) => `<button class="chip" data-scope="${esc(k)}" aria-pressed="${BF.scope === k && !BF.club}">${k === 'g:aba' ? abaLogo(32, 'chip-logo') : ''}${esc(l)}</button>`).join('')}</div></section>` : '';
+
+  const stHtml = (isAU || (isUSA && stOpts.length)) ? `<section class="panel i-sts" aria-labelledby="fstH"><h2 class="sec-h" id="fstH">${isUSA ? 'US State' : 'State'}</h2>${isAU ? '<p class="note">Western Australia includes Archery WA. Archery WA is the state body, so it is not listed with the organisations.</p>' : ''}${stateChips(isUSA ? 'US State' : 'State', stOpts, BF.state, 'All states')}</section>` : '';
+
+  const worldCtryHtml = isWorld && worldCtrs.length ? `<section class="panel" aria-labelledby="fwcH"><h2 class="sec-h" id="fwcH">Country</h2><label for="fCtry" class="sr">Country</label><select id="fCtry" aria-label="Country"><option value="">All countries</option>${worldCtrs.map(c => `<option value="${esc(c)}" ${BF.ctry === c ? 'selected' : ''}>${flag(iIso(c))} ${esc(iName(c))}</option>`).join('')}</select></section>` : '';
+
+  const fc = [];
+  if (BF.q) fc.push(['q', 'Search: “' + BF.q.trim() + '”']);
+  if (BF.scope !== 'all') fc.push(['scope', scopeLabel(BF.scope)]);
+  if (isWorld && BF.ctry) fc.push(['ctry', iName(BF.ctry)]);
+  if (BF.state) fc.push(['state', stateLabel(BF.state)]);
+  if (BF.disc) fc.push(['disc', BF.disc]);
+  if (BF.cat) fc.push(['cat', (CATS[BF.cat] || [, , BF.cat])[2]]);
+  if (isAU && BF.ost) fc.push(['ost', (OST[BF.ost] || [, , BF.ost])[2]]);
+  if (isAU && BF.club) fc.push(['club', CLUBF[BF.club] || BF.club]);
+  if (isAU && BF.clubId && CLUB[BF.clubId]) fc.push(['clubId', 'Club: ' + CLUB[BF.clubId].name]);
+  if (BF.day) fc.push(['day', 'On ' + pd(BF.day).toLocaleDateString(LOC(), {day: 'numeric', month: 'short'})]);
+  if (BF.past) fc.push(['past', 'Showing finished']);
+  if (BF.hist) fc.push(['hist', 'Historical']);
+  if (BF.hideClash) fc.push(['hideClash', 'Hiding clashes']);
+
+  return `${head}<div class="wrap find-flow">
+    <div class="find-back-bar">
+      <button type="button" class="btn alt find-back-btn" id="findBackTiles">← All categories</button>
+      <span class="find-ctx">${ctryFlag} ${esc(ctryName)}${ctxTitle ? ' · ' + esc(ctxTitle) : ''}</span>
+    </div>
+    <div class="find-mob-bar">
+      <label for="q" class="sr">Search events in ${esc(ctryName)}</label>
+      <input type="search" id="q" placeholder="Search ${esc(ctryName)} events, clubs, towns…" value="${esc(BF.q)}" aria-label="Search events in ${esc(ctryName)}" enterkeyhint="search">
+      <button type="button" id="findFilterToggle" class="btn alt find-filter-btn" aria-expanded="${fOpen}" aria-controls="findFiltersDrawer">⚙ Filters${nMobFilters ? ` <span class="ffb-cnt">${nMobFilters}</span>` : ''}</button>
+    </div>
+    ${fc.length ? `<div class="find-active" aria-label="Active filters">${fc.map(([k, l]) => `<button type="button" class="fa-chip" data-fx="${esc(k)}" aria-label="Remove filter: ${esc(l)}">${esc(l)} <span aria-hidden="true">✕</span></button>`).join('')}<button type="button" class="fa-clear" data-fx="all-clear">Clear all</button></div>` : ''}
+    <div id="findFiltersDrawer" class="find-filters-drawer${fOpen ? ' is-open' : ''}">
+      ${isAU ? clubNotice() : ''}${orgHtml}${stHtml}${worldCtryHtml}${typeSel(BF.cat, tc, !!(BF.disc || BF.cat))}${isAU && BF.cat === 'club' ? clubDrop(BF, x => !isPast(x) || BF.past) : ''}
+      <section class="panel find-more-filters" aria-label="More filters"><div class="filters">
+        ${isAU ? `<label for="ost" class="sr">Organisation status</label><select id="ost" aria-label="Organisation status"><option value="">All – any status</option>${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${BF.ost === k ? 'selected' : ''}>${v[0]} ${v[2]}</option>`).join('')}</select>` : ''}
+        <label for="disc" class="sr">Discipline</label><select id="disc" aria-label="Discipline"><option value="">All disciplines</option>${discs.map(d => `<option ${BF.disc === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
+        <div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Show finished</label>
+        ${isAU ? `<label class="chk"><input type="checkbox" id="hist" ${BF.hist ? 'checked' : ''}> Show historical</label>` : ''}
+        ${myD.length ? `<label class="chk hide-clash"><input type="checkbox" id="hideClash" ${BF.hideClash ? 'checked' : ''}> ⚠️ Hide clashes with my events${BF.hideClash ? '' : ` (${nClash})`}</label>` : ''}</div>
+      </div></section>
+    </div>
     <section class="panel i-cal" id="findCal" aria-labelledby="fcalH"><h2 class="sec-h" id="fcalH">Calendar</h2>
-    <div class="browse"><div class="filters"><input type="search" id="q" placeholder="Search event, club, town…" value="${esc(BF.q)}" aria-label="Search events" enterkeyhint="search">
-      ${Q ? `<p class="qcount" id="qCount" aria-live="polite">${total ? `${total} event${total !== 1 ? 's' : ''} match “${esc(BF.q.trim())}”` : `No events match “${esc(BF.q.trim())}”.`} <a href="#/search?q=${esc(encodeURIComponent(BF.q.trim()))}" class="gs-all">Search every country, club and organisation →</a></p>` : ''}
-      <label for="ost" class="sr">Organisation status</label><select id="ost" aria-label="Organisation status"><option value="">All – any status</option>${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${BF.ost === k ? 'selected' : ''}>${v[0]} ${v[2]}</option>`).join('')}</select>
-      <label for="disc" class="sr">Discipline</label><select id="disc" aria-label="Discipline"><option value="">All disciplines</option>${discs.map(d => `<option ${BF.disc === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
-      <div class="filter-checks"><label class="chk"><input type="checkbox" id="past" ${BF.past ? 'checked' : ''}> Show finished</label>
-      <label class="chk"><input type="checkbox" id="hist" ${BF.hist ? 'checked' : ''}> Show historical</label>
-      ${myD.length ? `<label class="chk hide-clash"><input type="checkbox" id="hideClash" ${BF.hideClash ? 'checked' : ''}> ⚠️ Hide clashes with my events${BF.hideClash ? '' : ` (${nClash})`}</label>` : ''}</div>
-      <p class="note"><a href="#/historical">Historical events</a> such as Brisbane 1982 and Delhi 2010 Commonwealth Games archery stay off the upcoming calendar.</p>
+    <div class="browse"><div class="filters find-status-notes">
+      ${SM ? smartBrowseBanner(SP, smartRelaxed, total) : ''}${BF.q.trim() ? `<p class="qcount" id="qCount" aria-live="polite">${total ? `${total} event${total !== 1 ? 's' : ''} match “${esc(BF.q.trim())}”` : `No events match “${esc(BF.q.trim())}”.`} <a href="#/search?q=${esc(encodeURIComponent(BF.q.trim()))}" class="gs-all">Search every country, club and organisation →</a></p>` : ''}
       ${showPastNote ? `<p class="note" id="pastNote">◷ No upcoming events match – showing finished events.</p>` : ''}
-      ${BF.clubId && CLUB[BF.clubId] ? `<p class="club-filter"><button type="button" class="chip" id="clubChipX" aria-pressed="true" aria-label="Remove club filter ${esc(CLUB[BF.clubId].name)}">Club: ${esc(CLUB[BF.clubId].name)} ✕</button></p>` : ''}
-      ${active.length && total ? `<p class="note" id="activeF">Filtered by: ${active.join(' · ')}</p><button type="button" class="btn gold f-back" id="clearF2">← Back to all events</button>` : ''}
+      ${isAU && BF.clubId && CLUB[BF.clubId] ? `<p class="club-filter"><button type="button" class="chip" id="clubChipX" aria-pressed="true" aria-label="Remove club filter ${esc(CLUB[BF.clubId].name)}">Club: ${esc(CLUB[BF.clubId].name)} ✕</button></p>` : ''}
       ${!total && active.length ? `<div class="empty">No events match: ${active.join(' · ')}. <button class="btn alt" id="clearF">✕ Clear filters</button></div>` : ''}
-      <p class="note" id="countNote">${total} event${total !== 1 ? 's' : ''} on this calendar. Change ${AUS() ? 'states &amp; organisations' : 'countries &amp; bodies'} in <a href="#/settings">Settings</a>.${nHiddenClub ? ` <span id="clubOnlyNote">${nHiddenClub} club-only event${nHiddenClub !== 1 ? 's' : ''} (club championships, members only) hidden – add your club in <a href="#/clubs">My clubs</a> to see them.</span>` : ''}</p></div></div>
-    ${champQ ? champStrip(list, browseRow) : ''}
-    ${monthCal('find-au', list, browseRow, {sig: [BF.q, BF.scope, BF.state, BF.disc, BF.cat, BF.ost, BF.club, BF.clubId, BF.mc, BF.past, BF.hideClash, BF.day].join('|'), cc: 'AUS', past: x => x._intl ? iPast(x) : isPast(x), label: 'Find events'})}
+    </div></div>
+    ${isAU && champQ ? champStrip(list, browseRow) : ''}
+    ${monthCal('find-' + cc.toLowerCase(), list, browseRow, {sig: [cc, BF.q, BF.scope, BF.ctry, BF.state, BF.disc, BF.cat, BF.ost, BF.club, BF.clubId, BF.mc, BF.past, BF.hideClash, BF.day].join('|'), cc: isWorld ? homeCode() : cc, past: pastFn, label: `Find events – ${ctryName}`, mobileListFirst: true, findUx: true})}
+    <p class="note" id="countNote">${total} event${total !== 1 ? 's' : ''} in ${esc(ctryName)}. ${isAU ? 'Change states &amp; organisations in <a href="#/settings">Settings</a>.' : 'Switch countries anytime using the gold flag button above.'}${nHiddenClub ? ` <span id="clubOnlyNote">${nHiddenClub} club-only event${nHiddenClub !== 1 ? 's' : ''} hidden – add your club in <a href="#/clubs">My clubs</a> to see them.</span>` : ''}</p>
     ${undated.length ? `<details class="mc-tba"><summary>Dates not published yet (${undated.length})</summary>${undated.map(browseRow).join('')}</details>` : ''}
     ${adSlot('feed')}</section></div>`;
 }
-function bindBrowse(){
+function bindBrowse(arg){
+  const cc = browseCountryCode(arg);
+  const mcalKey = 'find-' + cc.toLowerCase();
+  const q = $('#q');
+  if (q) {
+    q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(bindBrowse.t); BF.q = q.value; if (BF.q.trim()) BF.allEvents = true; render(); const n = $('#q'); if (n) n.blur(); } };
+    q.oninput = () => {
+      BF.q = q.value; gcSearch(q.value); clearTimeout(bindBrowse.t);
+      bindBrowse.t = setTimeout(() => {
+        if (!(location.hash || '').startsWith('#/browse')) return;
+        BF.typing = true; render(); BF.typing = false;
+        const n = $('#q'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+      }, 250);
+    };
+  }
+  document.querySelectorAll('[data-ftile-disc]').forEach(b => b.onclick = () => {
+    resetBrowseFilters();
+    BF.disc = b.dataset.ftileDisc;
+    render(); window.scrollTo(0, 0);
+  });
+  document.querySelectorAll('[data-ftile-cat]').forEach(b => b.onclick = () => {
+    resetBrowseFilters();
+    BF.cat = b.dataset.ftileCat;
+    render(); window.scrollTo(0, 0);
+  });
+  const ba = $('#findBrowseAll');
+  if (ba) ba.onclick = () => { resetBrowseFilters(); BF.allEvents = true; render(); window.scrollTo(0, 0); };
+  const bk = $('#findBackTiles');
+  if (bk) bk.onclick = () => { resetBrowseFilters(); render(); window.scrollTo(0, 0); };
+
+  const ft = $('#findFilterToggle'), fd = $('#findFiltersDrawer');
+  if (ft && fd) {
+    ft.onclick = () => { BF.filtersOpen = !BF.filtersOpen; fd.classList.toggle('is-open', BF.filtersOpen); ft.setAttribute('aria-expanded', String(BF.filtersOpen)); if (BF.filtersOpen) { const first = fd.querySelector('select,button,input'); first && first.focus(); } };
+    fd.addEventListener('keydown', e => { if (e.key === 'Escape' && BF.filtersOpen) { BF.filtersOpen = false; fd.classList.remove('is-open'); ft.setAttribute('aria-expanded', 'false'); ft.focus(); } });
+  }
   const toCal = () => { const r = $('#findCal'); if (r) r.scrollIntoView({block: 'start', behavior: 'smooth'}); };
-  const q = $('#q'); q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(bindBrowse.t); BF.q = q.value; render(); const n = $('#q'); if (n) n.blur(); toCal(); } };
-  q.oninput = () => { BF.q = q.value; gcSearch(q.value); clearTimeout(bindBrowse.t); bindBrowse.t = setTimeout(() => { if (!(location.hash || '').startsWith('#/browse')) return; BF.typing = true; render(); BF.typing = false; const n = $('#q'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); };
-  document.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => { BF.scope = b.dataset.scope; BF.club = ''; BF.clubId = ''; BF.disc = ''; render(); });
-  document.querySelectorAll('[data-pst]').forEach(b => b.onclick = () => { BF.state = b.dataset.pst; render(); toCal(); });
+  const ssc = $('#ssClear'); if (ssc) ssc.onclick = () => { BF.q = ''; render(); };
+  document.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => { BF.scope = b.dataset.scope; BF.club = ''; BF.clubId = ''; BF.findMon = ''; render(); });
+  document.querySelectorAll('[data-pst]').forEach(b => b.onclick = () => { BF.state = b.dataset.pst; BF.findMon = ''; render(); toCal(); });
   document.querySelectorAll('[data-clubf]').forEach(b => b.onclick = () => { BF.club = BF.club === b.dataset.clubf ? '' : b.dataset.clubf; render(); });
+  const fcSel = $('#fCtry'); if (fcSel) fcSel.onchange = e => { BF.ctry = e.target.value; BF.findMon = ''; render(); };
   bindClubNotice();
-  const clr = () => { Object.assign(BF, {day:'', q:'', disc:'', cat:'', ost:'', state:'', club:'', clubId:'', mc:false, limit:60}); if (S.states.length) { S.states = []; save(); } render(); };
+  const clr = () => { resetBrowseFilters(); if (S.states.length) { S.states = []; save(); } render(); window.scrollTo(0, 0); };
   ['#clearF', '#clearF2'].forEach(s => { const b = $(s); if (b) b.onclick = clr; });
   const cx = $('#clubChipX'); if (cx) cx.onclick = () => { BF.clubId = ''; render(); };
-  $('#disc').onchange = e => { BF.disc = e.target.value; render(); };
-  document.querySelectorAll('[data-tcat]').forEach(b => b.onclick = () => {
-    if (b.dataset.tcat === 'club') { location.hash = '#/calendars/club-events' + (BF.state ? '?st=' + BF.state : ''); return; }
-    BF.cat = b.dataset.tcat; render();
-  });
+  const ds = $('#disc'); if (ds) ds.onchange = e => { BF.disc = e.target.value; BF.findMon = ''; render(); };
+  document.querySelectorAll('[data-tcat]').forEach(b => b.onclick = () => { BF.cat = b.dataset.tcat; BF.findMon = ''; render(); });
   bindClubDrop(BF);
-  $('#ost').onchange = e => { BF.ost = e.target.value; render(); };
-  $('#past').onchange = e => { BF.past = e.target.checked; render(); };
+  const ost = $('#ost'); if (ost) ost.onchange = e => { BF.ost = e.target.value; render(); };
+  const past = $('#past'); if (past) past.onchange = e => { BF.past = e.target.checked; render(); };
   const hist = $('#hist'); if (hist) hist.onchange = e => { BF.hist = e.target.checked; if (BF.hist) BF.past = true; render(); };
   const hc = $('#hideClash'); if (hc) hc.onchange = e => { BF.hideClash = e.target.checked; render(); };
   bindMcal();
+  const fel = $('#findEvList'); if (fel) { fel.open = !!BF.findListOpen; fel.addEventListener('toggle', () => { BF.findListOpen = fel.open; }); }
+  const fm = $('#findMore'); if (fm) fm.onclick = () => { const pg = innerWidth <= 760 ? 15 : 24; BF.findN = (BF.findN || pg) + pg; const y = scrollY; render(); scrollTo(0, y); const nb = $('#findMore'); if (nb) nb.focus({preventScroll: true}); };
+  document.querySelectorAll('[data-findmon]').forEach(b => b.onclick = () => { const t = document.getElementById('findMon-' + b.dataset.findmon); if (t) { t.scrollIntoView({block: 'start', behavior: 'smooth'}); return; } BF.findMon = b.dataset.findmon || ''; const st = MCAL[mcalKey]; if (st) { st.d = ''; if (BF.findMon) st.m = BF.findMon; } const y = scrollY; render(); scrollTo(0, y); });
+  document.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => {
+    const k = b.dataset.fx;
+    if (k === 'all-clear') { resetBrowseFilters(); if (S.states.length) { S.states = []; save(); } render(); window.scrollTo(0, 0); return; }
+    if (k === 'q') BF.q = '';
+    else if (k === 'state') BF.state = '';
+    else if (k === 'ctry') BF.ctry = '';
+    else if (k === 'disc') BF.disc = '';
+    else if (k === 'cat') { BF.cat = ''; BF.mc = false; }
+    else if (k === 'ost') BF.ost = '';
+    else if (k === 'club') BF.club = '';
+    else if (k === 'clubId') BF.clubId = '';
+    else if (k === 'day') BF.day = '';
+    else if (k === 'scope') BF.scope = 'all';
+    else if (k === 'past') { BF.past = false; BF.hist = false; }
+    else if (k === 'hist') BF.hist = false;
+    else if (k === 'hideClash') BF.hideClash = false;
+    else if (k === 'sstates') { S.states = []; save(); }
+    BF.findMon = '';
+    render();
+  });
 }
-
 function myEntry(x){
   const s = ST(x.id), en = S.entries[x.id] || {};
   return `<div class="myent" id="myEntry"><h2 class="sec">My entry</h2>
@@ -1168,7 +1560,7 @@ function rankingNote(x){
 function lkScoresBox(x){
   if (!x || !x.results_url) return '';
   const nightSpecific = x.night >= 1 && x.night <= 6;
-  const home = x.source_url || 'https://scoretool.archerycalendars.com/#lk-home';
+  const home = x.source_url || 'https://nfstride1-ux.github.io/scoretool-demo/#lk-home';
   const label = nightSpecific ? ('ScoreTool results · Night ' + x.night) : 'ScoreTool league page';
   const note = x.results_note || (nightSpecific
     ? 'Opens this night’s scores and the best-4 standings. Anyone can view the registered list, scoresheets, ladder and pot. Scoring is only for registered archers in ScoreTool.'
@@ -1311,7 +1703,7 @@ function vShoot(id){
     ${flyerCard(x)}
     ${lineTimesBox(x)}
     ${ifaaVideoBox(x)}
-    ${regSection(x)}
+    ${regSection(x, regU)}
     ${payBox(x)}
     <section class="panel"><h2 class="sec">Event details</h2><dl class="kv">
       <dt>When</dt><dd>${esc(range(x))}${I ? `<br><span class="note">Dates are local to the venue${tzTxt ? ' (' + esc(tzTxt) + ')' : ''}.</span>` : ''}${x.date_note ? '<br><span class="note">⚠ Dates differ between sources – see the note above.</span>' : ''}</dd>
@@ -1351,8 +1743,8 @@ function vShoot(id){
 function bindShoot(id){
   const bl = $('#backLink');
   if (bl && CALBACK) { bl.href = CALBACK; bl.addEventListener('click', e => { e.preventDefault(); history.back(); }); }
-  const rt = $('#resTables'); if (rt) fetch('data/results/' + id.replace(/[^A-Za-z0-9_.-]/g, '_') + '.json').then(r => r.json()).then(j => { RES[id].groups = j.groups; rt.innerHTML = resTables(RES[id], 2); if (/[?&]r=1/.test(location.hash)) { const b = $('#results'); if (b) b.scrollIntoView({block: 'start'}); } }).catch(() => { rt.innerHTML = '<p class="note">Couldn\'t load the scores – use the link below.</p>'; });
-  if (/[?&]r=1/.test(location.hash)) setTimeout(() => { const r = $('#results'); if (r) r.scrollIntoView({block: 'start'}); }, 30);
+  const rt = $('#resTables'); if (rt) fetch('data/results/' + id.replace(/[^A-Za-z0-9_.-]/g, '_') + '.json').then(r => r.json()).then(j => { RES[id].groups = j.groups; rt.innerHTML = resTables(RES[id], 2);  }).catch(() => { rt.innerHTML = '<p class="note">Couldn\'t load the scores – use the link below.</p>'; });
+  // ?r=1 (past event) no longer jumps down to Results: the page opens at the top with the title visible (owner 26 Dec 2026).
   const sb = $('#saveBtn'); if (sb) sb.onclick = () => toggleSave(id);
   bindToggles($('#view'));
   const lt = $('#lineTimes');
@@ -1451,17 +1843,19 @@ function vCalendar(){
   const done = x => endMs(x) <= Date.now(), byEnd = (a, b) => endMs(a) - endMs(b) || ((a.start_date || '') < (b.start_date || '') ? -1 : 1);
   const split = L => [L.filter(x => !done(x)), L.filter(done).sort(byEnd)];
   const up = mine.filter(x => !done(x)), past = mine.filter(done).sort(byEnd), [mUp, mPast] = split(inMonth);
-  return `${pageHead('My events', 'Your saved events, month by month.', 'target')}<div class="wrap narrow"><a class="btn gold block mcc-quick" href="#/cards">🪪 My membership cards${MCD.list.length ? ` (${MCD.list.length})` : ''}</a>  <div class="calnav"><button id="pm" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button id="nm" aria-label="Next month">›</button></div>
+  return `${PH.my_events ? `<section class="phead myevents-head"><div class="wrap"><h1>My events</h1><p>Your saved events, month by month.</p></div></section>` : pageHead('My events', 'Your saved events, month by month.', 'target')}<div class="wrap narrow"><a class="btn gold block mcc-quick" href="#/cards">🪪 My membership cards${MCD.list.length ? ` (${MCD.list.length})` : ''}</a>  <div class="calnav"><button id="pm" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button id="nm" aria-label="Next month">›</button></div>
   <div class="grid">${g}</div>
   ${CD && CD.slice(0, 7) === iso(first).slice(0, 7) ? dayPanel(CD, byDay[CD] || []) : ''}
   ${clashPairsHtml()}
   <div class="legend"><span class="b lg-day">club logo</span><span class="b lg-day">✓ entered</span><span class="b lg-day">✓$ entered + paid</span><span class="b lg-today">□ today</span>${followed().length ? '<span class="b lg-day"><span class="fdot lg" aria-hidden="true"></span> your clubs</span>' : ''}</div><p class="note">Tap any day to see events from your clubs. Tap a finished day to see the results.</p>
   ${inMonth.length ? `${mUp.length ? `<details class="past-shoots"><summary><h2 class="sec-h">Next to come in ${MONL[m]} (${mUp.length})</h2></summary><div class="mcl-list">${mUp.map(x => mcRow(x, [x.location, x.state || x.country_name].filter(Boolean).join(', '), ST(x.id) === 'paid' ? '<span class="b paid">✓$ Paid</span>' : ST(x.id) === 'entered' ? '<span class="b ent">✓ Entered</span>' : '')).join('')}</div></details>` : ''}
   ${mPast.length ? `<details class="past-shoots"><summary><h2 class="sec-h">Past in ${MONL[m]} (${mPast.length})</h2></summary><div class="mcl-list">${mPast.map(x => mcRow(x, [x.location, x.state || x.country_name].filter(Boolean).join(', '), (ST(x.id) === 'paid' ? '<span class="b paid">✓$ Paid</span>' : ST(x.id) === 'entered' ? '<span class="b ent">✓ Entered</span>' : '') + '<span class="b past">Finished</span>')).join('')}</div></details>` : ''}` : `<p class="note">Nothing saved in ${MONL[m]}. Use the arrows to change month.</p>`}
+  ${myEntriesPanel()}
   ${up.length ? `<button class="btn block" id="icsAll">▦ Export all to phone calendar (.ics)</button>` : `<div class="empty">Nothing saved yet. Tap ☆ on events in <a href="#/browse">Find events</a>.</div>`}</div>`;
 }
 function bindCalendar(){
-  document.querySelectorAll('.grid [data-day]').forEach(c => { c.onclick = () => { const k = c.dataset.day; const evs = [...(dayMine[k] || []), ...(followed().length ? folOnDay(k) : [])].filter((x, i, a) => a.findIndex(y => y.id === x.id) === i); if (evs.length === 1 && !(CSHOOT[k] || []).length) { openShootFromCal(evs[0].id, k < iso(today()) || isPast(evs[0])); return; } CD = CD === k ? '' : k; render(); const p = $('#dayPanel'); if (p) p.scrollIntoView({block: 'nearest', behavior: 'smooth'}); };
+  document.querySelectorAll('.grid [data-day]').forEach(c => { c.onclick = () => { const k = c.dataset.day; const evs = [...(dayMine[k] || []), ...(followed().length ? folOnDay(k) : [])].filter((x, i, a) => a.findIndex(y => y.id === x.id) === i); CD = CD === k ? '' : k;   // any day (1 event or many) opens the inline day panel; never jump to the event page (owner 26 Dec 2026)
+    render(); const p = $('#dayPanel'); if (p) p.scrollIntoView({block: 'nearest', behavior: 'smooth'}); };
     c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } }; });
   const dx = $('#dpX'); if (dx) dx.onclick = () => { CD = ''; render(); };
   const df = $('#dpFind'); if (df) df.onclick = () => { Object.assign(BF, {day: df.dataset.day, state: df.dataset.st || '', q: '', disc: '', cat: '', ost: '', club: '', clubId: '', mc: false, scope: 'all', past: false, limit: 60}); };
@@ -1470,6 +1864,17 @@ function bindCalendar(){
   const a = $('#icsAll'); if (a) a.onclick = () => downloadIcs(mySavedEvents().filter(x => x && x.start_date && !isPast(x)), 'my-archery-shoots');
 }
 
+function myEntriesPanel(){
+  const ids = Object.keys(S.saved).filter(id => BYID[id] && !BYID[id].info_only);
+  const by = st => ids.filter(id => ST(id) === st).map(id => BYID[id]);
+  const pastOf = x => x._intl ? iPast(x) : isPast(x);
+  const paid = by('paid'), ent = by('entered').filter(x => !pastOf(x)), todo = by('none').filter(x => !pastOf(x));
+  const tot = {}; paid.forEach(x => { const e = S.entries[x.id]; const v = e && parseFloat(e.amount); if (!isNaN(v)) tot[e.currency || 'AUD'] = (tot[e.currency || 'AUD'] || 0) + v; });
+  const totTxt = Object.keys(tot).length ? Object.entries(tot).map(([c, v]) => `${c} ${v.toFixed(2)}`).join(' + ') : '';
+  const byDate = (a, b) => (a.entry_close_date || a.start_date || '9') < (b.entry_close_date || b.start_date || '9') ? -1 : 1;
+  const buckets = [['☐ Still to enter', todo, 'ent-todo'], ['$ Entered – still to pay', ent, 'ent-pay'], ['✓$ Entered + paid', paid, 'ent-paid']].map(([h, L, k]) => `<h3>${h} (${L.length})</h3>${L.length ? `<div class="mcl-list">${L.slice().sort(byDate).map(x => { const e = S.entries[x.id] || {}; const extra = k === 'ent-paid' ? `<span class="b paid">$ Paid${e.amount ? ' ' + esc(e.currency || 'AUD') + ' ' + esc(e.amount) : ''}</span>` : k === 'ent-pay' ? '<span class="b ent">✓ Entered</span>' : '<span class="b">☐ To enter</span>'; return mcRow(x, [x.location, x.state || x.country_name].filter(Boolean).join(', '), extra); }).join('')}</div>` : `<p class="note">${k === 'ent-todo' ? 'Nothing waiting. 👍' : k === 'ent-pay' ? 'Nothing to pay.' : 'Tick “I’ve entered” and “I’ve paid” on any event to track it here.'}</p>`}`).join('');
+  return `<details class="past-shoots my-entries-sec" id="myEntriesSec"><summary><h2 class="sec-h">Entries &amp; payments (${ids.length}${totTxt ? ' · ' + esc(totTxt) : ''})</h2></summary><div class="panel dark"><div class="kicker">Total entry fees recorded</div><div class="big">${totTxt || '—'}</div></div>${buckets}</details>`;
+}
 function vEntries(){
   setTitle('Entries & payments');
   const ids = Object.keys(S.saved).filter(id => BYID[id] && !BYID[id].info_only);
@@ -1492,21 +1897,27 @@ function vSettings(){
   const ausHtml = `<h2>States &amp; territories</h2><p class="note">Pick the states you shoot in. Leave all unticked to see the whole of Australia. National events always show.</p>
   <div class="list-check">${STATES.map(([c, n]) => `<label><input type="checkbox" data-s="${c}" ${S.states.includes(c) ? 'checked' : ''}> <span style="flex:1">${n} (${c})</span><span class="note">${cnt(x => x.state_code === c)} events</span></label>`).join('')}</div>
   <h2>Organisations</h2><div class="list-check">${GROUPS.map(([g, n, d]) => `<label><input type="checkbox" data-g="${g}" ${S.groups.includes(g) ? 'checked' : ''}> <span style="flex:1"><b>${n}</b><br><span class="note">${d}</span></span><span class="note">${cnt(x => x.org_group === g)} events</span></label>`).join('')}</div>`;
-  return `${pageHead('Settings', 'Choose your clubs, calendars and reminders.', 'indoor')}<div class="wrap narrow">${clubSettings()}${AUS() ? ausHtml : `<h2>Countries</h2><p class="note">Shows each country's national calendar. Pick as many as you like.</p>
+  return `<section class="phead settings-head"><div class="wrap"><h1>Settings</h1><p>Choose your clubs, calendars and reminders.</p></div></section>
+<div class="wrap settings-wrap"><div class="settings-grid">
+<section class="settings-card settings-clubs">${clubSettings()}</section>
+<section class="settings-card settings-scope">${AUS() ? ausHtml : `<h2>Countries</h2><p class="note">Shows each country's national calendar. Pick as many as you like.</p>
   <input type="search" id="cq" placeholder="Find a country…" aria-label="Find a country">
   <div class="list-check" id="clist">${countries.map(([c, n]) => `<label data-n="${esc(n.toLowerCase())}"><input type="checkbox" data-c="${c}" ${S.countries.includes(c) ? 'checked' : ''}> <span style="flex:1">${esc(n)}</span><span class="note">${counts[c] ? counts[c] + (counts[c] === 1 ? ' event' : ' events') : 'no calendar yet'}</span></label>`).join('')}</div>
   <h2>Organisations &amp; series</h2>
   <div class="list-check">${bodies.map(o => `<label><input type="checkbox" data-o="${o.id}" ${S.orgs.includes(o.id) ? 'checked' : ''}> <span style="flex:1">${esc(o.name)}</span></label>`).join('')}
-    <label><input type="checkbox" id="world" ${S.world ? 'checked' : ''}> <span style="flex:1"><b>🌐 World &amp; major events</b><br><span class="note">World Cup, Worlds, Indoor World Series, Vegas, Lancaster, TAC, ASA, Masters, Olympics</span></span></label></div>`}
+    <label><input type="checkbox" id="world" ${S.world ? 'checked' : ''}> <span style="flex:1"><b>🌐 World &amp; major events</b><br><span class="note">World Cup, Worlds, Indoor World Series, Vegas, Lancaster, TAC, ASA, Masters, Olympics</span></span></label></div>`}</section>
+<section class="settings-card settings-reminders">
   <h2>Reminders</h2>
   <label for="rd">Remind me this many days before an event</label><input id="rd" value="${esc(S.remindDays.join(', '))}">
   <label for="cd">…and before entries close (if not entered)</label><input id="cd" value="${esc(S.closeDays.join(', '))}">
   <p class="note">Phone notifications: <b>${esc(perm)}</b>. On iPhone, first tap Share → “Add to Home Screen”, then open from the icon (needs iOS 16.4+).</p>
   <button class="btn block" id="notif">🔔 ${S.notify && perm === 'granted' ? 'Notifications on – send a test' : 'Turn on notifications'}</button>
-  ${S.notify ? `<button class="btn alt block" id="notifOff">🔕 Turn notifications off</button>` : ''}
+  ${S.notify ? `<button class="btn alt block" id="notifOff">🔕 Turn notifications off</button>` : ''}</section>
+<section class="settings-card settings-backup">
   <h2>Backup</h2><p class="note">${AUTH.on && AUTH.user && AUTH.sync && AUTH.sync.linked() ? 'Your events and entries are saved on this device and synced to your <a href="#/account">account</a>.' : 'Your events and entries are stored only on this device.'}${AUTH.on && !AUTH.user ? ' <a href="#/account">Sign in</a> to keep them on all your devices.' : ''}</p>
   <div class="row"><button class="btn alt" id="exp">⇩ Export backup</button><label class="btn alt" style="margin:0">⇧ Import<input type="file" id="imp" accept="application/json" hidden></label></div>
-  <p class="note">Data: ${EV.length} events from ${ORGS.length} organisations. Sources: ${AUS() ? 'World Archery calendar (Australian events),' : 'World Archery calendar,'} ABA 2026 National Calendar, Archery Australia, Archery WA, organiser sites. ${dataCheckedLabel()}</p></div>`;
+  <p class="note">Data: ${EV.length} events from ${ORGS.length} organisations. Sources: ${AUS() ? 'World Archery calendar (Australian events),' : 'World Archery calendar,'} ABA National Shoot Calendars, Archery Australia, Archery WA, organiser sites. ${dataCheckedLabel()}</p></section>
+</div></div>`;
 }
 function bindSettings(){
   bindClubPicker();
@@ -1624,12 +2035,17 @@ function downloadIcs(list, name){
 function dl(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 
 /* ---------- org calendars (rebuilt from our data) ---------- */
-const CALS = {aba:{name:'ABA', full:'Australian Bowhunters Association', src:'ABA 2026 National Calendar (12 Jun 2026)', url:'https://www.bowhunters.org.au/aba-shoot-calendar/', by:'Branch'},
+const CALS = {aba:{name:'ABA', full:'Australian Bowhunters Association', src:'ABA National Shoot Calendars 2026 and 2027', url:'https://www.bowhunters.org.au/aba-shoot-calendar/', by:'Branch'},
   aa:{name:'Archery Australia', full:'Archery Australia (national, state and club events)', src:'Archery Australia events + World Archery calendar (Australian events)', url:'https://www.archery.org.au/events/', by:'State'},
   awa:{name:'Archery WA', full:'Archery WA (state events, QREs and club events)', src:'Archery WA events', url:'https://www.archerywa.com.au/', by:'State'},
-  taa:{name:'TAA', full:'Traditional Archery Australia (musters and club events)', src:'TAA Club Events Calendar 2026 + club event calendars', url:'https://www.traditionalarcheryaustralia.org/club-shoot-calendars', by:'State'}};
+  taa:{name:'TAA', full:'Traditional Archery Australia (musters and club events)', src:'TAA Club Events Calendar 2026 + club 2027 calendars', url:'https://www.traditionalarcheryaustralia.org/club-shoot-calendars', by:'State'}};
 let CF = {org:'aba', where:'', disc:'', cat:'', club:'', mc:false, past:true};
-const calWhere = x => x.org_group === 'aba' ? (x.branch ? `${x.branch} – ${x.branch_name || ''}` : (x.state_code || '')) : (x.state_code || '');
+/* ABA branch for the branch picker. An ABA event with no branch tag used to fall back to its bare state code, which made stray
+   tiles ("WA" beside "J – WA", plus "NSW", "QLD", "VIC") that hid the branch's events. States with one branch map to it;
+   a multi-branch state with no branch stays on "All branches" only, never as its own tile. */
+const ABA_BRANCHES = {A: 'NT', B: 'QLD (North)', C: 'QLD (Central)', D: 'QLD (South)', E: 'NSW (North)', F: 'NSW (South) / ACT', G: 'VIC (East)', H: 'VIC (West)', I: 'SA', J: 'WA'};
+const abaBranchOf = x => { if (x.branch) return x.branch; const bs = Object.keys(ABA_BRANCHES).filter(b => ABA_BRANCHES[b] === x.state_code || ABA_BRANCHES[b].startsWith(x.state_code + ' ')); return bs.length === 1 ? bs[0] : ''; };
+const calWhere = x => { if (x.org_group !== 'aba') return x.state_code || ''; const b = abaBranchOf(x); return b ? `${b} – ${ABA_BRANCHES[b] || x.branch_name || ''}` : ''; };
 /* ---------- Month calendar (owner 4 Nov 2026, items 1–2): each organisation and each country page shows a real month grid
    instead of one long list. ‹ › change month; tap a day to see just that day; the month's events are listed under the grid.
    Built only from the events already loaded (data/events.json / data/intl.json): nothing invented. ---------- */
@@ -1680,21 +2096,91 @@ function monthCal(key, list, row, o = {}){
     g += ev.length ? `<button type="button" class="${cls}" data-mcd="${k}"${ev.length === 1 ? ` data-mcid="${esc(ev[0].id)}"` : ''} aria-pressed="${st.d === k}" aria-label="${esc(lbl)}">${hosts.html}<span class="mc-n">${d}</span>${ev.length > 1 ? `<span class="mc-cnt" aria-hidden="true">${ev.length}</span>` : ''}<span class="mc-evs" aria-hidden="true">${ev.slice(0, 3).map(x => `<span>${esc(x.name)}</span>`).join('')}${ev.length > 3 ? `<span class="mc-more">+${ev.length - 3} more</span>` : ''}</span></button>`
       : `<div class="${cls}"><span class="mc-n">${d}</span></div>`;
   }
+  if (o.findUx) {
+    // Find events (owner 26 Dec 2026): "Calendars aren't just the month we are in. All months show".
+    // Every month from this month through the last month with a matching event is drawn, one grid under another.
+    const lastM = mons.filter(k => BF.past || BF.hist || k >= tm).pop() || tm;
+    const firstM = (BF.past || BF.hist) && mons.length && mons[0] < tm ? mons[0] : tm;
+    const months = []; for (let k = firstM; k <= lastM; k = mcAdd(k, 1)) months.push(k);
+    const years = [...new Set(months.map(k => k.slice(0, 4)))];
+    const sunW = SUN_WEEK.includes(o.cc || homeCode());
+    const wd = (sunW ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']).map(d => `<div class="mc-wd" aria-hidden="true">${d}</div>`).join('');
+    const dayPanel = km => {
+      if (!st.d || st.d.slice(0, 7) !== km) return '';
+      const evs = byDay[st.d] || [];
+      const txt = pd(st.d).toLocaleDateString(LOC(), {weekday: 'long', day: 'numeric', month: 'long'});
+      return `<div class="find-day-panel" id="findDayPanel"><div class="mc-lh"><h3>${esc(txt)} <small>${evs.length} event${evs.length === 1 ? '' : 's'}</small></h3><button type="button" class="btn alt sm" data-mcd="${st.d}">Close</button></div>${evs.map(row).join('') || '<p class="note">No events on this day.</p>'}</div>`;
+    };
+    const monthBlock = km => {
+      const [yy, mm] = km.split('-').map(Number), first = new Date(yy, mm - 1, 1);
+      const lead = sunW ? first.getDay() : (first.getDay() + 6) % 7, dim = new Date(yy, mm, 0).getDate();
+      let gg = wd;
+      for (let i = 0; i < lead; i++) gg += '<div class="mc-c mc-o" aria-hidden="true"></div>';
+      for (let d = 1; d <= dim; d++) {
+        const k = iso(new Date(yy, mm - 1, d)), ev = byDay[k] || [], cls = `mc-c${ev.length ? ' has' : ''}${k === tk ? ' t' : ''}${st.d === k ? ' sel' : ''}${ev.length && ev.every(past) ? ' done' : ''}`;
+        const hosts = ev.length ? dayHosts(ev) : null;
+        const lbl = `${d} ${MONL[mm - 1]}${ev.length ? `: ${ev.length} event${ev.length > 1 ? 's' : ''} – ${ev.slice(0, 4).map(x => x.name).join(', ')}${ev.length > 4 ? '…' : ''}` : ', no events'}`;
+        gg += ev.length ? `<button type="button" class="${cls}" data-mcd="${k}" aria-pressed="${st.d === k}" aria-label="${esc(lbl)}">${hosts.html}<span class="mc-n">${d}</span>${ev.length > 1 ? `<span class="mc-cnt" aria-hidden="true">${ev.length}</span>` : ''}<span class="mc-evs" aria-hidden="true">${ev.slice(0, 3).map(x => `<span>${esc(x.name)}</span>`).join('')}${ev.length > 3 ? `<span class="mc-more">+${ev.length - 3} more</span>` : ''}</span></button>`
+          : `<div class="${cls}"><span class="mc-n">${d}</span></div>`;
+      }
+      const n = dated.filter(x => mcDays(x).some(k => k.slice(0, 7) === km)).length;
+      return `<section class="find-month" id="findMon-${km}" data-fmonth="${km}" aria-label="${esc(mcLabel(km))}"><h3 class="mc-title find-month-title">${mcLabel(km)} <small>${n} event${n === 1 ? '' : 's'}</small></h3><div class="mc-grid">${gg}</div>${dayPanel(km)}</section>`;
+    };
+    const chips = `<div class="find-months" role="group" aria-label="Jump to a month">${years.length > 1 ? years.map(yy => `<button type="button" class="fm-chip fm-year" data-findmon="${months.find(k => k.startsWith(yy))}">${yy}</button>`).join('') : ''}${months.map(k => { const [yy, mm] = k.split('-').map(Number); return `<button type="button" class="fm-chip" data-findmon="${k}">${MONL[mm - 1].slice(0, 3)}${yy !== today().getFullYear() ? ' ' + yy : ''}</button>`; }).join('')}</div>`;
+    const allShown = [...dated.filter(x => !past(x)), ...dated.filter(past)];
+    const fPage = (typeof innerWidth === 'number' && innerWidth <= 760) ? 15 : 24;
+    const fSig = [o.sig, 'allmonths', st.d || ''].join('|');
+    if (BF.findSig !== fSig) { BF.findSig = fSig; BF.findN = fPage; }
+    const fN = Math.max(BF.findN || fPage, fPage);
+    const paged = allShown.slice(0, fN), fLeft = Math.max(0, allShown.length - paged.length);
+    const fMore = fLeft ? '<p class="find-more-w"><button type="button" class="btn alt find-more" id="findMore">Show ' + Math.min(fPage, fLeft) + ' more (' + fLeft + ' remaining)</button></p>' : '';
+    return `<section class="mcal mcal-find mcal-allmonths" data-mck="${esc(key)}" aria-label="${esc(o.label || 'Calendar')}">${o.top || ''}
+      ${chips}
+      <div class="find-months-stack">${months.map(monthBlock).join('')}</div>
+      <details class="find-evlist" id="findEvList"><summary>Event list (${allShown.length} event${allShown.length === 1 ? '' : 's'})</summary>
+      <div class="mcl-list"><div class="mc-lh"><h3>${allShown.length} event${allShown.length === 1 ? '' : 's'}</h3>${paged.length < allShown.length ? `<small class="find-showing">Showing ${paged.length} of ${allShown.length}</small>` : ''}</div>
+      ${paged.map(row).join('')}${fMore}${!allShown.length ? '<p class="note">No events match these filters.</p>' : ''}</div></details></section>`;
+  }
   const inM = dated.filter(x => mcDays(x).some(k => k.slice(0, 7) === st.m)), dayL = st.d && st.d.slice(0, 7) === st.m ? (byDay[st.d] || []) : null;
+  // Find events overhaul (owner 25 Dec 2026): month chips (Upcoming + months with events) and a paged list, so phones don't get a 95-event wall.
+  const fx = !!o.findUx, fAll = fx && !st.d && !BF.findMon;
+  const fMon = fx && BF.findMon ? BF.findMon : st.m;
+  const inF = fx && BF.findMon ? dated.filter(x => mcDays(x).some(k => k.slice(0, 7) === BF.findMon)) : null;
   const nextM = mons.find(k => k > st.m), prevM = [...mons].reverse().find(k => k < st.m);
   const dayTxt = st.d && pd(st.d).toLocaleDateString(LOC(), {weekday: 'long', day: 'numeric', month: 'long'});
-  const base = dayL || inM, upN = base.filter(x => !past(x)).length;
+  const base = dayL || (fAll ? dated.filter(x => !past(x)) : inF || inM), upN = base.filter(x => !past(x)).length;
   // The next event to happen shows first; each one drops to the bottom, in the order it finishes, once it's done (owner 20 Nov 2026).
   const shown = dayL ? base : [...base.filter(x => !past(x)), ...base.filter(past)];
-  return `<section class="mcal" data-mck="${esc(key)}" aria-label="${esc(o.label || 'Calendar')}">${o.top || ''}
-    <div class="mc-nav"><button type="button" class="mc-arrow" data-mcm="-1" aria-label="Previous month, ${mcLabel(mcAdd(st.m, -1))}">‹</button><h3 class="mc-title" aria-live="polite">${mcLabel(st.m)}</h3><button type="button" class="mc-arrow" data-mcm="1" aria-label="Next month, ${mcLabel(mcAdd(st.m, 1))}">›</button></div>
+  const fPage = (typeof innerWidth === 'number' && innerWidth <= 760) ? 15 : 24;
+  const fSig = [o.sig, BF.findMon || '', st.d || '', fAll ? 'all' : ''].join('|');
+  if (fx && BF.findSig !== fSig) { BF.findSig = fSig; BF.findN = fPage; }
+  const fN = fx ? Math.max(BF.findN || fPage, fPage) : shown.length;
+  const paged = fx ? shown.slice(0, fN) : shown;
+  const fLeft = fx ? Math.max(0, shown.length - paged.length) : 0;
+  const fMore = fLeft ? '<p class="find-more-w"><button type="button" class="btn alt find-more" id="findMore">Show ' + Math.min(fPage, fLeft) + ' more (' + fLeft + ' remaining)</button></p>' : '';
+  const fMonths = fx ? [...new Set(dated.filter(x => !past(x) || BF.past).flatMap(x => mcDays(x).map(k => k.slice(0, 7))))].filter(k => BF.past || k >= tm).sort() : [];
+  const fChips = fx ? '<div class="find-months" role="group" aria-label="Jump to a month"><button type="button" class="fm-chip" data-findmon="" aria-pressed="' + fAll + '">Upcoming</button>' + fMonths.map(k => { const [yy, mm] = k.split('-').map(Number); return '<button type="button" class="fm-chip" data-findmon="' + k + '" aria-pressed="' + (!fAll && !st.d && fMon === k) + '">' + MONL[mm - 1].slice(0, 3) + (yy !== today().getFullYear() ? ' ' + yy : '') + '</button>'; }).join('') + '</div>' : '';
+  // Find events (owner 26 Dec 2026): "we see calendars rather than lists of events. List are collapsible under calendar".
+  // The month grid shows first on phone and desktop; the event list sits under it in a closed-by-default <details>.
+  const gridBlock = fx ? `<div class="mc-grid">${g}</div>` : o.mobileListFirst
+    ? `<div class="mc-grid mc-grid-desk">${g}</div><details class="mc-mob-cal"><summary>📅 Month calendar grid (${mcLabel(st.m)})</summary><div class="mc-grid">${g}</div></details>`
+    : `<div class="mc-grid">${g}</div>`;
+  const listOpen = fx && !!BF.findListOpen;
+  const listN = shown.length;
+  return `<section class="mcal${o.mobileListFirst && !fx ? ' mcal-list-first' : ''}${fx ? ' mcal-find' : ''}" data-mck="${esc(key)}" aria-label="${esc(o.label || 'Calendar')}">${o.top || ''}
+    ${fChips}
+    <div class="mc-nav${fx ? ' mc-nav-find' : ''}"><button type="button" class="mc-arrow" data-mcm="-1" aria-label="Previous month, ${mcLabel(mcAdd(st.m, -1))}">‹</button><h3 class="mc-title" aria-live="polite">${mcLabel(st.m)}</h3><button type="button" class="mc-arrow" data-mcm="1" aria-label="Next month, ${mcLabel(mcAdd(st.m, 1))}">›</button></div>
     ${st.m !== tm ? `<p class="mc-today"><button type="button" class="linkbtn" data-mcgo="${tm}">Back to this month</button></p>` : ''}
-    <div class="mc-grid">${g}</div>
-    <div class="mcl-list">${dayL ? `<div class="mc-lh"><h3>${esc(dayTxt)} <small>${dayL.length} event${dayL.length === 1 ? '' : 's'}</small></h3><button type="button" class="btn alt sm" data-mcd="${st.d}">Show all of ${MONL[m - 1]}</button></div>`
-      : `<div class="mc-lh"><h3>${inM.length ? `${inM.length} event${inM.length === 1 ? '' : 's'} in ${MONL[m - 1]}` : `No events in ${MONL[m - 1]}`}${inM.length && upN < inM.length ? ` <small>${inM.length - upN} finished</small>` : ''}</h3></div>`}
-      ${shown.map(row).join('')}
+    ${gridBlock}
+    ${fx ? `<details class="find-evlist" id="findEvList"><summary>Event list (${listN} event${listN === 1 ? '' : 's'}${st.d ? ' on ' + esc(pd(st.d).toLocaleDateString(LOC(), {day:'numeric', month:'short'})) : ''})</summary>` : ''}
+    ${fx ? '' : `<details class="mc-evlist"><summary class="mc-lh">${dayL ? `<h3>${esc(dayTxt)} <small>${dayL.length} event${dayL.length === 1 ? '' : 's'}</small></h3>` : `<h3>${inM.length ? `${inM.length} event${inM.length === 1 ? '' : 's'} in ${MONL[m - 1]}` : `No events in ${MONL[m - 1]}`}${inM.length && upN < inM.length ? ` <small>${inM.length - upN} finished</small>` : ''}</h3>`}</summary>`}
+    <div class="mcl-list">${dayL ? `<div class="mc-lh">${fx ? `<h3>${esc(dayTxt)} <small>${dayL.length} event${dayL.length === 1 ? '' : 's'}</small></h3>` : ''}<button type="button" class="btn alt sm" data-mcd="${st.d}">Show all of ${MONL[m - 1]}</button></div>`
+      : fx ? `<div class="mc-lh"><h3>${fAll ? `${base.length} upcoming event${base.length === 1 ? '' : 's'}` : `${base.length} event${base.length === 1 ? '' : 's'} in ${mcLabel(fMon)}`}${base.length && upN < base.length ? ` <small>${base.length - upN} finished</small>` : ''}</h3>${paged.length < shown.length ? `<small class="find-showing">Showing ${paged.length} of ${shown.length}</small>` : ''}</div>`
+      : ''}
+      ${paged.map(row).join('')}
+      ${fMore}
       ${!inM.length ? `<p class="mc-jump">${nextM ? `<button type="button" class="btn gold" data-mcgo="${nextM}">Next events: ${mcLabel(nextM)} ›</button>` : ''}${prevM && !nextM ? `<button type="button" class="btn alt" data-mcgo="${prevM}">‹ Last events: ${mcLabel(prevM)}</button>` : ''}${!nextM && !prevM ? '<span class="note">No events match these filters.</span>' : ''}</p>`
-        : nextM ? `<p class="mc-jump"><button type="button" class="btn alt" data-mcgo="${nextM}">Next: ${mcLabel(nextM)} ›</button></p>` : ''}</div></section>`;
+        : nextM ? `<p class="mc-jump"><button type="button" class="btn alt" data-mcgo="${nextM}">Next: ${mcLabel(nextM)} ›</button></p>` : ''}</div>${fx ? '</details>' : '</details>'}</section>`;
 }
 /* Open a shoot from a calendar day (hash history so one Back press returns).
    Save scroll before setting the hash: changing location.hash can jump the
@@ -1716,10 +2202,11 @@ document.addEventListener('click', e => {
 function bindMcal(re){
   re = re || (() => { const y = scrollY; render(); scrollTo(0, y); });
   document.querySelectorAll('.mcal').forEach(w => { const st = MCAL[w.dataset.mck]; if (!st) return;
-    const go = m => { st.m = m; st.d = ''; re(); const t = $(`.mcal[data-mck="${CSS.escape(w.dataset.mck)}"] .mc-nav`); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({block: 'start'}); };
+    const go = m => { st.m = m; st.d = ''; if (w.classList.contains('mcal-find')) BF.findMon = m; re(); const t = $(`.mcal[data-mck="${CSS.escape(w.dataset.mck)}"] .mc-nav`); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({block: 'start'}); };
     w.querySelectorAll('[data-mcm]').forEach(b => b.onclick = () => go(mcAdd(st.m, +b.dataset.mcm)));
     w.querySelectorAll('[data-mcgo]').forEach(b => b.onclick = () => go(b.dataset.mcgo));
-    w.querySelectorAll('[data-mcd]').forEach(b => b.onclick = () => { if (b.dataset.mcid) { const ev = BYID[b.dataset.mcid]; openShootFromCal(b.dataset.mcid, ev && isPast(ev)); return; } st.d = st.d === b.dataset.mcd ? '' : b.dataset.mcd; re(); const l = $(`.mcal[data-mck="${CSS.escape(w.dataset.mck)}"] .mcl-list`); if (l && st.d && l.getBoundingClientRect().top > innerHeight - 80) l.scrollIntoView({block: 'start', behavior: 'smooth'}); });
+    w.querySelectorAll('[data-mcd]').forEach(b => b.onclick = () => { if (b.dataset.mcid && !w.classList.contains('mcal-find')) { const ev = BYID[b.dataset.mcid]; openShootFromCal(b.dataset.mcid, ev && isPast(ev)); return; } st.d = st.d === b.dataset.mcd ? '' : b.dataset.mcd; if (w.classList.contains('mcal-find') && st.d && !w.classList.contains('mcal-allmonths')) BF.findListOpen = true; re(); if (w.classList.contains('mcal-allmonths')) { const dp = $('#findDayPanel'); if (dp && st.d) dp.scrollIntoView({block: 'nearest', behavior: 'smooth'}); return; }
+      const l = $(`.mcal[data-mck="${CSS.escape(w.dataset.mck)}"] .mcl-list`); if (l && st.d && l.getBoundingClientRect().top > innerHeight - 80) l.scrollIntoView({block: 'start', behavior: 'smooth'}); });
   });
 }
 /* One event line under the grid: date, name, where, discipline, badges. Tap opens the event page. */
@@ -1956,9 +2443,12 @@ function vClubCal(id){
     ${c.email || c.phone ? `<p>${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}${c.email && c.phone ? ' · ' : ''}${c.phone ? `<a href="tel:${esc(c.phone.replace(/\s/g, ''))}">${esc(c.phone)}</a>` : ''}</p>` : ''}
     <div class="club-acts"><button type="button" class="tbtn" data-join="${esc(id)}" aria-pressed="${isMine(id)}">${isMine(id) ? '✓ 🏠 My club' : '+ 🏠 My club'}</button><button type="button" class="tbtn" data-watch="${esc(id)}" aria-pressed="${isWatch(id)}">${isWatch(id) ? '✓ 👁 Watching' : '+ 👁 Watch'}</button>${isMine(id) ? `<button type="button" class="tbtn" data-home="${esc(id)}" aria-pressed="${S.homeClub === id}">${S.homeClub === id ? '★ Home club' : '☆ Make home club'}</button>` : ''}</div></div>`;
   const empty = !up.length ? `<div class="club-empty"><p><b>No upcoming events listed for ${esc(c.name)} yet.</b></p><p>Running an event at this club? Add it and it will show here.</p><a class="btn gold" href="#/submit">➕ Add an event</a>${all.length ? '<p class="note">Past events are on the calendar below, greyed out.</p>' : ''}</div>` : '';
-  let html = `${pageHead('Calendars', intl ? `Club calendar · ${esc(cn)}` : 'Club calendar. Tap an event for details, entry and reminders.', (c.orgs || []).includes('aba') && !(c.orgs || []).some(o => o !== 'aba') ? 'aba_field' : 'mixed')}<div class="wrap cals club-cal">
+  // Dedicated club page (owner 26 Dec 2026): the club's own homepage is the full-page background (body.club-brand-page),
+  // so the top poster is dropped and the club's logo + name head the page instead.
+  let html = `<div class="wrap cals club-cal club-brand">
+  <header class="club-brand-top">${clubBrandLogo(c)}<div class="cbt-txt"><p class="cbt-kicker">${intl ? `Club calendar · ${esc(cn)}` : 'Club calendar'}</p><h1>${esc(c.name)}</h1><p class="cbt-sub">Tap an event for details, entry and reminders.</p></div></header>
   ${intl ? '' : calTabs('clubs')}${back}
-  <div class="panel cal-head"><h2 class="sec"><span>${esc(c.name)}</span></h2>${info}${intl ? '' : clubSwitch(c)}
+  <div class="panel cal-head">${info}${intl ? '' : clubSwitch(c)}
   ${all.length ? `<div class="cal-filters"><label class="chk"><input type="checkbox" id="clp" ${CF.past ? 'checked' : ''}> Show finished</label></div>` : ''}
   <p class="note">${up.length} upcoming event${up.length === 1 ? '' : 's'}${CF.past && nPast ? ` (${nPast} finished, shown greyed out)` : ''}. ${intl ? '' : `<button type="button" class="linkbtn" data-clubgo="${esc(id)}">See them as a list in Find events</button>`}</p></div>
   ${empty}`;
@@ -2421,6 +2911,7 @@ const acctHidden = () => `<input type="hidden" name="account_email" value="${esc
 const counts = () => ({saved: Object.keys(S.saved).length, ent: Object.keys(S.entries).length});
 /* First visit to the sign-in page on a phone: small dismissible sheet with the how-to video (once only; not on desktop; not when already installed). */
 function appVidPopup(){
+  if (document.body.dataset.page === 'account' || (location.hash || '').startsWith('#/account')) return;
   const K = 'archcal.appVidSeen';
   try { if (localStorage.getItem(K)) return; } catch { return; }
   if (!matchMedia('(max-width:640px)').matches || !(navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches)) return;
@@ -2500,7 +2991,7 @@ function spShow(){
       <li><span class="sp-ic">${SP_IC.cal}</span>Your own calendar of the events you care about</li>
       <li><span class="sp-ic">${SP_IC.pin}</span>Events near you, and wherever you travel</li>
       <li><span class="sp-ic">${SP_IC.rec}</span>A record of your entries and what you spend</li>
-      <li><span class="sp-ic">${SP_IC.plan}</span>A plan for your whole year of shoots</li></ul>
+      <li><span class="sp-ic">${SP_IC.plan}</span>A plan for your whole year of events</li></ul>
     <p class="sp-voice">Always know what's coming up, all in one place.</p>
     <form id="spF" data-clarity-mask="true" novalidate>
       <label class="sr" for="spEm">Your email</label>
@@ -2563,14 +3054,17 @@ function vAccount(){
   if (!AUTH.user) return `${head}<div class="wrap narrow">${msg}
     <section class="panel"><h2 class="sec">Sign in or create an account</h2>
     ${window.SUPABASE_GOOGLE && !AUTH.sent ? `<button class="btn gold block g-first" id="google" type="button"><b>G</b>&nbsp; Continue with Google</button><p class="note">One tap with your Google account – no code to type. You stay signed in on this device until you sign out.</p><div class="or"><span>or use your email</span></div>` : ''}
-    ${AUTH.sent ? `<div class="okbox" role="status">✉ <b>Check your email.</b> We sent a sign-in email to <b>${esc(AUTH.sent)}</b>.${isStandalone() ? ' <b>Use the code from the email to sign in here</b> – the link in the email opens in your browser, not in this app.' : ' Type the code from it below, or tap the link in it <b>in this browser on this device</b>.'} It works once and expires in an hour.</div>
-      <form id="otpf" data-clarity-mask="true" novalidate><label for="otp">Enter the code from the email</label>
+    ${AUTH.sent ? `<div class="okbox" role="status">✉ <b>Check your email.</b> We sent a sign-in code to <b>${esc(AUTH.sent)}</b>.${isStandalone() ? ' <b>Use the code from the email to sign in here</b> – the link in the email opens in your browser, not in this app.' : ' Type or paste the code from it below, or tap the link in it <b>in this browser on this device</b>.'} It works once and expires in an hour.</div>
+      <p class="note spam-hint">📂 <b>Don’t see it?</b> Check your <b>Spam, Junk or Promotions</b> folder (emails arrive from Archery Calendars / Supabase) and wait up to a minute.</p>
+      <form id="otpf" data-clarity-mask="true" novalidate><label for="otp">Enter or paste the code from the email</label>
       <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" required placeholder="••••••" class="otp-in">
       <button class="btn gold block" type="submit">✓ Sign in with code</button></form>
-      <p class="note">No email? Check junk, or <button type="button" class="linkbtn" id="again">send it again</button> (or use a different email).</p>`
+      <div class="otp-actions"><button type="button" class="btn alt block" id="resendOtp">↻ Resend code</button></div>
+      <p class="note">Wrong address? <button type="button" class="linkbtn" id="again">Use a different email</button>.</p>`
       : `${isStandalone() ? '<p class="okbox hint-app" role="note">📱 <b>Use the code from the email to sign in here.</b> The link in the email opens in your browser, not in this app.</p>' : ''}<form id="signin" data-clarity-mask="true" novalidate><label for="em">Email</label><input id="em" type="email" autocomplete="email" required placeholder="you@example.com">
       <button class="btn gold block" type="submit">✉ Email me a sign-in code</button></form>
-      <p class="note">No password. We email you a code (and a link). New here? The same email creates your account.</p>`}
+      <p class="note">No password. We email you a code (and a link). New here? The same email creates your account.</p>
+      <p class="note spam-hint">📂 Tip: if the email doesn’t arrive within a minute, check your <b>Spam or Junk</b> folder and double-check your email spelling.</p>`}
     ${window.SUPABASE_GOOGLE && AUTH.sent ? `<div class="or"><span>or</span></div><button class="btn alt block" id="google" type="button"><b>G</b>&nbsp; Continue with Google</button>` : ''}
     </section>
     <section class="panel"><h2 class="sec">What an account does</h2><ul class="ticks">
@@ -2619,12 +3113,16 @@ function cardsAcctPanel(){
 function bindAccount(){
   const busy = (b, t) => { if (b) { b.disabled = true; b.dataset.t = b.textContent; b.textContent = t; } };
   const f = $('#signin');
+  const emailTypo = em => { const m = em.match(/@(gmaill|gnail|gmial|hotmial|hotmal|yaho|outlok)\.(com|com\.au)$/i); if (!m) return ''; const fix = {gmaill:'gmail',gnail:'gmail',gmial:'gmail',hotmial:'hotmail',hotmal:'hotmail',yaho:'yahoo',outlok:'outlook'}[m[1].toLowerCase()]; return fix ? em.replace(/@[^@]+$/, '@' + fix + '.' + m[2]) : ''; };
   if (f) f.onsubmit = async e => { e.preventDefault(); const em = $('#em').value.trim().toLowerCase(), b = f.querySelector('button');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { AUTH.msg = 'Please enter a valid email address.'; return softRenderForce(); }
+    const typo = emailTypo(em);
+    if (typo && AUTH.typoWarned !== em) { AUTH.typoWarned = em; AUTH.msg = `Did you mean ${typo}? Check the spelling and tap again if ${em} is right.`; return softRenderForce(); }
+    AUTH.typoWarned = '';
     busy(b, 'Sending…'); AUTH.msg = '';
     const {error} = await AUTH.client.auth.signInWithOtp({email: em, options: {emailRedirectTo: redirectUrl(), shouldCreateUser: true}});
-    if (error) AUTH.msg = /rate|seconds/i.test(error.message) ? 'Too many sign-in emails – please wait a minute and try again.' : error.message; else setSent(em);
-    softRenderForce(); if (AUTH.sent) { toast('✉ Sign-in email sent – check your inbox'); const o = $('#otp'); if (o) { o.scrollIntoView({block: 'center'}); o.focus({preventScroll: true}); } } };
+    if (error) AUTH.msg = /rate|seconds/i.test(error.message) ? 'Too many sign-in emails – please wait a minute and try again.' : error.message; else { setSent(em); AUTH.resendUntil = Date.now() + 60000; }
+    softRenderForce(); if (AUTH.sent) { toast('✉ Sign-in code sent – check your inbox (and Spam/Junk)'); const o = $('#otp'); if (o) { o.scrollIntoView({block: 'center'}); o.focus({preventScroll: true}); } } };
   const of = $('#otpf');
   if (of) of.onsubmit = async e => { e.preventDefault(); const tok = $('#otp').value.replace(/\D/g, ''), b = of.querySelector('button');
     if (tok.length < 6) { AUTH.msg = 'Enter the code from the email.'; return softRenderForce(); }
@@ -2632,7 +3130,23 @@ function bindAccount(){
     const {error} = await AUTH.client.auth.verifyOtp({email: AUTH.sent, token: tok, type: 'email'});
     if (error) { AUTH.msg = /expired|invalid/i.test(error.message) ? 'That code didn’t work – it may have expired or been used already. Check the newest email, or send a new one.' : /rate|seconds/i.test(error.message) ? 'Too many tries – please wait a minute and try again.' : error.message; return softRenderForce(); }
     await AUTH.chain; setSent(''); toast('✓ Signed in'); location.hash = '#/account'; softRenderForce(); };
-  const ag = $('#again'); if (ag) ag.onclick = () => { setSent(''); AUTH.msg = ''; softRenderForce(); };
+  const rs = $('#resendOtp');
+  if (rs) {
+    const tickResend = () => {
+      const rem = Math.ceil(((AUTH.resendUntil || 0) - Date.now()) / 1000);
+      if (rem > 0) { rs.disabled = true; rs.textContent = `↻ Resend code (${rem}s)`; setTimeout(() => { if ($('#resendOtp') === rs) tickResend(); }, 1000); }
+      else { rs.disabled = false; rs.textContent = '↻ Resend code'; }
+    };
+    tickResend();
+    rs.onclick = async () => {
+      if (!AUTH.sent) return;
+      rs.disabled = true; rs.textContent = 'Sending…'; AUTH.msg = '';
+      const {error} = await AUTH.client.auth.signInWithOtp({email: AUTH.sent, options: {emailRedirectTo: redirectUrl(), shouldCreateUser: true}});
+      if (error) { AUTH.msg = /rate|seconds/i.test(error.message) ? 'Too many sign-in emails – please wait a minute and try again.' : error.message; softRenderForce(); }
+      else { AUTH.resendUntil = Date.now() + 60000; toast('✉ New sign-in code sent – check your inbox & Spam/Junk'); tickResend(); }
+    };
+  }
+  const ag = $('#again'); if (ag) ag.onclick = () => { setSent(''); AUTH.resendUntil = 0; AUTH.msg = ''; softRenderForce(); };
   const g = $('#google'); if (g) g.onclick = async () => { const {error} = await AUTH.client.auth.signInWithOAuth({provider: 'google', options: {redirectTo: redirectUrl()}}); if (error) { AUTH.msg = error.message; softRenderForce(); } };
   const my = $('#mergeYes'), mn = $('#mergeNo');
   if (my) my.onclick = async () => { busy(my, 'Adding…'); await AUTH.sync.link(AUTH.user, 'merge'); AUTH.ask = false; toast('✓ Added to your account'); softRenderForce(); };
@@ -3490,7 +4004,7 @@ function iso3of(cc){
   const x = INTL && INTL.events.find(e => e.iso2 === cc || e.country_code === cc); return x ? x.country_code : '';
 }
 const homeCode = () => S.homeCountry || (() => { try { return sessionStorage.getItem(GEO3) || ''; } catch { return ''; } })() || 'AUS';
-const homeHash = c => !c || c === 'AUS' ? '#/home' : c === 'WORLD' ? '#/intl/WORLD' : '#/home/' + c;
+const homeHash = c => !c || c === 'AUS' || c === 'WORLD' ? '#/home' : '#/home/' + c;
 const LOC = () => ({USA: 'en-US', CAN: 'en-CA', AUS: 'en-AU', NZL: 'en-NZ'})[homeCode()] || 'en-GB';
 const SUN_WEEK = ['USA', 'CAN', 'MEX', 'JPN', 'KOR', 'BRA', 'PHI', 'TPE'];
 const VTZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
@@ -3521,9 +4035,9 @@ async function geoLand(){
 function setHomeLinks(){
   const c = homeCode(), h = homeHash(c);
   document.querySelectorAll('.nav a[data-tab=home], .site-head .logo').forEach(a => a.setAttribute('href', h));
-  const fe = $('.nav a[data-tab=browse]'); if (fe) fe.setAttribute('href', c === 'WORLD' ? '#/intl/WORLD' : '#/browse');   // other countries: Find events opens on their own events (owner 2 Nov 2026)
+  const fe = $('.nav a[data-tab=browse]'); if (fe) fe.setAttribute('href', '#/browse');   // unified Find events follows the gold country switcher (owner 25 Dec 2026)
   const ca = $('.nav a[data-tab=calendars]'); if (ca) ca.setAttribute('href', c === 'AUS' || c === 'WORLD' ? '#/calendars/aba' : '#/calendars/' + c);   // Calendars follows the country (owner 2 Nov 2026)
-  const b = $('#ctrySw'); if (b) { const cur = pageCtry() || c; b.innerHTML = `<span aria-hidden="true">${cur === 'AUS' ? flag('AU') : cur === 'WORLD' ? '🌐' : flag(iIso(cur))}</span><span class="pl"> ${esc(cur === 'AUS' ? 'Australia' : iName(cur))}</span> ▾`; b.setAttribute('aria-label', `Country: ${cur === 'AUS' ? 'Australia' : iName(cur)}. Change country`); }
+  const b = $('#ctrySw'); if (b) { const cur = pageCtry() || c; b.innerHTML = `<span class="ctry-flag" aria-hidden="true">${cur === 'AUS' ? flag('AU') : cur === 'WORLD' ? '🌐' : flag(iIso(cur))}</span><span class="pl ctry-name">${esc(cur === 'AUS' ? 'Australia' : iName(cur))}</span><span class="ctry-caret" aria-hidden="true">▾</span>`; b.setAttribute('aria-label', `Country: ${cur === 'AUS' ? 'Australia' : iName(cur)}. Change country`); }
 }
 /* Item 5 (owner 4 Nov 2026): the country button shows the country of the page being viewed (it showed GB on the US page,
    because only #/home pages were recognised). #/intl/USA, #/calendars/USA/…, #/browse/AUS and the AU calendars count too. */
@@ -3539,59 +4053,48 @@ function ctryMenu(){
   const b = $('#ctrySw'), r = b.getBoundingClientRect(), cur = homeCode();
   const opts = [{code: 'AUS', name: 'Australia', iso2: 'AU'}, ...iCtryList().filter(c => c.code !== 'AUS')];
   const m = document.createElement('div'); m.id = 'ctryMenu'; m.className = 'ctry-menu'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Choose your country');
-  m.innerHTML = `<p class="cm-h">Your country</p>${opts.map(c => `<button type="button" role="menuitemradio" aria-checked="${cur === c.code}" data-cm="${esc(c.code)}"><span aria-hidden="true">${flag(c.iso2)}</span> ${esc(c.name)}${cur === c.code ? ' <b aria-hidden="true">✓</b>' : ''}</button>`).join('')}<button type="button" role="menuitemradio" aria-checked="${cur === 'WORLD'}" data-cm="WORLD"><span aria-hidden="true">🌐</span> Somewhere else (World events)</button>`;
+  m.innerHTML = `<p class="cm-h">Your country</p>${opts.map(c => `<button type="button" role="menuitemradio" aria-checked="${cur === c.code}" data-cm="${esc(c.code)}"><span class="ctry-flag" aria-hidden="true">${flag(c.iso2)}</span><span class="ctry-name">${esc(c.name)}</span>${cur === c.code ? ' <b aria-hidden="true">✓</b>' : ''}</button>`).join('')}<button type="button" role="menuitemradio" aria-checked="${cur === 'WORLD'}" data-cm="WORLD"><span class="ctry-flag" aria-hidden="true">🌐</span><span class="ctry-name">Somewhere else (World events)</span></button>`;
   document.body.appendChild(m);
   m.style.top = (r.bottom + scrollY + 6) + 'px'; m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + 'px';
   b.setAttribute('aria-expanded', 'true'); const f = m.querySelector('[aria-checked=true]') || m.querySelector('button'); f && f.focus();
-  m.onclick = e => { const t = e.target.closest('[data-cm]'); if (!t) return; S.homeCountry = t.dataset.cm; save(); m.remove(); b.setAttribute('aria-expanded', 'false'); CM = null; setHomeLinks(); location.hash = homeHash(S.homeCountry); if (location.hash === homeHash(S.homeCountry)) softRenderForce(); };
+  m.onclick = e => { const t = e.target.closest('[data-cm]'); if (!t) return; S.homeCountry = t.dataset.cm; save(); m.remove(); b.setAttribute('aria-expanded', 'false'); CM = null; resetBrowseFilters(); setHomeLinks(); const curH = (location.hash || '').split('?')[0]; if (curH === '#/browse' || curH.startsWith('#/browse/') || curH === '#/intl' || curH.startsWith('#/intl/')) { if (curH !== '#/browse') location.hash = '#/browse'; else render(); } else { const nh = homeHash(S.homeCountry); if (location.hash === nh) softRenderForce(); else location.hash = nh; } };
   m.onkeydown = e => { if (e.key === 'Escape') { m.remove(); b.setAttribute('aria-expanded', 'false'); b.focus(); } };
   setTimeout(() => document.addEventListener('click', function off(e){ if (!m.contains(e.target) && e.target !== b && !b.contains(e.target)) { m.remove(); b.setAttribute('aria-expanded', 'false'); } if (!document.body.contains(m)) document.removeEventListener('click', off); }), 0);
 }
 /* Discipline tiles per country: photo c_<iso2>_<disc> > generic discipline photo > no photo. Names are ours unless the country's own body is cited. */
-const CDISC = [['target', 'Target', /target|outdoor|para|\b(720|1440|900)\b/i, 'target'], ['indoor', 'Indoor', /indoor|\b18 ?m\b|vegas/i, 'indoor'], ['field', 'Field', /field/i, 'aba_field'],
-  ['3d', '3D', /^(?!.*bowfish).*(\b3d\b|bowhunt)/i, '3d'], ['clout', 'Clout', /clout/i, ''], ['flight', 'Flight', /\bflight\b/i, ''], ['run', 'Run Archery', /run archery/i, ''],
-  ['trad', 'Traditional', /traditional/i, ''], ['bowfishing', 'Bowfishing', /bowfish/i, '']];
+const CDISC = [['target', 'Target', /target|outdoor|para|\b(720|1440|900)\b/i, 'target'], ['indoor', 'Indoor', /indoor|\b18 ?m\b|vegas/i, 'indoor'], ['field', 'Field', /field/i, 'field'],
+  ['3d', '3D', /^(?!.*bowfish).*(\b3d\b|bowhunt)/i, '3d'], ['clout', 'Clout', /clout/i, 'clout'], ['flight', 'Flight', /\bflight\b/i, 'flight'], ['run', 'Run Archery', /run archery/i, 'run'],
+  ['trad', 'Traditional', /traditional/i, 'trad'], ['bowfishing', 'Bowfishing', /bowfish/i, 'bowfishing']];
 const discPhoto = (code, k, gen) => PH['c_' + String(iIso(code) || '').toLowerCase() + '_' + k] || (gen && PH[gen]) || null;
 function vCountryHome(code){
   const nm = iName(code), the = /^(United|Netherlands)/.test(nm) ? 'the ' : '';
   setTitle(`Archery in ${the}${nm}`);
-  const h = PH[cHero(code)] || (code === 'USA' ? PH.us_field : PH['3d']) || photo('mixed');
-  const hero = `<section class="hero" style="--img:url('${esc(h.file)}');--pos:${esc(h.pos || 'center 35%')}"><div class="wrap hero-grid">
-    <div class="hero-copy"><p class="kicker">${flag(iIso(code))} ${esc(nm)}</p><h1>Every archery event in ${the}${esc(nm)}.<br><span>One calendar.</span></h1>
-      <p class="lead" id="chLead">${INTL ? '' : 'Loading events…'}</p>
-      <form class="hero-search" id="chSearch" role="search"><input type="search" id="chq" placeholder="Search events in ${the}${esc(nm)}…" aria-label="Search events in ${esc(nm)}"><button class="btn gold" type="submit">Find events</button></form><p class="hero-near"><a class="nm-hero-btn" href="#/near"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Find clubs near me</a></p>${h.by ? `<p class="ch-credit">Photo: ${esc(h.by)}${h.source ? ` (${esc(h.source)})` : ''} · <a href="#/credits">Credits</a></p>` : ''}</div>
-    NEXTCARD</div>SPHERO</section>`;
-  if (!INTL) { loadIntl().then(() => { if (curHomePage() === code) softRenderForce(); }).catch(() => {}); return hero.replace('NEXTCARD', '').replace('SPHERO', spHero(String(iIso(code) || code).toLowerCase(), 'home')) + '<div class="wrap"><p class="loading">Loading events…</p></div>'; }
+  const hero = lead => `<section class="hero home-hero"><div class="wrap hero-grid hh-grid">
+    <div class="hero-copy"><p class="kicker"><span class="hh-flag" aria-hidden="true">${flag(iIso(code))}</span> ${esc(nm)}</p><h1>Every archery event in ${the}${esc(nm)}.<br><span>One calendar.</span></h1>
+      <p class="lead" id="chLead">${lead}</p>
+      ${homeHeroActions('#/browse')}
+      <form class="hero-search hh-search" id="chSearch" role="search"><input type="search" id="chq" placeholder="Search events in ${the}${esc(nm)}…" aria-label="Search events in ${esc(nm)}"><button class="btn hh-search-btn" type="submit" aria-label="Search">🔍 Search</button></form>
+      <p class="intl-add hh-add"><a class="hh-addlink" id="iAdd" href="#/submit?country=${code === 'USA' ? 'US' : 'OTHER'}">➕ Add your club's event</a></p></div>
+  </div>${spHero(String(iIso(code) || code).toLowerCase(), 'home')}</section>`;
+  if (!INTL) { loadIntl().then(() => { if (curHomePage() === code) softRenderForce(); }).catch(() => {}); return hero('Loading events…') + `<div class="wrap home-wrap home-rd">${homeSavedHtml()}<p class="loading">Loading events…</p></div>`; }
   const all = INTL.events.filter(x => x.country_code === code), up = all.filter(x => !iPast(x) && x.status !== 'cancelled').sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
   const maj = up.filter(isMajor), nReg = up.filter(x => entryUrl(x)).length, orgs = [...new Set(up.map(x => x.source_name || x.org).filter(Boolean))];
-  const mine = Object.keys(S.saved).map(id => BYID[id]).filter(x => x && x.country_code === code && !iPast(x)).sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1);
-  const majNext = maj.find(x => x.start_date);
-  const nx = mine[0] || majNext;
-  const next = nx ? `<a class="next-card" href="#/shoot/${esc(encodeURIComponent(nx.id))}"><span class="kicker">${mine[0] ? 'Your next event' : 'Next major event'}</span>${bigCd(nx)}
-      <span class="nm">${esc(nx.name)}</span><span>${esc(range(nx))}</span>${cdBadge(nx)}</a>` : '';
-  // Your own saved event always leads, but the next major event still shows too (owner 21 Nov 2026), as a smaller second card, unless they're the same event.
-  const next2 = (mine[0] && majNext && majNext.id !== mine[0].id) ? `<a class="next-card" href="#/shoot/${esc(encodeURIComponent(majNext.id))}"><span class="kicker">Next major event</span>${bigCd(majNext)}
-      <span class="nm">${esc(majNext.name)}</span><span>${esc(range(majNext))}</span>${cdBadge(majNext)}</a>` : '';
-  const lead = up.length ? `${up.length} upcoming event${up.length === 1 ? '' : 's'}${orgs.length ? ` from ${esc(orgs.slice(0, 3).join(', '))}${orgs.length > 3 ? ` and ${orgs.length - 3} more` : ''}` : ''}. Save them, get reminders before entries close, and keep track of what you've paid.` : `No upcoming events listed in ${the}${esc(nm)} yet.`;
-  const disc = CDISC.map(([k, lbl, re, gen]) => { const ev = up.filter(x => re.test(x.discipline || x.name || '')); return {k, lbl, n: ev.length, ph: discPhoto(code, k, gen), by: [...new Set(ev.map(x => x.org).filter(Boolean))].slice(0, 3)}; }).filter(d => d.n);
-  const sts = code === 'USA' ? Object.entries(up.reduce((a, x) => (x.us_state && (a[x.us_state] = (a[x.us_state] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1]) : [];
+  const mine = homeSavedUpcoming();
+  const lead = up.length ? `${up.length} upcoming event${up.length === 1 ? '' : 's'}${orgs.length ? ` from ${esc(orgs.slice(0, 3).join(', '))}${orgs.length > 3 ? ` and ${orgs.length - 3} more` : ''}` : ''}. Save them with ☆, get reminders before entries close, and keep track of what you've paid.` : `No upcoming events listed in ${the}${esc(nm)} yet.`;
   const cc = String(iIso(code) || code).toLowerCase();
-  return hero.replace('NEXTCARD', (next || next2) ? `<div class="next-cards">${next}${next2}</div>` : '').replace('SPHERO', spHero(cc, 'home')).replace('<p class="lead" id="chLead"></p>', `<p class="lead" id="chLead">${lead}</p>`) + `
-  <div class="wrap home-wrap">${spRails(cc)}
-    <div class="stats four"><a class="stat" href="#/intl/${esc(code)}"><b>${up.length}</b><span>Upcoming events</span></a><a class="stat" href="#chMaj"><b>${maj.length}</b><span>🏆 Major events</span></a><a class="stat" href="#/intl/${esc(code)}"><b>${nReg}</b><span>✍ Online entry</span></a><a class="stat" href="#/calendar"><b>${mine.length}</b><span>★ My events here</span></a></div>
-    ${newsCard(code)}
+  return hero(lead) + `
+  <div class="wrap home-wrap home-rd">${spRails(cc)}
+    ${homeSavedHtml()}
+    ${homeNewsHtml(code)}
+    <div class="stats four home-stats"><a class="stat" href="#/intl/${esc(code)}"><b>${up.length}</b><span>Upcoming events</span></a><a class="stat" href="#/intl/${esc(code)}"><b>${maj.length}</b><span>🏆 Major events</span></a><a class="stat" href="#/intl/${esc(code)}"><b>${nReg}</b><span>✍ Online entry</span></a><a class="stat" href="#/calendar"><b>${mine.length}</b><span>★ My events</span></a></div>
     ${spStrip(cc)}
     ${up.length ? '' : `<section class="panel iempty"><h2 class="sec-h">No upcoming events in ${the}${esc(nm)} yet</h2><p>Run a club or tournament there? Send it in and we'll add it.</p><p class="iacts"><a class="btn gold" href="#/submit?country=OTHER">➕ Submit an event</a> <a class="btn alt" href="#/intl/WORLD">🌐 World events</a></p></section>`}
-    ${disc.length ? `<h2 class="sec-h">Pick your discipline</h2><div class="types">${disc.map(d => `<a class="type${d.ph ? '' : ' type-plain'}" href="#/intl/${esc(code)}" data-chd="${esc(d.lbl)}" style="${d.ph ? `--img:url('${esc(d.ph.sm)}');--pos:${esc(d.ph.pos || 'center')}` : ''}"><span class="type-name">${esc(d.lbl)}</span><span class="type-sub">${d.n} coming up${d.by.length ? ' · ' + esc(d.by.join(', ')) : ''}</span></a>`).join('')}</div>` : ''}
-    ${up.filter(x => catOf(x) === 'club').length ? `<p class="center"><a class="chip" href="#/intl/${esc(code)}?club=1">👥 Club events <small>${up.filter(x => catOf(x) === 'club').length}</small></a></p>` : ''}
-    ${up.length ? `<section id="chMaj"><h2 class="sec-h">Calendar</h2><p class="note">${maj.length ? `${maj.length} of these are majors or championships. They are marked on the calendar.` : 'No major events listed yet.'}</p>${monthCal('ch-' + code, up, x => mcRow(x, [x.location, x.us_state && US_ST[x.us_state] && !String(x.location || '').includes(US_ST[x.us_state]) && US_ST[x.us_state]].filter(Boolean).join(', '), isMajor(x) ? '<span class="b world">🏆 Major</span>' : ''), {sig: String(up.length) + (up[0] ? up[0].id : ''), cc: code, past: iPast, label: nm + ' calendar'})}</section>` : ''}
-    ${sts.length ? `<h2 class="sec-h">By state</h2><div class="chips" role="group" aria-label="Events by US state">${sts.map(([s, n]) => `<a class="chip" href="#/intl/USA" data-chst="${s}">${esc(US_ST[s] || s)} <small>${n}</small></a>`).join('')}</div>` : ''}
     ${iClubsPanel(code)}
     ${appVideoBox()}
     ${clubCta()}
-    <p class="center see-all"><a class="btn" href="#/intl/${esc(code)}">See all ${esc(nm)} events →</a></p>
   </div>`;
 }
+
 function bindCountryHome(code){
   const reset = o => Object.assign(IF, {code, q: '', disc: '', org: '', st: '', ctry: '', major: false, cat: '', past: false, limit: 60}, o);
   const f = $('#chSearch'); if (f) f.onsubmit = e => { e.preventDefault(); gsGo($('#chq').value); };   // free-text search is global, not limited to this country
@@ -3718,7 +4221,7 @@ function vNotFound(kind, id){
 }
 function bindNotFound(){ const f = $('#nfSearch'); if (!f) return; f.onsubmit = e => { e.preventDefault(); gsGo($('#nfq').value); }; }
 /* Friendly aliases for links people type or share. */
-const ROUTE_ALIAS = {find: '#/browse', events: '#/browse', international: '#/intl', world: '#/intl/world', 'my-events': '#/calendar', myevents: '#/calendar', 'whats-new': '#/whatsnew', newsletter: '#/news', updates: '#/whatsnew', nearme: '#/near', 'near-me': '#/near', nearby: '#/near', 'clubs-near-me': '#/near'};
+const ROUTE_ALIAS = {find: '#/browse', events: '#/browse', international: '#/intl', world: '#/intl/world', 'my-events': '#/calendar', myevents: '#/calendar', my: '#/calendar', entries: '#/calendar', 'whats-new': '#/whatsnew', newsletter: '#/news', updates: '#/whatsnew', nearme: '#/near', 'near-me': '#/near', nearby: '#/near', 'clubs-near-me': '#/near'};
 const KNOWN_PAGES = ['home', 'browse', 'shoot', 'calendar', 'entries', 'settings', 'advertise', 'credits', 'privacy', 'fans', 'account', 'admin', 'cards', 'fix', 'submit', 'calendars', 'club', 'clubs', 'contact', 'intl', 'import', 'whatsnew', 'near', 'search', 'news', 'historical'];
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 function vHistorical(){
@@ -3738,29 +4241,31 @@ function route(){
   // Keep a pre-saved calendar scroll if the hash change already jumped to the top.
   if (last && (scrollY > 0 || IBACK[last] == null || last.startsWith('#/shoot/'))) IBACK[last] = scrollY;
   render();
-  window.scrollTo(0, last && last.startsWith('#/shoot/') && IBACK[h] != null ? IBACK[h] : 0); gcPage(); spNav(); }
+  // Event pages always open at the very top so the title is never left under the sticky header (owner 26 Dec 2026).
+  window.scrollTo(0, !h.startsWith('#/shoot/') && last && last.startsWith('#/shoot/') && IBACK[h] != null ? IBACK[h] : 0); gcPage(); spNav(); }
 function render(){
   const h0 = location.hash || '#/home', h = h0.split('?')[0], HQ = new URLSearchParams(h0.split('?')[1] || ''), [, p, arg] = h.split('/'), v = $('#view');
   if (ROUTE_ALIAS[p]) { location.replace(ROUTE_ALIAS[p] + (h0.includes('?') ? '?' + h0.split('?')[1] : '')); return; }
-  document.querySelectorAll('.nav a').forEach(a => { const on = a.dataset.tab === (p || 'home') || (p === 'shoot' && a.dataset.tab === ((BYID[decodeURIComponent(arg || '')] || {})._intl ? 'intl' : 'browse')); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); { const me = $('#navMyEv'); if (me) { const on = p === 'calendar'; me.classList.toggle('on', on); on ? me.setAttribute('aria-current', 'page') : me.removeAttribute('aria-current'); } }
+  document.querySelectorAll('.nav a, #navMoreMenu a').forEach(a => { const on = a.dataset.tab === (p || 'home') || (p === 'shoot' && a.dataset.tab === ((BYID[decodeURIComponent(arg || '')] || {})._intl ? 'intl' : 'browse')); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); { const mb = $('#navMoreBtn'); if (mb) mb.classList.toggle('on', ['news','entries','fans','settings','cards','admin'].includes(p)); } { const me = $('#navMyEv'); if (me) { const on = p === 'calendar'; me.classList.toggle('on', on); on ? me.setAttribute('aria-current', 'page') : me.removeAttribute('aria-current'); } }
   document.body.dataset.page = p || 'home';
-  if (p === 'browse') { const fc = findCountry(arg); if (fc) { v.innerHTML = vIntl(fc, true); bindIntl(fc); } else { v.innerHTML = vBrowse(); bindBrowse(); } }
+  if (p === 'browse') { v.innerHTML = vBrowse(arg); bindBrowse(arg); }
   else if (p === 'shoot') { const id = decodeURIComponent(arg || ''); if (S.clubNew[id]) { delete S.clubNew[id]; save(); }
     if (typeof pcIsPrivateId === 'function' && pcIsPrivateId(id)) { v.innerHTML = vShoot(id); bindShoot(id); }
     else if (!BYID[id] && !INTL) { v.innerHTML = '<div class="wrap"><p class="loading">Loading event…</p></div>'; loadIntl().then(() => { if (location.hash.split('?')[0] === h) render(); }).catch(() => { if (location.hash.split('?')[0] === h) { v.innerHTML = vShoot(id); } }); }
     else { v.innerHTML = vShoot(id); bindShoot(id); if (typeof selfBind === 'function') selfBind(id); if (typeof wxFill === 'function') wxFill(); } }
-  else if (p === 'calendar') { v.innerHTML = vCalendar(); bindCalendar(); if (typeof wxFill === 'function') wxFill(); }
+  else if (p === 'calendar') { if (!INTL && Object.keys(S.saved).concat(Object.keys(S.entries)).some(id => !BYID[id])) loadIntl().then(() => { if ((location.hash || '').startsWith('#/calendar')) render(); }).catch(() => {}); v.innerHTML = vCalendar(); bindCalendar(); if (typeof wxFill === 'function') wxFill(); }
   else if (p === 'entries') v.innerHTML = vEntries();
   else if (p === 'settings') { v.innerHTML = vSettings(); bindSettings(); if (arg === 'clubs') setTimeout(() => { const c = $('#clubs'); c && c.scrollIntoView(); }, 30); }
   else if (p === 'advertise') v.innerHTML = vAdvertise();
   else if (p === 'credits') v.innerHTML = vCredits();
   else if (p === 'privacy') v.innerHTML = vPrivacy();
   else if (p === 'fans') { v.innerHTML = vFans(); bindFans(); }
-  else if (p === 'account') { v.innerHTML = vAccount(); const aw = v.querySelector('.wrap.narrow'), ap = aw && AUTH.user ? aw.querySelector('section.panel') : null;
-    if (aw) aw.insertAdjacentHTML('afterbegin', cardsAcctPanel()); bindAccount(); setTimeout(appVidPopup, 700); }
+  else if (p === 'account') { v.innerHTML = vAccount(); const aw = v.querySelector('.wrap.narrow'), sp = aw ? aw.querySelector('section.panel') : null;
+    if (sp) sp.insertAdjacentHTML('afterend', cardsAcctPanel()); else if (aw) aw.insertAdjacentHTML('beforeend', cardsAcctPanel());
+    bindAccount(); }
   else if (p === 'admin') { v.innerHTML = vAdmin(); bindAdmin(); if (location.hash.split('?')[0] === '#/admin/scores') bindAdmScores(); if (location.hash.split('?')[0] === '#/admin/calendars' && typeof bulkAdminBind === 'function') bulkAdminBind(); }
   else if (p === 'cards') { v.innerHTML = vCards(); bindMCards(); }
-  else if ((p === 'fix' || p === 'submit') && !/(?:^|[?&])f?sent=1/.test(location.search) && !(p === 'submit' && (SUBDONE.sid || SUBDONE.upd)) && subGate()) { v.innerHTML = vSubGate(p === 'fix' || arg === 'fix', p === 'submit' && arg === 'bulk'); bindSubGate(); }
+  else if (p === 'submit' && arg === 'bulk' && subGate()) { v.innerHTML = vSubGate(false, true); bindSubGate(); }
   else if (p === 'submit' && arg === 'bulk' && typeof bulkView === 'function') { v.innerHTML = bulkView(); bulkBind(); }
   else if (p === 'fix' || (p === 'submit' && arg === 'fix')) { v.innerHTML = vFix(decodeURIComponent(p === 'fix' ? (arg || '') : (h.split('/')[3] || ''))); bindFix(); }
   else if (p === 'submit') { v.innerHTML = vSubmit(HQ.get('country')); bindSubmit(); }
@@ -3781,9 +4286,23 @@ function render(){
   else { const unknown = !!(p && !KNOWN_PAGES.includes(p) && h.startsWith('#/'));
     v.innerHTML = (unknown ? `<div class="wrap"><p class="nf-note" role="status" id="nfNote">⚠ Page not found: <code>${esc(decodeURIComponent(h0).slice(0, 60))}</code> – here’s the home page instead. <a href="#/browse">Find events →</a></p></div>` : '') + vHome();
     v.querySelectorAll('[data-cat]').forEach(a => a.onclick = () => { if (!a.dataset.cat) return; BF.cat = a.dataset.cat; BF.disc = ''; BF.scope = 'all'; });
-    v.querySelectorAll('[data-th]').forEach(a => a.onclick = () => { BF.cat = ''; BF.disc = {field:'Field','3d':'3D',target:'Target',indoor:'Indoor'}[a.dataset.th]; BF.scope = 'all'; });
+    v.querySelectorAll('[data-th]').forEach(a => a.onclick = () => { BF.cat = ''; BF.disc = {field:'Field','3d':'3D',target:'Target',indoor:'Indoor',clout:'Clout'}[a.dataset.th]; BF.scope = 'all'; });
+    v.querySelectorAll('[data-coach]').forEach(a => a.onclick = () => { BF.cat = 'coaching'; BF.disc = ''; BF.scope = 'all'; });
     bindIntlMenu(); bindClubNotice(); const ya = $('#ycAll'); if (ya) ya.onclick = () => { Object.assign(BF, {club: S.myClubs.length ? 'mine' : 'watch', q: '', cat: '', disc: '', state: '', limit: 60}); };
     $('#heroSearch').onsubmit = e => { e.preventDefault(); gsGo($('#hq').value); }; }
+  const inFindEmb = p === 'browse' && findHasSelection();
+  document.body.classList.toggle('field-page', inFindEmb && BF.disc === 'Field' && !BF.cat && !!PH.field);
+  GUIDE_PAGES.forEach(([cls, on]) => document.body.classList.toggle(cls, inFindEmb && on()));
+  document.body.classList.toggle('myevents-page', p === 'calendar' && !!PH.my_events);
+  document.body.classList.toggle('settings-page', p === 'settings');
+  // Site-wide full-page archery background instead of the top banner (owner 26 Dec 2026): Home, Find events landing, Near me, News, Fans, Cards, Calendars overview.
+  const calsOverview = p === 'calendars' && !['club-events', 'clubs', 'club'].includes(arg || '');
+  document.body.classList.toggle('fullbg-page', p === 'home' || p === 'settings' || (p === 'browse' && !findHasSelection()) || ['near', 'news', 'fans', 'cards'].includes(p) || calsOverview);
+  const cbp = clubBrandPage(p, arg, h0);
+  document.body.classList.toggle('club-brand-page', !!cbp);
+  document.body.classList.toggle('shoot-brand', !!cbp && p === 'shoot');
+  if (cbp) { const b = BRAND[cbp.id]; document.body.style.setProperty('--club-bg', `url('${(b && b.bg) || CLUB_BG_FALLBACK}')`); document.body.classList.toggle('club-brand-own', !!(b && b.bg)); }
+  else { document.body.style.removeProperty('--club-bg'); document.body.classList.remove('club-brand-own'); }
   bindNotFound(); bindCards(v); bindMcal(); updateNav(); updateCardsNav();
 }
 /* ---------- instant publishing (owner 14 Oct 2026) ----------
@@ -3952,7 +4471,7 @@ function vAdmin(){
   if (location.hash.split('?')[0] === '#/admin/scores') return vAdmScores(head);
   const inst = new Map((ADM.subs || []).map(s => [String(s.email).toLowerCase(), s]));
   const reqs = (ADM.reqs || []).filter(q => q.status === 'pending' && !(inst.get(q.email) || {}).instant);
-  const reqHtml = `<section class="panel adm-reqs"><h2 class="sec">People asking to add shoots (${reqs.length})</h2>${reqs.length ? reqs.map(q => `<div class="adm-req" data-rid="${esc(q.id)}"><div><b>${esc(q.name || '(no name)')}</b>${q.role ? ' · ' + esc(q.role) : ''}<br>${esc(q.club || '')}<br><span class="note">${esc(q.email)} · ${q.source === 'email' ? '✉️ email' : '📝 form'} · ${esc(new Date(q.created_at).toLocaleDateString(LOC()))}</span>${q.note ? `<br><span class="note">${esc(q.note)}</span>` : ''}</div>
+  const reqHtml = `<section class="panel adm-reqs"><h2 class="sec">People asking to add events (${reqs.length})</h2>${reqs.length ? reqs.map(q => `<div class="adm-req" data-rid="${esc(q.id)}"><div><b>${esc(q.name || '(no name)')}</b>${q.role ? ' · ' + esc(q.role) : ''}<br>${esc(q.club || '')}<br><span class="note">${esc(q.email)} · ${q.source === 'email' ? '✉️ email' : '📝 form'} · ${esc(new Date(q.created_at).toLocaleDateString(LOC()))}</span>${q.note ? `<br><span class="note">${esc(q.note)}</span>` : ''}</div>
       <div class="adm-btns row"><button class="btn gold" data-ract="approve">✓ Approve</button><button class="btn alt" data-ract="delete">✕ Delete</button></div></div>`).join('') : '<p class="note">No one waiting. 🎉</p>'}<p><a href="#/admin/approved">Approved people (${(ADM.subs || []).length}) · add someone →</a></p><p><a href="#/admin/scores">Self-reported scores · remove entries →</a></p></section>`;
   const rows = ADM.rows.filter(r => ADM.tab === 'all' || r.status === ADM.tab);
   const tabs = ['pending', 'live', 'rejected', 'all'].map(t => `<button type="button" class="btn sm ${ADM.tab === t ? 'gold' : 'alt'}" data-atab="${t}">${t[0].toUpperCase() + t.slice(1)} (${t === 'all' ? ADM.rows.length : ADM.rows.filter(r => r.status === t).length})</button>`).join(' ');
@@ -3968,7 +4487,7 @@ function vAdmin(){
       <div class="row adm-btns">${r.status !== 'live' ? `<button class="btn gold sm" data-act="live">${uid ? '✓ Approve update' : '✓ Approve'}</button>` : `<a class="btn alt sm" href="#/shoot/${uid ? esc(encodeURIComponent(uid)) : 'sub-' + esc(r.id)}">${uid ? 'View event' : 'View live'}</a>`}${uid && r.applied_at && r.status === 'live' ? `<button class="btn alt sm" data-act="undo">↩ Undo update</button>` : r.status !== 'rejected' ? `<button class="btn alt sm" data-act="rejected">✕ Reject</button>` : ''}${uid ? '' : `<button class="btn alt sm" data-act="edit">✏️ Edit</button>`}<button class="btn alt sm" data-act="delete">🗑 Delete</button>
       <label class="chk adm-inst"><input type="checkbox" data-inst="${esc(em)}" data-club="${esc(r.club)}" data-name="${esc(r.submitter_name || '')}" ${s && s.instant ? 'checked' : ''}> Instant-approve ${esc(em)}</label></div></div></article>`; };
   return `${head}<div class="wrap adm"><section class="panel"><p>${tabs} <button type="button" class="btn sm alt" id="admReload">↻ Reload</button></p>${ADM.err ? `<p class="err" role="alert">${esc(ADM.err)}</p>` : ''}</section>
-    ${reqHtml}<h2 class="sec">Shoots sent in</h2>
+    ${reqHtml}<h2 class="sec">Events sent in</h2>
     ${rows.length ? rows.map(one).join('') : '<p class="empty">Nothing here.</p>'}</div>`;
 }
 function vAdmApproved(head){
@@ -4233,8 +4752,8 @@ function vSubmit(country){
   const f = (id, lab, inp, hint = '', req = true) => `<div class="fld" data-f="${id}"><label for="${id}">${lab}${req ? ' <span class="req" aria-hidden="true">*</span>' : ' <span class="opt">(optional)</span>'}</label>${inp}${hint ? `<p class="hint" id="${id}_h">${hint}</p>` : ''}<p class="err" id="${id}_e" role="alert"></p></div>`;
   const ap = subApproved();
   return `${head}<div class="wrap narrow sub">${subTabs('new')}
-  <section class="panel sub-intro"><p class="sub-lead"><b>Just send your flyer.</b> That's all we need. We read it and build your event card for you.</p>
-    <p class="note sub-mode" id="s_mode">${ap ? '✓ You’re an approved submitter, so your events go live straight away.' : 'We check each flyer and put it on the calendar, usually within 48 hours. Approved clubs go live straight away.'}</p><p class="note">Want to write to us, or send your club logo so it shows on your events? Use <a href="contact/">Message us / club logo</a>.</p></section>
+  <section class="panel sub-intro"><h2 class="sr">Send your flyer</h2><p class="sub-lead"><b>Just send your flyer — no sign-in needed.</b> We read it and build your event card for you.</p>
+    <p class="note sub-mode" id="s_mode">${ap ? '✓ You’re an approved submitter, so your events go live straight away.' : 'We check each flyer and put it on the calendar, usually within 48 hours. Approved clubs go live straight away.'}</p>${!AUTH.user && AUTH.on ? '<p class="note">Have an approved club account? <a href="#/account">Sign in</a> to publish straight away.</p>' : ''}<p class="note">Want to write to us, or send your club logo so it shows on your events? Use <a href="contact/">Message us / club logo</a>.</p></section>
   <form id="subForm" data-clarity-mask="true" class="panel sub-form" method="POST" enctype="multipart/form-data" action="${esc(SITE.formEndpoint || '')}" novalidate>
     <input type="hidden" name="_subject" value="New flyer – Archery Calendar"><input type="hidden" name="known_club" value="">${acctHidden()}<input type="hidden" name="submission_id" value=""><input type="hidden" name="submission_status" value="email only (not saved to database)"><input type="hidden" name="flyer_stored" value="">
     <input type="hidden" name="_template" value="table">
@@ -4244,7 +4763,7 @@ function vSubmit(country){
     ${f('s_file', 'Your flyer', `<input id="s_file" name="attachment" type="file" accept=".pdf,application/pdf,image/*,.heic,.heif">`, `A photo, screenshot or PDF. Big photos are shrunk automatically. <span id="s_file_n" class="note"></span>`)}
     ${f('s_flink', '…or a link to it', `<input id="s_flink" name="flyer_link" type="url" maxlength="300" placeholder="https://" inputmode="url">`, 'e.g. your website or Facebook post.', false)}
     ${fpPanel()}<input type="hidden" name="start_time" id="s_time"><input type="hidden" name="payment_details" id="s_paytxt">
-    <div id="s_email_w" ${ap ? 'hidden' : ''}>${f('s_email', 'Your email', `<input id="s_email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email">`, 'So we can reply if we have a question.')}</div>
+    <div id="s_email_w" ${ap ? 'hidden' : ''}>${f('s_email', 'Your email', `<input id="s_email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email">`, 'Optional — only if you want us to reply with a question.', false)}</div>
     <details class="sub-more" id="s_more"><summary>Add details (optional)</summary>
     <p class="hint">Anything you leave out, we take from the flyer.</p>
     <div class="vcard me-card" id="s_mecard" hidden><div><span id="s_me_txt"></span></div><div class="me-btns"><button type="button" class="btn sm" id="s_me_edit">✏️ Change</button><button type="button" class="btn alt sm" id="s_me_clr">Not you? Clear</button></div></div>
@@ -4347,7 +4866,7 @@ function bindSubmit(){
       : file.size > MAX_MB * 1048576 ? (isPdf ? `That PDF is ${(file.size / 1048576).toFixed(1)} MB (limit ${MAX_MB} MB). Upload a JPG or screenshot of the flyer instead, or paste a link.` : 'That photo is still too big – try a screenshot.')
       : file.size > FS_TOTAL_MB * 1048576 ? 'That file is too big to send.' : '');
     add('s_flink', fl && !isUrl(fl) ? 'Use a full link starting with https://' : '');
-    const em = val('s_email'); add('s_email', ap ? '' : !em ? 'Add your email so we can reply.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? '' : 'That email doesn’t look right.');
+    const em = val('s_email'); add('s_email', ap || !em ? '' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? '' : 'That email doesn’t look right.');
     const ph = ap ? '' : val('s_phone'); add('s_phone', !ph || /^[+()\d\s.-]{7,20}$/.test(ph) ? '' : `Use digits only, ${K().phone}.`);
     add('s_end', val('s_end') && val('s_start') && val('s_end') < val('s_start') ? 'The end date is before the start date.' : '');
     add('s_regm', regRead('sr').list.length ? regRead('sr').err : '');
@@ -4480,6 +4999,7 @@ function bindSubmit(){
     g('fp_fly').innerHTML = f && !FP.pdf ? `<img src="${esc(FP.url)}" alt="Your flyer">` : f ? `<span class="fp-ic" aria-hidden="true">📄</span><figcaption>${esc(f.name)}</figcaption>`
       : `<span class="fp-ic" aria-hidden="true">🔗</span><figcaption><a href="${esc(link)}" target="_blank" rel="noopener">Open your flyer link ↗</a></figcaption>`;
     box.hidden = false; fpList(); fpCard();
+    if (!AUTH.user) { g('fp_only').checked = true; fpStatus('Flyer ready — tap Send flyer below and we’ll add the details for you.'); fpList(); fpCard(); upd(); return; }
     if (!f) { fpStatus('We can’t read a flyer from a link automatically. Fill in each line marked Check this.'); upd(); return; }
     FP.busy = true; fpStatus('Reading your flyer…'); upd();
     const id = ++FP.reqId, res = await fpRead(f); if (id !== FP.reqId) return; FP.busy = false;
