@@ -1,5 +1,5 @@
 {
-"generated":"2026-10-31",
+"generated":"2026-12-01",
 "note":"Coordinates for clubs and event venues, geocoded only from addresses and place names already in the calendar data (OpenStreetMap Nominatim, (c) OpenStreetMap contributors, ODbL). p: v = a venue or street, t = only a suburb, town or city. null = no reliable location, never guessed.",
 "clubs":{
 "canberra-archery-club":{
@@ -645,10 +645,10 @@
 "q":"Hampton Ranges, Company Rd, Greenough WA"
 },
 "kgsa":{
-"lat":-31.87034,
-"lng":115.94558,
-"p":"t",
-"q":"Beechboro Rd, Western Australia"
+"lat":-31.94497,
+"lng":116.02915,
+"p":"v",
+"q":"56 Ridge Hill Rd, Maida Vale WA 6057"
 },
 "northern-archers":null,
 "peel-archers":{
@@ -725,6 +725,12 @@
 "bhutanese-archery-club-canberra":null
 },
 "places":{
+"KGSA Club Grounds, 56 Ridge Hill Road, Maida Vale WA 6057":{
+"lat":-31.94497,
+"lng":116.02915,
+"p":"v",
+"q":"56 Ridge Hill Rd, Maida Vale WA 6057"
+},
 "Venue TBA":null,
 "Tasmania":null,
 "Archery Park, 111A Jules Steiner Memorial Drive, Whiteman WA (access via Hennessey Road)":{
@@ -3420,6 +3426,26 @@
 "lat":46.30796,
 "lng":16.33782,
 "p":"t"
+},
+"City of Regina Fieldhouse, 1717 Elphinstone Street, Regina, Saskatchewan":{
+"lat":50.4508,
+"lng":-104.63019,
+"p":"v"
+},
+"Owensboro Convention Center, 501 West 2nd Street, Owensboro, Kentucky, 42301":{
+"lat":37.77572,
+"lng":-87.11689,
+"p":"v"
+},
+"Easton Salt Lake City Archery Center, 575 N John Glenn Rd., Salt Lake City, Utah, 84116":{
+"lat":40.78071,
+"lng":-112.03723,
+"p":"v"
+},
+"Keystone Centre, 1175 18th St., Brandon, MB":{
+"lat":49.83249,
+"lng":-99.96019,
+"p":"v"
 }
 }
 }

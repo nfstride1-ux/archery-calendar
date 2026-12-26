@@ -2,7 +2,7 @@
 
 > Archery Calendars (archerycalendars.com) is a free calendar of archery events and competitions: field, 3D, target and indoor. It covers Australia (Archery Australia, the Australian Bowhunters Association (ABA), Archery WA, the state archery associations and club shoots in every state and territory) plus the USA, Denmark, New Zealand, Canada, Great Britain and many other countries, and world events such as the World Cup and World Championships. Made by an archer, for archers.
 
-Currently 1362 upcoming events are listed (840 in Australia). Data updated 2026-11-25.
+Currently 1552 upcoming events are listed (1133 in Australia). Data updated 2026-12-26.
 
 Each event shows its dates, venue, discipline and organiser, with a link to the organiser's entry page and flyer. Event details come from organisers' public calendars, flyers and club submissions. Always confirm dates and entry details with the organiser. The site does not publish archers' personal contact details or scores in these pages.
 
@@ -33,6 +33,15 @@ Each event shows its dates, venue, discipline and organiser, with a link to the 
 - [Archery events in Canada](https://archerycalendars.com/countries/canada/)
 - [Archery events in Great Britain](https://archerycalendars.com/countries/great-britain/)
 - [Newsletter](https://archerycalendars.com/newsletter/): event news and results round-ups
+- [Merry Christmas and Major January 2027 Archery Events](https://archerycalendars.com/newsletter/merry-christmas-january-2027-major-events/): Christmas greeting and the major international and Australian shoots in January 2027
+- [Archery Australia names its 2027 National Squads, including a new Paralympic Development Squad](https://archerycalendars.com/newsletter/archery-australia-2027-national-squads/): Archery Australia’s 2027 National Squads for recurve, compound and Paralympic archery
+- [Archery returns to the 2030 Commonwealth Games in India, and is recommended for Brisbane 2032](https://archerycalendars.com/newsletter/archery-2030-commonwealth-games-brisbane-2032-olympics/): archery confirmed for Amdavad 2030, recommended for Brisbane 2032, with Delhi 2010 ranking round scores by country
+- [Bailey Wildman leads Australia to two compound golds at the Hangzhou Asia Cup](https://archerycalendars.com/newsletter/australia-asia-cup-hangzhou-compound-gold-2026/): compound men's individual and team gold for Australia at Asia Cup stage 3 in Hangzhou, 21 November 2026
+- [Rio Indoor 250: D’Almeida wins on home turf as Brazil sweeps the recurve women’s podium](https://archerycalendars.com/newsletter/rio-indoor-250-2026-results/): results from the Rio Indoor 250, 6 December 2026
+- [Hicks breaks the indoor barebow world record with 578](https://archerycalendars.com/newsletter/oliver-hicks-barebow-indoor-world-record-2026/): Great Britain’s Oliver Hicks shot 578, ratified by World Archery
+- [Rio Indoor 250: the Indoor World Series heads to Barra Olympic Park this weekend](https://archerycalendars.com/newsletter/rio-indoor-250-2026/): preview of the Rio Indoor 250, 4 to 6 December 2026, at Barra Olympic Park
+- [Dubai Para Series: the Fazza world ranking event starts Saturday](https://archerycalendars.com/newsletter/dubai-para-series-2026/): the 9th Fazza Dubai 2026 World Archery Para Series, 5 to 10 December
+- [GT Open: Mexico takes three of four senior titles in Strassen](https://archerycalendars.com/newsletter/gt-open-strassen-2026/): results from the GT Open Indoor World Series stop in Strassen, Luxembourg
 - [Dakar 2026: Australia's results and the medal winners](https://archerycalendars.com/newsletter/dakar-2026-results/): final results from the Dakar 2026 Youth Olympic Games, including Australia and the medal winners
 - [Dakar 2026: Brock Penna sixth and Ellen Martini seventh for Australia](https://archerycalendars.com/newsletter/dakar-2026-yog/): Australia's results at the Dakar 2026 Youth Olympic Games
 - [Weekly round-up, Australia and USA, 3 November 2026](https://archerycalendars.com/newsletter/au-us-weekly-2026-11-03/): Archery WA QREs, Hobart nationals and Para Pan Am results, NAST shoots, USA Archery Indoor Nationals and Dakar 2026

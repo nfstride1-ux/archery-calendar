@@ -64,7 +64,7 @@ function dayHtml(x, d, day, u, open){
   const sum = [isFinite(min('t')) ? `${min('t')}–${max('t')}${tu}` : '', isFinite(max('p')) ? `rain up to ${max('p')}%` : '', isFinite(max('w')) ? `wind up to ${max('w')} ${wu}` : ''].filter(Boolean).join(' · ');
   const tr = r => { const sh = r.h >= a && r.h <= b;
     return `<tr class="${sh ? '' : 'wx-x'}"${sh ? '' : ' hidden'}><th scope="row">${hLbl(r.h)}</th><td class="wx-p" style="--p:${r.p || 0}%">${r.p == null ? '–' : r.p + '%'}</td><td>${r.w == null ? '–' : esc((comp(r.wd) + ' ' + r.w).trim())}</td><td>${r.g == null ? '–' : r.g}</td><td>${r.t == null ? '–' : r.t + '°'}</td></tr>`; };
-  return `<details class="wx-day"${open ? ' open' : ''} data-day="${day}"><summary><b>${esc(dayLbl(day))}</b><span class="wx-sum">${esc(sum)}</span></summary>
+  return `<details class="wx-day" data-day="${day}"><summary><b>${esc(dayLbl(day))}</b><span class="wx-sum">${esc(sum)}</span></summary>
     <table class="wx-tbl"><caption class="sr-only">Hourly forecast for ${esc(dayLbl(day, {weekday: 'long', day: 'numeric', month: 'long'}))}</caption>
     <thead><tr><th scope="col">Time</th><th scope="col">Rain</th><th scope="col">Wind <small>${wu}</small></th><th scope="col">Gusts</th><th scope="col">Temp <small>${tu}</small></th></tr></thead>
     <tbody>${rows.map(tr).join('')}</tbody></table></details>`;
