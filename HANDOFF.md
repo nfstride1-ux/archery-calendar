@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-27 08:20 AWST — [Grok Bot]
+
+- **Who:** Grok Bot.
+- **Done:** Pull request. Added Coast Archers Club Championship, Sat 9 Jan 2027, NSW, as `ad-coast-archers-club-championship-2027-01-09` in `data/events.json`. Date and time come from the Archer's Diary CalendarFeed weekly sync on 27 Dec 2026. Venue is Coast Archers, Fred Pinkstone Oval, Peats Ridge NSW 2250. Practice starts at 8:00 AM. Members only. No register link: there are no entry details yet, so the listing says to check with the club. The Bega Valley Christmas Fun Shoot (`taa-2026-bega-christmas`) register link was not changed. What's new entry added; cache stamp `coast1227`; pages rebuilt with `scripts/build_seo.py`.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` and preview checks are green, then check the live event page.
+- **Decisions:** No Archer's Diary or iscored.today registration link. Existing Gosnells listings, WA Indoor naming, membership cards, and the club-only visibility filter were left as they are.
+
+— [Grok Bot]
+
 ## 2026-12-25 08:05 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
