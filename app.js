@@ -2861,7 +2861,9 @@ async function initAuth(){
   loadSent();
   const qp = new URLSearchParams(location.search);
   if (qp.get('error_description') || qp.get('error')) AUTH.msg = 'Sign-in didn’t work: ' + (qp.get('error_description') || qp.get('error')) + '. Links expire after an hour and only work once – ask for a new one.';
-  AUTH.client = window.supabase.createClient(SB_URL, SB_KEY, {auth: {flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'archcal.auth'}});
+  /* shared sign-in with scoretool.archerycalendars.com (authshare.js); plain localStorage on every other address */
+  if (window.ArchAuthShare && ArchAuthShare.enabledFor(location)) { AUTH.store = ArchAuthShare.create({key: 'archcal.auth'}); AUTH.store.getItem('archcal.auth'); }
+  AUTH.client = window.supabase.createClient(SB_URL, SB_KEY, {auth: {flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'archcal.auth', ...(AUTH.store ? {storage: AUTH.store} : {})}});
   AUTH.sync = ArchSync.create({client: AUTH.client, storage: localStorage, getS: () => S, saveS: () => { save(); softRender(); },
     isOnline: () => navigator.onLine, onChange: () => { updateNav(); if (document.body.dataset.page === 'account') authRender(); }});
   const cameBack = qp.has('code') || qp.has('error');

@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-27 20:05 AWST — [Jarvis]
+
+- **Who:** Jarvis, for Nathe.
+- **Done:** Draft pull request. `authshare.js` keeps the Supabase sign-in in a chunked cookie for .archerycalendars.com as well as in localStorage, so scoretool.archerycalendars.com opens with the same account. Existing sign-ins move into the cookie on the next visit. Signing out clears both. Other addresses and `/pr-preview/` keep plain localStorage. Cache `archcal-share1227`.
+- **Half done:** Live after merge, together with the matching ScoreTool pull request.
+- **Next:** Nathe approves. Do not merge without his OK.
+- **Decisions:** Only the session itself is shared; the one-time sign-in verifier stays on this site. No database change.
+
+— [Jarvis]
+
 ## 2026-12-27 08:20 AWST — [Grok Bot]
 
 - **Who:** Grok Bot.
