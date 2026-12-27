@@ -1,5 +1,7 @@
 /* What's new: plain-English release notes for Archery Calendars, newest first. Every item comes from a real commit (hashes listed). */
 window.CAL_WHATSNEW = [
+  {d: '2026-12-27', label: 'Sun 27 Dec 2026', items: [
+    ['Coast Archers Club Championship added', 'Coast Archers Club Championship on Saturday 9 January 2027 in NSW is now on the calendar. Practice starts at 8:00 AM. No entry details yet.', ['this release']]]},
   {d: '2026-12-26', label: 'Sat 26 Dec 2026', items: [
     ['RamRods on every event page', 'Every shoot page now has a small Supported by RamRods Archery card under the event details, with a link to ramrods.com. It is the same founding sponsor already shown on the home page.', ['this release']]]},
   {d: '2026-12-25', label: 'Fri 25 Dec 2026', items: [
