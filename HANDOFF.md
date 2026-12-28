@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-28 09:20 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Draft pull request only, not merged. Updated Archery Australia 2027 registration details. aa-2027-youth registration link changed from the generic how-to-register page to https://archery.org.au/event/national-youth-championships-2027/, including the matching register URL. Set its entries close date to 16 February 2027, as listed on that Archery Australia page, and replaced the note that the entry link was still to be added. aa-2027-open-field already linked to https://archery.org.au/australian-open-field-championships-2027/; recorded that entries are now open and close at 11:59pm AEST on 1 April 2027. Search pages rebuilt with scripts/build_seo.py. Service worker cache not bumped: event data is network-first.
+- **Half done:** Not live until Nathe approves the merge.
+- **Next:** Nathe reviews the draft pull request. Do not merge without his OK.
+- **Decisions:** Registration buttons point at the Archery Australia event pages, not the Assemble Sports finder links those pages use. No other events changed. Flyer extract on Open Field still quotes the flyer wording.
+
+— [Grok Bot]
+
 ## 2026-12-27 20:05 AWST — [Jarvis]
 
 - **Who:** Jarvis, for Nathe.
