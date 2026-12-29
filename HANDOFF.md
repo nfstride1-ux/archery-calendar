@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-29 13:30 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Brought pull request #97 up to date with main after #96 squash-merged. Kept both sides: the three overseas championships from #96 (`scottish-national-indoor-championship-2027`, `dsb-dm-bogen-halle-2027`, `dfbv-dm-halle-2027`) and this week's flyer check (`tac-2027-boyne-mi`, `tac-2027-sd`, flyers for `ac-cdn-indoor-3d-2027` and `tac-2027-mi`). USA counts include the two new TAC events; Great Britain and Germany counts still include the #96 events. Map pins from both sides are kept. Event pages, sitemap and llms.txt rebuilt with `scripts/build_seo.py`. Nathe approved making these live on 29 Dec 2026.
+- **Half done:** Local smoke and seo tests, then GitHub `smoke` and `preview`, then squash-merge.
+- **Next:** After this pull request is on main, bring #77 up to date the same way.
+- **Decisions:** Generated pages were rebuilt rather than hand-merged. Preview folders were left as they are on main. No test file was edited.
+
+— [Grok Bot]
+
 ## 2026-12-29 10:45 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
@@ -17,6 +27,18 @@ The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait i
 - **Half done:** Preview only. Not live until Nathe says so.
 - **Next:** Nathe reviews the pull request and the preview. Merge only on his explicit OK.
 - **Decisions:** Year 2027 for Boyne and Terry Peak is from Total Archery Challenge's own 2027 events page, and the Crystal Mountain and Red Lodge listings already match the same Facebook graphics. USA counts in `data/intl.json` and `data/intl_countries.json` went up by 2. Map pins are the US Census matches for the two street addresses. Pages rebuilt with `scripts/build_seo.py`. What's new entry added. `whatsnew.js` `?v=fb1229`.
+
+## 2026-12-29 09:50 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Tuesday world events sweep. Pull request only, not merged (preview). Added three overseas national championships to `data/intl.json`, checked 29 Dec 2026 against the organisers' pages. Nothing goes live without Nathe's OK.
+  - `scottish-national-indoor-championship-2027` — 2027 Scottish National Indoor Championship, 27–28 Mar 2027, University of Stirling, Scotland. Organiser Scottish Archery. Indoor national championship. Official news post dated 11 Nov 2026 says entries are now live. Source: https://www.scottisharchery.org.uk/news/entries-now-live-for-2027-scottish-national-indoor-championship
+  - `dsb-dm-bogen-halle-2027` — Deutsche Meisterschaft Bogen Halle 2027, 19–21 Mar 2027, Krafthalle im Landschaftspark Nord, Emscherstraße 71, 47137 Duisburg. Organiser Deutscher Schützenbund. Indoor national championship. Entry deadline 16 Feb 2027. Separate from the DFBV indoor field championship. Source: https://www.dsb.de/schiesssport/ausschreibungen-2027/deutsche-meisterschaften/terminuebersicht
+  - `dfbv-dm-halle-2027` — Deutsche Meisterschaft Halle 2027, 13–14 Mar 2027, Erbig-Halle, Steinweg 25, 63743 Aschaffenburg, Deutschland. DFBV indoor field-archery national championship. Registration window 17 Jan to 21 Feb 2027. Source: https://www.dfbv.de/events/deutsche-meisterschaft-halle-2027/
+- **Not added:** S3DA Indoor Open, S3DA Vegas Open, Canadian Regional Indoor Championships, ordinary club shoots, Australian events, and IBO state events.
+- **Half done:** Not live. The pull request is preview only until Nathe says to merge.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+- **Decisions:** Great Britain counts went up by 1 and Germany counts by 2 in `data/intl.json` and `data/intl_countries.json`, the same way earlier curated events were counted. None of the three venues already had a stored pin. Map pins were added from public OpenStreetMap / Wikidata points: University of Stirling campus (Nominatim), Erbig-Halle at Steinweg 25 (Nominatim), and the 170 m Krafthalle / Kraftzentrale at Landschaftspark Duisburg-Nord (OSM way 24949249 / Wikidata Q43062347). No fees, times, emails, or phone numbers were added. No registration URL was stored, because none was in the details given. No test file was edited. Cache `archcal-world1229`.
 
 — [Grok Bot]
 
