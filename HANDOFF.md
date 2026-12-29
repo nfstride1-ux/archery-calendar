@@ -4,6 +4,22 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-29 10:45 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Tuesday Facebook flyer check, 29 December 2026. Pull request only, preview, not merged. Nothing goes live without Nathe's OK. Last week's flyer pull request #77 was left untouched, and its three flyers were not added again.
+  - Flyer only: `ac-cdn-indoor-3d-2027` (2027 Canadian 3D Indoor Championships, 19–21 March 2027, City of Regina Fieldhouse). Image from the Archery Canada Facebook post of 29 Dec 2026. Dates, venue, name and registration URL are unchanged. `org_status` is now `flyer`, the same way pull request #77 marked a listing that had `no_details` and an entry link, so the badge no longer says "No flyer yet".
+  - Flyer only: `tac-2027-mi` (Total Archery Challenge – Crystal Mountain, MI, 11–13 June 2027). Image from the Total Archery Challenge Facebook post of 22 Dec 2026. Dates and venue unchanged. The existing Red Lodge flyer on `tac-2027-mt` was not replaced.
+  - Added `tac-2027-boyne-mi` — Total Archery Challenge – Boyne Mountain, MI, 4–6 June 2027, Boyne Mountain, 1 Boyne Mountain Rd, Boyne Falls MI 49713. Same Michigan Facebook graphic as its flyer. Source and entry: https://totalarcherychallenge.com/pages/boyne-mountain-mi
+  - Added `tac-2027-sd` — Total Archery Challenge – Terry Peak, SD, 18–20 June 2027, Terry Peak Ski Area, 21120 Stewart Slope Rd, Lead SD 57754. Flyer from the Total Archery Challenge Facebook post of 24 Dec 2026. Source and entry: https://totalarcherychallenge.com/pages/terry-peak-sd
+- **Date mismatch, listing unchanged:** The Archery Canada Facebook image says March 19–21, 2027, which matches the listing and Archery Canada's page. The same post's caption says March 18–21, 2027, in English and French. The listing dates were not changed.
+- **Not added:** Colorado TAC (July 9–11) and Utah TAC (July 15–18). The 29 Dec 2026 Facebook post names those dates but does not show a venue. No other TAC events from the website were added.
+- **Half done:** Preview only. Not live until Nathe says so.
+- **Next:** Nathe reviews the pull request and the preview. Merge only on his explicit OK.
+- **Decisions:** Year 2027 for Boyne and Terry Peak is from Total Archery Challenge's own 2027 events page, and the Crystal Mountain and Red Lodge listings already match the same Facebook graphics. USA counts in `data/intl.json` and `data/intl_countries.json` went up by 2. Map pins are the US Census matches for the two street addresses. Pages rebuilt with `scripts/build_seo.py`. What's new entry added. `whatsnew.js` `?v=fb1229`.
+
+— [Grok Bot]
+
 ## 2026-12-27 20:05 AWST — [Jarvis]
 
 - **Who:** Jarvis, for Nathe.
