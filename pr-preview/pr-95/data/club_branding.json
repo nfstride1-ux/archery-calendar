@@ -1,0 +1,600 @@
+{
+ "note": "Dedicated club page backgrounds: a desktop capture of each club's own public homepage top fold (1280x800), saved by scripts/fetch_club_branding.py. Clubs without their own public website use the plain archery range fallback. Facebook / Instagram pages and archersdiary.com are never captured.",
+ "clubs": {
+  "canberra-archery-club": {
+   "bg": "img/club-bg/canberra-archery-club.jpg",
+   "homepage": "https://www.canberraarchery.club/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 151985,
+   "title": "Home | Canberra Archery Club | Lyneham"
+  },
+  "tuggeranong-archery-club": {
+   "bg": "img/club-bg/tuggeranong-archery-club.jpg",
+   "homepage": "https://home.tuggeranongarchery.com/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 142393,
+   "title": "Tuggeranong Archery Club. Tuggeranong Archery Club Inc (TAC) is a not for profit sports club in Canberra, Australia. We "
+  },
+  "byron-shire-archery-club": {
+   "bg": "img/club-bg/byron-shire-archery-club.jpg",
+   "homepage": "https://www.bsac.com.au/",
+   "homepage_from": "state directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 146370,
+   "title": "Welcome to the Byron Shire Archery Club"
+  },
+  "coast-archers-peats-ridge": {
+   "bg": "img/club-bg/coast-archers-peats-ridge.jpg",
+   "homepage": "https://www.coastarchers.com.au/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 146512,
+   "title": "Competitive Archery Team | Coast Archers | Erina NSW"
+  },
+  "eurobodalla-archery-club": {
+   "bg": "img/club-bg/eurobodalla-archery-club.jpg",
+   "homepage": "https://www.eurobodallaarcheryclub.com/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 165074,
+   "title": "Eurobodalla Archery Club Inc"
+  },
+  "illawarra-archers": {
+   "bg": "img/club-bg/illawarra-archers.jpg",
+   "homepage": "https://www.illawarraarchers.org/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 152717,
+   "title": "Illawarra Archers"
+  },
+  "liverpool-city-archers": {
+   "bg": "img/club-bg/liverpool-city-archers.jpg",
+   "homepage": "https://liverpoolcityarchers.org.au/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 135423,
+   "title": "Liverpool City Archers"
+  },
+  "penrith-city-archers": {
+   "bg": "img/club-bg/penrith-city-archers.jpg",
+   "homepage": "https://www.penrithcityarchers.com.au/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 100099,
+   "title": "Archery in Western Sydney | Penrith City Archers"
+  },
+  "warringah-archers": {
+   "bg": "img/club-bg/warringah-archers.jpg",
+   "homepage": "https://warringaharchers.com.au/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 97662,
+   "title": "Warringah Archers | Sydney & Northern Beaches Archery - Est 1974"
+  },
+  "aspire-archery": {
+   "bg": "img/club-bg/aspire-archery.jpg",
+   "homepage": "https://aspirearchery.com.au/",
+   "homepage_from": "state directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 97723,
+   "title": "Aspire Archery"
+  },
+  "centenary-archers": {
+   "bg": "img/club-bg/centenary-archers.jpg",
+   "homepage": "https://www.centenaryarchers.org.au/",
+   "homepage_from": "state directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 88416,
+   "title": "Centenary Archers"
+  },
+  "gold-coast-archery-club": {
+   "bg": "img/club-bg/gold-coast-archery-club.jpg",
+   "homepage": "https://goldcoastarchery.com/",
+   "homepage_from": "state directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 142179,
+   "title": "Gold Coast Archery Club Inc"
+  },
+  "logan-archers": {
+   "bg": "img/club-bg/logan-archers.jpg",
+   "homepage": "https://www.loganarchersinc.org.au/",
+   "homepage_from": "state directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 143343,
+   "title": "Logan Archers"
+  },
+  "mount-petrie-bowmen": {
+   "bg": "img/club-bg/mount-petrie-bowmen.jpg",
+   "homepage": "https://brisbanearchery.org.au/",
+   "homepage_from": "state directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 154558,
+   "title": "Brisbane Archery - Brisbane Archery - Mount Petrie Bowmen Archery Club"
+  },
+  "samford-valley-target-archers": {
+   "bg": "img/club-bg/samford-valley-target-archers.jpg",
+   "homepage": "https://samfordarchery.org/",
+   "homepage_from": "state directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 159863,
+   "title": "Samford Valley Target Archers | Samford Valley Target Archers"
+  },
+  "sunshine-coast-archery-club": {
+   "bg": "img/club-bg/sunshine-coast-archery-club.jpg",
+   "homepage": "https://sunshinecoastarchery.org.au/",
+   "homepage_from": "state directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 73398,
+   "title": "Sunshine Coast Archery Club"
+  },
+  "tableland-company-of-archers": {
+   "bg": "img/club-bg/tableland-company-of-archers.jpg",
+   "homepage": "https://tablelandarchers.wixsite.com/tcofa",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 151305,
+   "title": "Tableland Company of Archery"
+  },
+  "townsville-target-archers": {
+   "bg": "img/club-bg/townsville-target-archers.jpg",
+   "homepage": "https://townsvilletargetarchers.com.au/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 98301,
+   "title": "Townsville Target Archers"
+  },
+  "adelaide-archery-club": {
+   "bg": "img/club-bg/adelaide-archery-club.jpg",
+   "homepage": "https://www.adelaidearchery.org.au/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 113455,
+   "title": "Adelaide Archery Club"
+  },
+  "barossa-archery-club": {
+   "bg": "img/club-bg/barossa-archery-club.jpg",
+   "homepage": "https://barossaarcheryclub.org.au/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 152580,
+   "title": "Barossa Archery Club – You and the Target"
+  },
+  "eden-field-archers": {
+   "bg": "img/club-bg/eden-field-archers.jpg",
+   "homepage": "https://edenfieldarchers.com/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 111061,
+   "title": "Home - Eden Field Archers"
+  },
+  "hills-archery-club": {
+   "bg": "img/club-bg/hills-archery-club.jpg",
+   "homepage": "https://hillsarchers.org.au/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 162195,
+   "title": "HILLS ARCHERS"
+  },
+  "kidman-archers": {
+   "bg": "img/club-bg/kidman-archers.jpg",
+   "homepage": "https://www.kidman-archers.org.au/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 150051,
+   "title": "Kidman Archers"
+  },
+  "southern-vales-archery-club": {
+   "bg": "img/club-bg/southern-vales-archery-club.jpg",
+   "homepage": "https://southernvalesarchery.org.au/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 160507,
+   "title": "Home - Southern Vales Archery Club"
+  },
+  "the-farm-indoor-archery-club": {
+   "bg": "img/club-bg/the-farm-indoor-archery-club.jpg",
+   "homepage": "https://thefarmindoorarcheryclub.net/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 136081,
+   "title": "The Farm Indoor Archery Club | Helping people hit the mark"
+  },
+  "victor-harbor-archery-club": {
+   "bg": "img/club-bg/victor-harbor-archery-club.jpg",
+   "homepage": "https://www.victorharborarcheryclub.com/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 153720,
+   "title": "Archery Club | Victor Harbor | Victor Harbor Archery Club"
+  },
+  "hobart-archers": {
+   "bg": "img/club-bg/hobart-archers.jpg",
+   "homepage": "https://hobartarchers.org/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 159589,
+   "title": "Hobart Archers"
+  },
+  "paringa-archers": {
+   "bg": "img/club-bg/paringa-archers.jpg",
+   "homepage": "https://www.paringaarchers.org.au/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 112221,
+   "title": "Aim true. Find your range. | Paringa Archers"
+  },
+  "a-i-m-archers-in-melbourne": {
+   "bg": "img/club-bg/a-i-m-archers-in-melbourne.jpg",
+   "homepage": "https://aimarcheryclub.com.au/",
+   "homepage_from": "Archery Victoria club directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 118676,
+   "title": "AIM Archery Club - Melbourne's Premier Indoor Archery Club"
+  },
+  "chewton-archers": {
+   "bg": "img/club-bg/chewton-archers.jpg",
+   "homepage": "https://chewtonarchers.com.au/",
+   "homepage_from": "Archery Victoria club directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 94054,
+   "title": "Chewton Archers -"
+  },
+  "frankston-archery-club": {
+   "bg": "img/club-bg/frankston-archery-club.jpg",
+   "homepage": "https://www.frankstonarcheryclub.com.au/",
+   "homepage_from": "Archery Victoria club directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 119020,
+   "title": "Frankston Archery Club"
+  },
+  "geelong-archers": {
+   "bg": "img/club-bg/geelong-archers.jpg",
+   "homepage": "https://www.geelongarchers.com.au/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 107251,
+   "title": "Home | Geelong Archers"
+  },
+  "kew-city-bowmen": {
+   "bg": "img/club-bg/kew-city-bowmen.jpg",
+   "homepage": "https://www.kewarchery.com/",
+   "homepage_from": "Archery Victoria club directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 141861,
+   "title": "Archery in Melbourne | Archery Range & Archery Lessons | Kew City Bowmen"
+  },
+  "moorabbin-archery-club": {
+   "bg": "img/club-bg/moorabbin-archery-club.jpg",
+   "homepage": "https://www.mac.asn.au/",
+   "homepage_from": "Archery Victoria club directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 140708,
+   "title": "Home"
+  },
+  "north-eastern-archers": {
+   "bg": "img/club-bg/north-eastern-archers.jpg",
+   "homepage": "http://northeasternarchers.org.au/",
+   "homepage_from": "Archery Victoria club directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 167641,
+   "title": "North Eastern Archers Inc."
+  },
+  "southern-cross-archery-club": {
+   "bg": "img/club-bg/southern-cross-archery-club.jpg",
+   "homepage": "https://www.southerncrossarchery.com/",
+   "homepage_from": "Archery Victoria club directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 54664,
+   "title": "Southern Cross Archery Club | TidyHQ"
+  },
+  "wangaratta-target-archers": {
+   "bg": "img/club-bg/wangaratta-target-archers.jpg",
+   "homepage": "https://wangarattaarchers.org.au/",
+   "homepage_from": "Archery Victoria club directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 134358,
+   "title": "Wangaratta Target Archers – Experience the fantastic ancient sport of Archery in North East Victoria"
+  },
+  "waverley-city-archers": {
+   "bg": "img/club-bg/waverley-city-archers.jpg",
+   "homepage": "https://waverleycityarchers.org.au/",
+   "homepage_from": "Archery Victoria club directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 136005,
+   "title": "The Club - Waverley City Archers Inc."
+  },
+  "yarra-bowmen": {
+   "bg": "img/club-bg/yarra-bowmen.jpg",
+   "homepage": "https://yarrabowmen.com.au/",
+   "homepage_from": "Archery Victoria club directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 100456,
+   "title": "Yarra Bowmen"
+  },
+  "amateur-archery-centre": {
+   "bg": "img/club-bg/amateur-archery-centre.jpg",
+   "homepage": "https://amateurarcherycentre.com/",
+   "homepage_from": "Archery WA club directory (club-supplied logo) link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 144820,
+   "title": "Amateur Archery Centre – Practicing, teaching and promoting the sport."
+  },
+  "baldivis-archery-club": {
+   "bg": "img/club-bg/baldivis-archery-club.jpg",
+   "homepage": "https://www.baldivisarchery.com/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 111376,
+   "title": "Baldivis Archery Club | Western Australia"
+  },
+  "benara-bowmen": {
+   "bg": "img/club-bg/benara-bowmen.jpg",
+   "homepage": "https://www.benarabowmen.com.au/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 169667,
+   "title": "Benara Bowmen | Archery Club | Western Australia"
+  },
+  "bowmen-of-melville": {
+   "bg": "img/club-bg/bowmen-of-melville.jpg",
+   "homepage": "https://bom.org.au/",
+   "homepage_from": "logo source page",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 137190,
+   "title": "BOWMEN OF MELVILLE – TRADITIONAL | RECURVE | COMPOUND"
+  },
+  "gosnells-archers": {
+   "bg": "img/club-bg/gosnells-archers.jpg",
+   "homepage": "https://www.gosnellsarchers.asn.au/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 125640,
+   "title": "Gosnells Archers | Archery | 200 Holmes Street, Huntingdale WA, Australia"
+  },
+  "kgsa": {
+   "bg": "img/club-bg/kgsa.jpg",
+   "homepage": "https://www.kgsa.org.au/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 157363,
+   "title": "KGSA Archery Club - Home"
+  },
+  "northern-archers": {
+   "bg": "img/club-bg/northern-archers.jpg",
+   "homepage": "https://www.northernarcherswa.com/",
+   "homepage_from": "Archery WA club directory (club-supplied logo) link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 167574,
+   "title": "Archery | Northern Archers WA | Australia"
+  },
+  "pioneer-archers": {
+   "bg": "img/club-bg/pioneer-archers.jpg",
+   "homepage": "https://www.pioneerarchers.au/",
+   "homepage_from": "Archery WA club directory (club-supplied logo) link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 99400,
+   "title": "Pioneer Archer's"
+  },
+  "sunset-coast-archers": {
+   "bg": "img/club-bg/sunset-coast-archers.jpg",
+   "homepage": "https://www.sunsetcoastarchers.com/",
+   "homepage_from": "Archery WA club directory (club-supplied logo) link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 154450,
+   "title": "Archery Clubs Perth Sunset Coast Archers"
+  },
+  "indoor-archery-wa": {
+   "bg": "img/club-bg/indoor-archery-wa.jpg",
+   "homepage": "https://www.indoorarcherywa.com.au/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 79448,
+   "title": "Home - Indoor Archery WA"
+  },
+  "whiteman-park-archers": {
+   "bg": "img/club-bg/whiteman-park-archers.jpg",
+   "homepage": "https://www.whitemanparkarchers.com/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 132575,
+   "title": "Whiteman Park Archers"
+  },
+  "yokine-archery-club": {
+   "bg": "img/club-bg/yokine-archery-club.jpg",
+   "homepage": "https://www.yokinearcheryclub.org/",
+   "homepage_from": "Archery WA club directory (club-supplied logo) link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 139241,
+   "title": "HOME | Yokine Archery Club"
+  },
+  "naam-my": {
+   "bg": "img/club-bg/naam-my.jpg",
+   "homepage": "https://masarchery.org/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 103861,
+   "title": "Official FOP of Persatuan Memanah Kebangsaan Malaysia (NAAM)"
+  },
+  "bhutanese-archery-club-canberra": {
+   "bg": "img/club-bg/bhutanese-archery-club-canberra.jpg",
+   "homepage": "https://home.tuggeranongarchery.com/bhutanese-range/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 143507,
+   "title": "Bhutanese Range – Tuggeranong Archery Club"
+  },
+  "vibuliit": {
+   "bg": "img/club-bg/vibuliit.jpg",
+   "homepage": "https://vibuliit.ee/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 113052,
+   "title": "Eesti Vibuliit – vibulaskmine"
+  },
+  "baltic-hunter-sc": {
+   "bg": "img/club-bg/baltic-hunter-sc.jpg",
+   "homepage": "https://www.baltichunter.ee/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 51117,
+   "title": "Baltic Hunter"
+  },
+  "jarvakandi-ilves": {
+   "bg": "img/club-bg/jarvakandi-ilves.jpg",
+   "homepage": "https://vibuklubiilves.ee/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 64630,
+   "title": "Avaleht - Vibuklubi Ilves"
+  },
+  "kajamaa-spordiklubi": {
+   "bg": "img/club-bg/kajamaa-spordiklubi.jpg",
+   "homepage": "https://www.kuldnool.ee/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 122264,
+   "title": "Vibulaskmine Vibutreening – Vibutreening, vibu, meeskonnakoolitus, vibulaskmine"
+  },
+  "magilased": {
+   "bg": "img/club-bg/magilased.jpg",
+   "homepage": "http://www.estonianbowhunters.ee/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 122100,
+   "title": "Mägilased | Kõik, mida peaksid teadma vibujahist"
+  },
+  "sagittarius-ee": {
+   "bg": "img/club-bg/sagittarius-ee.jpg",
+   "homepage": "https://www.sagittarius.ee/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 139283,
+   "title": "· Vibuklubi Sagittarius"
+  },
+  "tallinna-vibukool": {
+   "bg": "img/club-bg/tallinna-vibukool.jpg",
+   "homepage": "https://www.kuldnool.ee/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 122264,
+   "title": "Vibulaskmine Vibutreening – Vibutreening, vibu, meeskonnakoolitus, vibulaskmine"
+  },
+  "tartu-vibuklubi": {
+   "bg": "img/club-bg/tartu-vibuklubi.jpg",
+   "homepage": "http://vibu.ee/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 129687,
+   "title": "Tartu Vibuklubi – Koos Vibuvaimuga!"
+  },
+  "tartu-valla-spordiklubi": {
+   "bg": "img/club-bg/tartu-valla-spordiklubi.jpg",
+   "homepage": "http://www.tartuvv.ee/index.php?option=com_content&view=article&id=144&Itemid=178",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 110282,
+   "title": "Vana leht - Tartu vald - SPORTspordikool"
+  },
+  "turi-vibukool": {
+   "bg": "img/club-bg/turi-vibukool.jpg",
+   "homepage": "http://www.vibukool.ee/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 122012,
+   "title": "Vibukool"
+  },
+  "archeryua": {
+   "bg": "img/club-bg/archeryua.jpg",
+   "homepage": "https://archeryua.com/",
+   "homepage_from": "club record",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 130690,
+   "title": "Всеукраїнська федерація стрільби з лука – стрільба з лука стрельба из лука archery"
+  },
+  "sherbrooke-archers": {
+   "bg": "img/club-bg/sherbrooke-archers.jpg",
+   "homepage": "https://sherbrookearchers.tidyhq.com/",
+   "homepage_from": "state directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 125510,
+   "title": "Sherbrooke Archers Inc | TidyHQ"
+  },
+  "yarra-valley-archers": {
+   "bg": "img/club-bg/yarra-valley-archers.jpg",
+   "homepage": "https://yvap.com.au/",
+   "homepage_from": "state directory link",
+   "captured": "2026-12-26",
+   "kind": "desktop capture of the club homepage top fold",
+   "bytes": 108847,
+   "title": "Yarra Valley Archery | Yarra Valley Archery park"
+  }
+ },
+ "generated": "2026-12-26"
+}

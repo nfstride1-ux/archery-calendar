@@ -89,7 +89,7 @@
   function dodge(){ const b = document.getElementById('hbBtn'); if (!b || innerWidth >= 760) return; let t = 0;
     const chk = () => { t = 0; if (opened) return; b.classList.remove('hb-dodge'); const r = b.getBoundingClientRect(); if (!r.width) return;
       const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + 4], [r.left + 4, r.bottom - 4], [r.right - 4, r.top + 4]];
-      b.style.visibility = 'hidden'; const hit = pts.some(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('select,input,textarea'); }); b.style.visibility = '';
+      b.style.visibility = 'hidden'; const hit = pts.some(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('select,input,textarea,.mc-row,.hu-row,.ev'); }); b.style.visibility = '';
       b.classList.toggle('hb-dodge', hit); };
     const q = () => { if (!t) t = requestAnimationFrame(chk); };
     addEventListener('scroll', q, {passive: true}); addEventListener('resize', q); addEventListener('hashchange', () => setTimeout(chk, 400)); setTimeout(chk, 800); }

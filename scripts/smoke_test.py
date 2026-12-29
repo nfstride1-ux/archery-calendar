@@ -383,7 +383,7 @@ def check_home(port):
           const view = document.querySelector('#view');
           const nav = [...document.querySelectorAll('nav.nav a')].map(a => a.textContent.trim());
           return {title: document.title, loading: !!document.querySelector('#view .loading'),
-            text: (view && view.innerText || '').slice(0, 240), nav};
+            text: (view && view.innerText || '').slice(0, 240), nav, ctrySw: !!document.querySelector('#ctrySw')};
         })()'''
         state = {}
         deadline = time.time() + 25
@@ -404,8 +404,9 @@ def check_home(port):
         loaded = bool(state) and not state.get('loading') and "Couldn't load event data" not in (state.get('text') or '')
         chk('home page finishes loading events', loaded, (state.get('text') or '')[:120])
         nav = state.get('nav') or []
-        for label in ('Find events', 'Near me', 'International', 'Calendars', 'News'):
+        for label in ('Home', 'Find events', 'Near me', 'Calendars', 'News'):
             chk('home page shows ' + label, label in nav, ', '.join(nav))
+        chk('home page shows country switcher', bool(state.get('ctrySw')))
         chk('home page has no JavaScript errors', not real, ' | '.join(real[:4]))
         sock.close()
     finally:

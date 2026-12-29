@@ -46,6 +46,9 @@ MANUAL = {'Huanglong Sports Centre, Hangzhou, China': {'lat': 30.26836, 'lng': 1
           'Red Lodge Mountain, 305 Ski Run Rd, Red Lodge MT 59068': {'lat': 45.19075, 'lng': -109.33687, 'p': 'v', 'q': 'Red Lodge Mountain, 305 Ski Run Rd, Red Lodge MT'},
           'Sporting Club at the Farm, 4939 River Rd, New Albany IN': {'lat': 38.21642, 'lng': -85.86791, 'p': 'v', 'q': 'Sporting Club at the Farm, River Rd, New Albany IN'},
           'Crystal Mountain Resort, 12500 Crystal Mountain Dr, Thompsonville MI': {'lat': 44.51903, 'lng': -85.99044, 'p': 'v', 'q': '12500 Crystal Mountain Dr, Thompsonville MI'},
+          # US Census match for the street address on the TAC event page
+          'Boyne Mountain, 1 Boyne Mountain Rd, Boyne Falls MI 49713': {'lat': 45.16109, 'lng': -84.92619, 'p': 'v', 'q': '1 Boyne Mountain Rd, Boyne Falls MI 49713'},
+          'Terry Peak Ski Area, 21120 Stewart Slope Rd, Lead SD 57754': {'lat': 44.33695, 'lng': -103.84048, 'p': 'v', 'q': '21120 Stewart Slope Rd, Lead SD 57754'},
           # a live (submitted) event, so not in events.json: always written; US Census match for the street address
           '11209 Shaw Rd E, Puyallup WA 98374': {'lat': 47.15441, 'lng': -122.25587, 'p': 'v', 'q': '11209 Shaw Rd E, Puyallup WA'}}
 
@@ -192,6 +195,9 @@ MANUAL_MATCH = [
     # Pin is the centroid of OSM way 155653435 (leisure=sports_centre, name=Fieldhouse, addr 1717).
     # A separate OSM node at 1700 Elphinstone is by the Brandt Centre, not this building.
     ('City of Regina Fieldhouse|1717 Elphinstone', {'lat': 50.45080, 'lng': -104.63019, 'p': 'v', 'q': 'City of Regina Fieldhouse, 1717 Elphinstone Street, Regina SK (OSM; regina.ca Sportplex)'}),
+    # 19 Dec 2026: Keystone Centre, 1175 18th St, Brandon MB (Archery Manitoba 2027 Westman ASA 3D Winter Classic page).
+    # Pin is OpenStreetMap way 95323951 (amenity=conference_centre, name=Keystone Centre).
+    (r'Keystone Centre, 1175 18th St\., Brandon', {'lat': 49.83249, 'lng': -99.96019, 'p': 'v', 'q': 'Keystone Centre, 1175 18th St, Brandon MB (OSM way 95323951)'}),
 ]
 MANUAL_CLUBS = {'hobart-archers': {'lat': -42.89419, 'lng': 147.49488, 'p': 'v', 'q': '195 Roches Beach Rd, Lauderdale TAS'},
                 'whiteman-park-archers': {'lat': -31.80537, 'lng': 115.92349, 'p': 'v', 'q': 'WA Archery Centre, Jules Steiner Memorial Dr, Whiteman WA'},

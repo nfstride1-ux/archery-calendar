@@ -4,6 +4,96 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-29 13:35 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Brought pull request #77 up to date with main after #96 and #97 squash-merged. The three 22 December flyers were not already on main, so they are kept: `aa-2027-youth`, `ifaa-aprfac-2027`, and `aba-2027-national-safari`. Main's later listing details stay, including ABA branch fields and the 29 December last-checked dates. Youth Championships still get the flyer close date, registrations-open note, and `org_status` `flyer`. Safari stays `no_details`. Pages rebuilt with `scripts/build_seo.py`. What's new keeps the 29 December flyer note and the 22 December flyer note. `whatsnew.js` `?v=fb1229b`. Nathe approved making these live on 29 Dec 2026.
+- **Half done:** Local smoke and seo tests, then GitHub `smoke` and `preview`, then squash-merge.
+- **Next:** Confirm `scottish-national-indoor-championship-2027`, `dsb-dm-bogen-halle-2027`, `dfbv-dm-halle-2027`, `tac-2027-boyne-mi` and `tac-2027-sd` are still on main after merge.
+- **Decisions:** Generated pages were rebuilt rather than hand-merged. No test file was edited.
+
+— [Grok Bot]
+
+## 2026-12-29 13:30 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Brought pull request #97 up to date with main after #96 squash-merged. Kept both sides: the three overseas championships from #96 (`scottish-national-indoor-championship-2027`, `dsb-dm-bogen-halle-2027`, `dfbv-dm-halle-2027`) and this week's flyer check (`tac-2027-boyne-mi`, `tac-2027-sd`, flyers for `ac-cdn-indoor-3d-2027` and `tac-2027-mi`). USA counts include the two new TAC events; Great Britain and Germany counts still include the #96 events. Map pins from both sides are kept. Event pages, sitemap and llms.txt rebuilt with `scripts/build_seo.py`. Nathe approved making these live on 29 Dec 2026.
+- **Half done:** Local smoke and seo tests, then GitHub `smoke` and `preview`, then squash-merge.
+- **Next:** After this pull request is on main, bring #77 up to date the same way.
+- **Decisions:** Generated pages were rebuilt rather than hand-merged. Preview folders were left as they are on main. No test file was edited.
+
+— [Grok Bot]
+
+## 2026-12-29 10:45 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Tuesday Facebook flyer check, 29 December 2026. Pull request only, preview, not merged. Nothing goes live without Nathe's OK. Last week's flyer pull request #77 was left untouched, and its three flyers were not added again.
+  - Flyer only: `ac-cdn-indoor-3d-2027` (2027 Canadian 3D Indoor Championships, 19–21 March 2027, City of Regina Fieldhouse). Image from the Archery Canada Facebook post of 29 Dec 2026. Dates, venue, name and registration URL are unchanged. `org_status` is now `flyer`, the same way pull request #77 marked a listing that had `no_details` and an entry link, so the badge no longer says "No flyer yet".
+  - Flyer only: `tac-2027-mi` (Total Archery Challenge – Crystal Mountain, MI, 11–13 June 2027). Image from the Total Archery Challenge Facebook post of 22 Dec 2026. Dates and venue unchanged. The existing Red Lodge flyer on `tac-2027-mt` was not replaced.
+  - Added `tac-2027-boyne-mi` — Total Archery Challenge – Boyne Mountain, MI, 4–6 June 2027, Boyne Mountain, 1 Boyne Mountain Rd, Boyne Falls MI 49713. Same Michigan Facebook graphic as its flyer. Source and entry: https://totalarcherychallenge.com/pages/boyne-mountain-mi
+  - Added `tac-2027-sd` — Total Archery Challenge – Terry Peak, SD, 18–20 June 2027, Terry Peak Ski Area, 21120 Stewart Slope Rd, Lead SD 57754. Flyer from the Total Archery Challenge Facebook post of 24 Dec 2026. Source and entry: https://totalarcherychallenge.com/pages/terry-peak-sd
+- **Date mismatch, listing unchanged:** The Archery Canada Facebook image says March 19–21, 2027, which matches the listing and Archery Canada's page. The same post's caption says March 18–21, 2027, in English and French. The listing dates were not changed.
+- **Not added:** Colorado TAC (July 9–11) and Utah TAC (July 15–18). The 29 Dec 2026 Facebook post names those dates but does not show a venue. No other TAC events from the website were added.
+- **Half done:** Preview only. Not live until Nathe says so.
+- **Next:** Nathe reviews the pull request and the preview. Merge only on his explicit OK.
+- **Decisions:** Year 2027 for Boyne and Terry Peak is from Total Archery Challenge's own 2027 events page, and the Crystal Mountain and Red Lodge listings already match the same Facebook graphics. USA counts in `data/intl.json` and `data/intl_countries.json` went up by 2. Map pins are the US Census matches for the two street addresses. Pages rebuilt with `scripts/build_seo.py`. What's new entry added. `whatsnew.js` `?v=fb1229`.
+
+## 2026-12-29 09:50 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Tuesday world events sweep. Pull request only, not merged (preview). Added three overseas national championships to `data/intl.json`, checked 29 Dec 2026 against the organisers' pages. Nothing goes live without Nathe's OK.
+  - `scottish-national-indoor-championship-2027` — 2027 Scottish National Indoor Championship, 27–28 Mar 2027, University of Stirling, Scotland. Organiser Scottish Archery. Indoor national championship. Official news post dated 11 Nov 2026 says entries are now live. Source: https://www.scottisharchery.org.uk/news/entries-now-live-for-2027-scottish-national-indoor-championship
+  - `dsb-dm-bogen-halle-2027` — Deutsche Meisterschaft Bogen Halle 2027, 19–21 Mar 2027, Krafthalle im Landschaftspark Nord, Emscherstraße 71, 47137 Duisburg. Organiser Deutscher Schützenbund. Indoor national championship. Entry deadline 16 Feb 2027. Separate from the DFBV indoor field championship. Source: https://www.dsb.de/schiesssport/ausschreibungen-2027/deutsche-meisterschaften/terminuebersicht
+  - `dfbv-dm-halle-2027` — Deutsche Meisterschaft Halle 2027, 13–14 Mar 2027, Erbig-Halle, Steinweg 25, 63743 Aschaffenburg, Deutschland. DFBV indoor field-archery national championship. Registration window 17 Jan to 21 Feb 2027. Source: https://www.dfbv.de/events/deutsche-meisterschaft-halle-2027/
+- **Not added:** S3DA Indoor Open, S3DA Vegas Open, Canadian Regional Indoor Championships, ordinary club shoots, Australian events, and IBO state events.
+- **Half done:** Not live. The pull request is preview only until Nathe says to merge.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+- **Decisions:** Great Britain counts went up by 1 and Germany counts by 2 in `data/intl.json` and `data/intl_countries.json`, the same way earlier curated events were counted. None of the three venues already had a stored pin. Map pins were added from public OpenStreetMap / Wikidata points: University of Stirling campus (Nominatim), Erbig-Halle at Steinweg 25 (Nominatim), and the 170 m Krafthalle / Kraftzentrale at Landschaftspark Duisburg-Nord (OSM way 24949249 / Wikidata Q43062347). No fees, times, emails, or phone numbers were added. No registration URL was stored, because none was in the details given. No test file was edited. Cache `archcal-world1229`.
+
+— [Grok Bot]
+
+## 2026-12-27 20:05 AWST — [Jarvis]
+
+- **Who:** Jarvis, for Nathe.
+- **Done:** Draft pull request. `authshare.js` keeps the Supabase sign-in in a chunked cookie for .archerycalendars.com as well as in localStorage, so scoretool.archerycalendars.com opens with the same account. Existing sign-ins move into the cookie on the next visit. Signing out clears both. Other addresses and `/pr-preview/` keep plain localStorage. Cache `archcal-share1227`.
+- **Half done:** Live after merge, together with the matching ScoreTool pull request.
+- **Next:** Nathe approves. Do not merge without his OK.
+- **Decisions:** Only the session itself is shared; the one-time sign-in verifier stays on this site. No database change.
+
+— [Jarvis]
+
+## 2026-12-27 08:20 AWST — [Grok Bot]
+
+- **Who:** Grok Bot.
+- **Done:** Pull request. Added Coast Archers Club Championship, Sat 9 Jan 2027, NSW, as `ad-coast-archers-club-championship-2027-01-09` in `data/events.json`. Date and time come from the Archer's Diary CalendarFeed weekly sync on 27 Dec 2026. Venue is Coast Archers, Fred Pinkstone Oval, Peats Ridge NSW 2250. Practice starts at 8:00 AM. Members only. No register link: there are no entry details yet, so the listing says to check with the club. The Bega Valley Christmas Fun Shoot (`taa-2026-bega-christmas`) register link was not changed. What's new entry added; cache stamp `coast1227`; pages rebuilt with `scripts/build_seo.py`.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` and preview checks are green, then check the live event page.
+- **Decisions:** No Archer's Diary or iscored.today registration link. Existing Gosnells listings, WA Indoor naming, membership cards, and the club-only visibility filter were left as they are.
+
+— [Grok Bot]
+
+## 2026-12-25 08:05 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Newsletter Nathe approved for Christmas morning, Friday 25 December 2026. `/newsletter/merry-christmas-january-2027-major-events/`. Title and body are the approved copy. No photo. Newest issue on the Newsletter list; older issues stay listed. `NEWS` has this story first, `current: true`, `plain: true`, `global: true`. The 19 December squads and Commonwealth Games stories stay in `NEWS` without `current`, so Latest news is this Christmas card only. `newsItems()` now includes a `global` story on every country home, because `where: ['AUS']` alone would have hidden it from visitors outside Australia. Sitemap, llms.txt, and the generator lines in `scripts/build_seo.py` are updated. Cache `archcal-xmas1225`. `app.js` and `whatsnew.js` `?v=xmas1225`. `privatecal.js` stays out.
+- **Half done:** Live after merge.
+- **Next:** Merge after `smoke` is green, then check the live article, the Newsletter list, and Latest news on the Australian home and a country home such as the United States.
+- **Decisions:** No image, matching the Hicks and squads text-only newsletters. The approved body is used as written, including the two event lists. No extra greeting, sources, or invented photo.
+
+— [Grok Bot]
+
+## 2026-12-22 09:46 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Tuesday world events sweep. Pull request only, not merged (preview). Added three United States events to `data/intl.json`, checked 22 Dec 2026 against the organisers' pages. Nothing goes live without Nathe's OK.
+  - `nfaa-3d-challenge-2027` — NFAA 3D Challenge 2027, 8–10 Jan 2027, Indiana Convention Center, Indianapolis IN. National event / 3D challenge (not a world-level event). Separate from Rushmore Rumble 2027, which was not changed. Source: https://nfaausa.com/events/national-tournaments/nfaa-3d-challenge-2027
+  - `s3da-eastern-indoor-nationals-2027` — 2027 S3DA Eastern Indoor National Championship, 18–21 Feb 2027, Owensboro Convention Center, Owensboro, Kentucky. National indoor. Source: https://s3da.sport80.com/pub/e_locator/events/view/39734
+  - `s3da-western-indoor-nationals-2027` — 2027 S3DA Western Indoor National Championship, 5–7 Mar 2027, Easton Salt Lake City Archery Center, Salt Lake City, Utah. National indoor. Source: https://s3da.sport80.com/pub/e_locator/events/view/39735
+- **Not added:** 2027 Westman ASA 3D Winter Classic (already open PR #73), S3DA Indoor Open, S3DA Vegas Open, Canadian Regional Indoor Championships, and anything in Australia.
+- **Half done:** Not live. The pull request is preview only until Nathe says to merge.
+- **Next:** Nathe reviews the preview. Merge only on his explicit OK.
+- **Decisions:** USA counts in `data/intl.json` and `data/intl_countries.json` went up by 3, the same way earlier curated events were counted. Map pins for Owensboro and the Easton Salt Lake center reuse coordinates already stored for those venues. The Indiana Convention Center pin was already on file for Rushmore Rumble's venue string, so no new pin was added there. No fees, times, or venues were added beyond the organisers' pages. No organiser email or phone. No test file was edited. Cache `archcal-world1222`.
+
 ## 2026-12-22 10:49 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.
@@ -381,3 +471,14 @@ The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait i
 - **Decisions:** Pages stays on `main` `/`, because the daily refresh publishes by pushing to `main`. A separate `gh-pages` branch would not be served, and switching the source would risk the live site. The preview is a folder on `main` instead, and only after the smoke test passes, so a failing pull request is not copied onto the public site. The smoke test reads the committed site and does not run `tools/build_public.py`. Only `smoke` should become a required check. `preview` must not be required, because it does not run on every push.
 
 — Cursor
+
+## 25 Dec 2026 – Home page redesign (Draft PR, branch `home-redesign`, on top of `ux-stages-1-2`)
+
+- Rebuilt `vHome()` (Australia) and `vCountryHome()` (other countries) in the deep navy / royal & neon blue poster theme (#081938 / #0c234d / #07152e, accents #52b8ff / #60bdff, no purple). Gold only on the primary Find events button.
+- Hero: navy gradient with headline, short lead, gold **Find events** → `#/browse`, **Near me** → `#/near`, **My events** → `#/calendar`, plus the existing search box.
+- New **⭐ Your upcoming events** card: saved Australian and international events with countdowns and entry status, reminders underneath, link to My events; compact ☆ prompt when nothing is saved.
+- **Archery Calendar News** kept on Home in a navy card and shown as cards on phones too (the closed news drop-down stays hidden there).
+- Removed the duplicate quick-links panel and bottom "Open Find events" button. Kept This weekend & coming up, Your clubs, About, app video and Send us your flyer, restyled navy.
+- Cache bumped to `?v=ux1225e`.
+
+— [Jarvis]
