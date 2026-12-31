@@ -2004,7 +2004,7 @@ function vPrivacy(){
     <li><b>Near me:</b> if you tap “Find clubs near me”, your browser asks your permission and gives your location to this page only. The distances are worked out on your phone. Your location is not sent to us or anyone else, and it is not saved: it is forgotten when you close or reload the page. If you type a suburb or postcode instead, it is looked up in a list that loads into your browser, so it is not sent anywhere either. We only keep your choice of km or miles on this device.</li>
     <li>Club details you send with an event are remembered on this device${AUTH.on ? ' (and in your account if you are signed in)' : ''} so you don't retype them. Tap “Not you? Clear” on the Submit form to wipe them.</li>
     <li>Clearing your browser data deletes them. Use <a href="#/settings">Settings → Export backup</a> to keep a copy or move to another device.</li>
-    <li id="privStats"><b>Visit counts:</b> we count visits anonymously with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>: which pages are viewed and the words typed into Find events search. <b>No cookies</b>, no advertising trackers and nothing that identifies you. Searches that look like an email address or phone number are never counted. Reminders are made on your device.</li>
+    <li id="privStats"><b>Visit counts:</b> we count visits anonymously with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>: which pages are viewed and the words typed into Find events search. <b>No cookies</b>, no advertising trackers and nothing that identifies you. Searches that look like an email address or phone number are never counted. We also keep a simple daily tally of search words, clubs people open, and club or federation names saved on an account, so we can see which countries want rankings. That tally stores the word, the country if we already know it, the day and a count. It does not store your email, IP address or anything else that identifies you, and it does not use cookies. Reminders are made on your device.</li>
     <li id="privClarity"><b>Microsoft Clarity:</b> we use Microsoft Clarity to see how visitors use the site (clicks and scrolling) so we can improve it; typed details are hidden. Clarity sets its own cookies (see <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft's privacy statement</a>).</li>
     <li>"Register / enter" and email links go straight to the organiser. Anything you send them is between you and the organiser.</li>
     <li><b>Submit an event form:</b> what a club sends us (contact name, email, phone, event details and flyer, plus the email and ID of the signed-in account that sent it) is emailed to us at ${esc(SITE.contact)} via the form service FormSubmit (formsubmit.co). When you’re signed in, the event, flyer and your details are also saved to your account on Supabase so we can review and publish it; only the event details and flyer are shown publicly once it’s live. We use it only to check and list the event. Contact details aren't published unless they're on your flyer. Ask us any time to correct or delete them.</li>
@@ -2016,7 +2016,7 @@ function vPrivacy(){
     <li>The site is hosted on GitHub Pages, which keeps standard server logs (e.g. IP address) – see GitHub's privacy statement.</li></ul>
     <p class="note">Questions: <a href="mailto:${SITE.contact}">${SITE.contact}</a> (NFS Strategic Holdings).</p></section>
     ${AUTH.on ? `<section class="panel" id="privAcct"><h2 class="sec">If you create an account (optional)</h2><ul class="ticks">
-    <li><b>What we store:</b> your email address; a display name if you add one; the events you save; your entry status (entered / paid), amount paid, payment date, receipt or entry number and notes; which reminders have been sent; and your Settings (states, organisations, reminder days). Sign-in with Google also gives us your name from Google. We never see or store passwords.</li>
+    <li><b>What we store:</b> your email address; a display name if you add one; an optional club, federation and country if you add them; the events you save; your entry status (entered / paid), amount paid, payment date, receipt or entry number and notes; which reminders have been sent; and your Settings (states, organisations, reminder days). Sign-in with Google also gives us your name from Google. We never see or store passwords.</li>
     <li><b>Where:</b> Supabase (supabase.com), our database and sign-in provider, in its <b>Sydney, Australia</b> region (AWS ap-southeast-2). Sign-in emails are sent through Supabase. Supabase keeps standard security logs (e.g. IP address, sign-in times).</li>
     <li><b>Who can see it:</b> only you. Every row is locked to your account by the database (row-level security). We don’t sell it, share it or use it for advertising.</li>
     <li><b>Deleting it:</b> <a href="#/account">Account → Delete account and data</a> removes your account and everything in it straight away. Signing out keeps a copy on your device unless you choose “remove from this device”. Or email us and we’ll delete it.</li></ul></section>` : ''}
@@ -2592,7 +2592,7 @@ function clubPop(id, from){
   const cc = $('#cpCal'); if (cc) cc.onclick = () => closeClubPop();
 }
 /* Show only one club's events in Find events (same set as the popover's "N upcoming": every event with that club_id). */
-function showClubShoots(id){ const c = CLUB[id]; if (c && c.country) { location.hash = '#/intl/' + c.country; return; }
+function showClubShoots(id){ recordClubPick(id); const c = CLUB[id]; if (c && c.country) { location.hash = '#/intl/' + c.country; return; }
   Object.assign(BF, {clubId: id, club: '', q: '', cat: '', disc: '', ost: '', state: '', scope: 'all', past: false, limit: 60}); const h = auFind(); if (location.hash === h) render(); else location.hash = h; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-clubgo]'); if (b) { e.preventDefault(); showClubShoots(b.dataset.clubgo); } });
 function closeClubPop(){ const d = $('#clubPop'); if (d) d.remove(); }
@@ -2721,6 +2721,7 @@ function toggleClub(kind, id){
   if (kind === 'my' && was && S.homeClub === id) S.homeClub = null;
   if (kind === 'my' && !was && !S.homeClub) S.homeClub = id;
   if (!was && !S.clubSeenClubs[id]) baselineClub(id);
+  if (!was) recordClubPick(id);
   save(); toast(was ? 'Removed' : kind === 'my' ? '✓ Added to My clubs' : '✓ Watching');
 }
 function bindClubBtns(root){
@@ -2751,6 +2752,7 @@ function vClubs(){
 function vClub(id){
   const c = CLUB[id];
   if (!c) { setTitle('Club'); return `${pageHead('Club not found', '', 'mixed')}<div class="wrap narrow"><p>We couldn’t find that club. <a href="#/clubs">All clubs</a></p></div>`; }
+  recordClubPick(id);
   setTitle(c.name);
   const evs = EV.filter(x => x.club_id === id).sort((a, b) => (a.start_date || '9') < (b.start_date || '9') ? -1 : 1), up = evs.filter(x => !isPast(x)), past = evs.filter(isPast).reverse();
   const addr = c.address || [c.name, c.suburb, c.state, 'Australia'].filter(Boolean).join(', ');
@@ -3108,7 +3110,8 @@ function vAccount(){
   return `${head}<div class="wrap narrow">${msg}
    <section class="panel"><h2 class="sec">Your details</h2><dl class="kv"><dt>Email</dt><dd>${esc(u.email || '—')}</dd></dl>
     <form id="dn" data-clarity-mask="true"><label for="dname">Display name</label><input id="dname" maxlength="80" autocomplete="nickname" value="${esc(st.displayName || '')}">
-    <button class="btn alt" type="submit">Save name</button></form></section>
+    <button class="btn alt" type="submit">Save name</button></form>
+    ${affiliationFormHtml()}</section>
    <section class="panel"><h2 class="sec">My states &amp; organisations</h2><dl class="kv"><dt>States</dt><dd>${esc(stTxt)}</dd><dt>Organisations</dt><dd>${esc(grTxt || '—')}</dd>
     <dt>Reminders</dt><dd>${esc(S.remindDays.join(', '))} days before · entries close ${esc(S.closeDays.join(' / '))}</dd></dl>
     <dl class="kv"><dt>My clubs</dt><dd>${esc(S.myClubs.map(i => (CLUB[i] || {}).name).filter(Boolean).map(n => n + (CLUB[S.homeClub] && CLUB[S.homeClub].name === n ? ' (home)' : '')).join(', ') || '—')}</dd><dt>Watching</dt><dd>${esc(S.watchClubs.map(i => (CLUB[i] || {}).name).filter(Boolean).join(', ') || '—')}</dd></dl>
@@ -3177,6 +3180,7 @@ function bindAccount(){
   const out = async clear => { await AUTH.client.auth.signOut({scope: 'local'}).catch(() => {}); AUTH.sync.unlink(clear); AUTH.user = null; AUTH.msg = ''; toast(clear ? 'Signed out · removed from this device' : 'Signed out'); location.hash = '#/account'; softRenderForce(); };
   for (const [id, c] of [['so', false], ['so0', false], ['soClear', true]]) { const b = $('#' + id); if (b) b.onclick = () => out(c); }
   const dn = $('#dn'); if (dn) dn.onsubmit = async e => { e.preventDefault(); await AUTH.sync.setDisplayName($('#dname').value); toast('Name saved'); softRenderForce(); };
+  bindAffiliation();
   const sn = $('#syncNow'); if (sn) sn.onclick = async () => { busy(sn, 'Syncing…'); const r = await AUTH.sync.flush(); toast(r && r.ok ? '✓ Synced' : r && r.skipped === 'offline' ? 'You’re offline – will sync later' : '⚠ Couldn’t sync yet'); softRenderForce(); };
   const del = $('#del'); if (del) del.onsubmit = async e => { e.preventDefault();
     if ($('#delc').value.trim().toUpperCase() !== 'DELETE') { toast('Type DELETE to confirm'); return; }
@@ -3594,7 +3598,126 @@ function gcSearch(q){
     const n = (q || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
     if (n.length < 2 || /\d{5,}/.test(n.replace(/ /g, '')) || n === gcSearch.last) return;
     gcSearch.last = n; gc({path: 'search/' + n.replace(/ /g, '-'), title: 'Search', event: true});
+    recordDemand(n, 'search');
   }, 1500);
+}
+/* Anonymous demand tally: search words, club picks, and optional account club/federation.
+   No cookies, no email, no IP. Fails silently until supabase/club_demand.sql is applied. */
+const DEMAND_KEY = 'archcal.affiliation';
+const DEMAND_SEEN = 'archcal.demandSeen';
+function demandNorm(q){
+  return String(q || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+}
+function demandOk(n){
+  if (!n || n.length < 3) return false;
+  if (/@|https?:|www\./.test(n)) return false;
+  if (/\d{5,}/.test(n.replace(/ /g, ''))) return false;
+  if (/^(the|and|for|club|archery|event|events|search)$/.test(n)) return false;
+  return true;
+}
+function demandCountry(extra){
+  const c = String(extra || (typeof homeCode === 'function' ? homeCode() : '') || '').toUpperCase();
+  return /^[A-Z]{2,3}$/.test(c) ? c : '';
+}
+function demandSeen(key){
+  try {
+    const bag = JSON.parse(sessionStorage.getItem(DEMAND_SEEN) || '{}');
+    if (bag[key]) return true;
+    bag[key] = 1; sessionStorage.setItem(DEMAND_SEEN, JSON.stringify(bag));
+  } catch {}
+  return false;
+}
+function recordDemand(term, kind, country){
+  const n = demandNorm(term); if (!demandOk(n)) return;
+  const c = demandCountry(country), key = [kind, n, c].join('|');
+  if (demandSeen(key)) return;
+  try {
+    if (!window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) return;
+    fetch(String(window.SUPABASE_URL).replace(/\/$/, '') + '/rest/v1/rpc/record_club_demand', {
+      method: 'POST',
+      headers: {apikey: window.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + window.SUPABASE_ANON_KEY, 'Content-Type': 'application/json'},
+      body: JSON.stringify({p_term: n, p_kind: kind, p_country: c || null})
+    }).catch(() => {});
+  } catch {}
+}
+function recordClubPick(id){
+  const c = CLUB[id]; if (!c) return;
+  recordDemand(c.name, 'club_pick', c.country || 'AUS');
+}
+function affiliationLocal(){
+  try { return JSON.parse(localStorage.getItem(DEMAND_KEY) || '{}') || {}; } catch { return {}; }
+}
+function affiliationSaveLocal(o){ try { localStorage.setItem(DEMAND_KEY, JSON.stringify(o)); } catch {} }
+function affiliationCountries(){
+  const rows = [['AUS', 'Australia']];
+  (ICTRY.countries || []).forEach(c => { if (c.code && c.code !== 'AUS') rows.push([c.code, c.name || c.code]); });
+  return rows;
+}
+function affiliationClubHints(country){
+  const cc = country || '';
+  return CLUBS.filter(c => !cc || cc === 'AUS' ? !c.country : (c.country === cc)).slice(0, 400);
+}
+function affiliationFedHints(){
+  const names = [];
+  (ORGS || []).forEach(o => { if (o && o.name) names.push(o.name); });
+  CLUBS.forEach(c => { if (c && /national|federation|association|body/i.test(c.kind || '')) names.push(c.name); });
+  return [...new Set(names)].slice(0, 200);
+}
+function affiliationFormHtml(){
+  const a = Object.assign({club_name: '', federation: '', country: demandCountry() || 'AUS'}, affiliationLocal());
+  const clubs = affiliationClubHints(a.country), feds = affiliationFedHints();
+  return `<form id="affil" data-clarity-mask="true">
+    <h3 class="sec">Club and federation <span class="note">(optional)</span></h3>
+    <p class="note">Skip this if you like. It helps us see which countries want rankings. Only you can read or change it.</p>
+    <label for="affCtry">Country</label>
+    <select id="affCtry">${affiliationCountries().map(([c, n]) => `<option value="${esc(c)}" ${a.country === c ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    <label for="affClub">Club</label>
+    <input id="affClub" maxlength="120" list="affClubList" autocomplete="organization" placeholder="Start typing, or skip" value="${esc(a.club_name || '')}">
+    <datalist id="affClubList">${clubs.map(c => `<option value="${esc(c.name)}"></option>`).join('')}</datalist>
+    <label for="affFed">Federation / governing body</label>
+    <input id="affFed" maxlength="120" list="affFedList" autocomplete="off" placeholder="e.g. Archery Australia, USA Archery" value="${esc(a.federation || '')}">
+    <datalist id="affFedList">${feds.map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>
+    <div class="row"><button class="btn alt" type="submit">Save club details</button>
+    <button class="btn alt" type="button" id="affSkip">Skip for now</button></div>
+    <p class="note" id="affMsg" role="status"></p></form>`;
+}
+async function loadAffiliation(){
+  if (!AUTH.client || !AUTH.user) return;
+  try {
+    const {data, error} = await AUTH.client.from('archer_affiliations').select('club_name,club_id,federation,country').eq('user_id', AUTH.user.id).maybeSingle();
+    if (error || !data) return;
+    affiliationSaveLocal({club_name: data.club_name || '', club_id: data.club_id || '', federation: data.federation || '', country: data.country || ''});
+    const club = $('#affClub'), fed = $('#affFed'), ctry = $('#affCtry');
+    if (club && !club.value) club.value = data.club_name || '';
+    if (fed && !fed.value) fed.value = data.federation || '';
+    if (ctry && data.country) ctry.value = data.country;
+  } catch {}
+}
+function bindAffiliation(){
+  const f = $('#affil'); if (!f) return;
+  loadAffiliation();
+  const skip = $('#affSkip'); if (skip) skip.onclick = () => { toast('Skipped'); };
+  const ctry = $('#affCtry');
+  if (ctry) ctry.onchange = () => {
+    const list = $('#affClubList'); if (!list) return;
+    list.innerHTML = affiliationClubHints(ctry.value).map(c => `<option value="${esc(c.name)}"></option>`).join('');
+  };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const club_name = ($('#affClub').value || '').trim().slice(0, 120);
+    const federation = ($('#affFed').value || '').trim().slice(0, 120);
+    const country = ($('#affCtry').value || '').trim().toUpperCase();
+    const hit = CLUBS.find(c => demandNorm(c.name) === demandNorm(club_name) || (c.aliases || []).some(a => demandNorm(a) === demandNorm(club_name)));
+    const row = {club_name, club_id: hit ? hit.id : '', federation, country};
+    affiliationSaveLocal(row);
+    if (club_name) recordDemand(club_name, 'profile_club', country);
+    if (federation) recordDemand(federation, 'profile_federation', country);
+    const msg = $('#affMsg');
+    if (!AUTH.client || !AUTH.user) { if (msg) msg.textContent = 'Saved on this device.'; return; }
+    const {error} = await AUTH.client.rpc('save_archer_affiliation', {p_club_name: club_name || null, p_club_id: row.club_id || null, p_federation: federation || null, p_country: country || null});
+    if (error) { if (msg) msg.textContent = 'Saved on this device. The account copy will store after the database update is approved.'; toast('Saved on this device'); return; }
+    if (msg) msg.textContent = 'Saved.'; toast('Club details saved');
+  };
 }
 /* ---------- International: a SEPARATE find-shoots page per country (#/intl/USA). USA only for now.
    Loaded on demand from data/intl.json and never mixed into the Australian Find events, My events or Calendars. ---------- */

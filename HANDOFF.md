@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2026-12-31 18:01 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Draft pull request only. Preview, not merged. Optional Club, Federation / governing body, and Country fields on the signed-in Account page (`#/account`). Suggestions come from clubs and organisations already on the calendar, with free text if the name is not listed. Skip for now leaves them blank. Anonymous daily counts of search words, club picks, and saved club/federation names go to a new table with no email, IP, or cookie. Privacy Visit counts wording is updated. Weekly overseas report: SQL view `club_demand_overseas_weekly`, RPC `club_demand_weekly_report`, and `scripts/club_demand_report.py`. Club-only events stay hidden unless that club is chosen. Local smoke 23/23, seo 21604/0, club demand checks 31/31, including every country browse page and every Australian club-only event.
+- **Half done:** Preview only. The migration `supabase/club_demand.sql` is in the repo and has **not** been applied to production. Until it is applied, the account fields still show and save on the device; the database copy and the anonymous tally wait for that SQL.
+- **Next:** Nathe reviews the pull request and the preview. Apply `supabase/club_demand.sql` only after he approves. Merge only on his explicit OK. ScoreTool’s own account screen still needs the same optional fields, reading and writing `archer_affiliations` / `save_archer_affiliation`.
+- **Decisions:** Shared account fields live in `archer_affiliations` with row-level security so each signed-in user can only read and write their own row. Counts are insert-only through `record_club_demand`. The weekly overseas list is last week, Monday start, Perth time. Generated pages were rebuilt because the stylesheet cache tag changed.
+
+— [Grok Bot]
+
 ## 2026-12-29 13:35 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.

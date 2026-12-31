@@ -1,5 +1,7 @@
 /* What's new: plain-English release notes for Archery Calendars, newest first. Every item comes from a real commit (hashes listed). */
 window.CAL_WHATSNEW = [
+  {d: '2026-12-31', label: 'Thu 31 Dec 2026', items: [
+    ['Optional club on your account', 'If you sign in, Account now has optional Club and Federation / governing body fields, plus country. You can skip them. Suggestions come from clubs already on the calendar, and you can type a name that is not listed.', ['this release']]]},
   {d: '2026-12-29', label: 'Tue 29 Dec 2026', items: [
     ['Flyers and two Total Archery Challenge dates', "The 2027 Canadian 3D Indoor Championships (19–21 March 2027, Regina) and Total Archery Challenge at Crystal Mountain, Michigan (11–13 June 2027) now show their flyers. Two more Total Archery Challenge dates are on the calendar: Boyne Mountain, Michigan (4–6 June 2027) and Terry Peak, South Dakota (18–20 June 2027).", ['this release']]]},
   {d: '2026-12-27', label: 'Sun 27 Dec 2026', items: [
