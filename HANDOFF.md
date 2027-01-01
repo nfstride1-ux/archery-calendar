@@ -4,6 +4,16 @@ Read this file first. Before you stop, add a new entry at the top: who you are, 
 
 The rules for the site are in [PROJECT_RULES.md](PROJECT_RULES.md). Ideas wait in [IDEAS.md](IDEAS.md).
 
+## 2027-01-01 12:13 AWST — [Grok Bot]
+
+- **Who:** Grok Bot, for Nathe.
+- **Done:** Corrected Gosnells Archers’ Saturday 2 January 2027 club event after the club said a forecast 44°C limits it to a maximum 72-arrow round. Event id `ad-gosnells-archers-inc-saturday-club-shoot-90-arrow-8-2027-01-02-94406` keeps the same id, URL, Archer’s Diary registration link, and saved-event key. Name is now “Saturday Club Shoot 72 Arrow 8:30am arrive – Gosnells Archers Inc”, matching the current Archer’s Diary feed. Notes say the event is limited to a maximum 72-arrow round because of forecast extreme heat of 44°C; previous 90-arrow registrations were removed and those archers need to re-register for 72 arrows on Archer’s Diary; bring plenty of water, wear sunscreen and a hat, and take regular breaks. `public_note` is set so the generated event page shows that note. Pages rebuilt with `scripts/build_seo.py`. The 9 January 90-arrow event is unchanged. Nightly refresh matches this row by diary URL and feed id, and `ad_apply` leaves the curated name and notes in place. Local smoke 23/23 and seo 21694/0.
+- **Half done:** Pull request, then smoke and preview, then squash-merge on Nathe’s standing approval for approved-club corrections, then a live check.
+- **Next:** Confirm the live event page and the in-app listing show 72 arrows and the heat note, and that 9 January still says 90 arrows.
+- **Decisions:** The event id still contains `90-arrow` so existing links and saved events keep working. Generated pages normally omit notes; this listing opts in with `public_note` because the heat limit has to be visible on the public event page. Other notes stay off those pages.
+
+— [Grok Bot]
+
 ## 2026-12-31 18:01 AWST — [Grok Bot]
 
 - **Who:** Grok Bot, for Nathe.

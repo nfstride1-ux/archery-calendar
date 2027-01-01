@@ -8,6 +8,8 @@ Output (all plain static files, GitHub Pages serves them as-is):
   llms.txt, sitemap.xml (generated pages + the kept hand-made entries)
 Real data fields only. Never output: notes, contact names, phone numbers, emails, street addresses, bank details,
 archer names or scores. The app (#/ routes) is untouched; every page links into it.
+Exception: an event with public_note true may show its notes on the generated event page, and only when those notes
+have no email address or phone number.
 Usage:  python3 scripts/build_seo.py                 full build into the repo
         python3 scripts/build_seo.py --sample        small sample (3 events, WA page, Denmark page, llms.txt)
         python3 scripts/build_seo.py --out /tmp/x    write somewhere else (for counts / dry runs)
@@ -499,6 +501,9 @@ def event_page(x, rel):
     body = crumbs_html(cs)
     hold = f'<p class="seo-hold">⏸ <b>On hold.</b> {esc(x.get("on_hold_note") or "This event is on hold. New dates to be announced.")}</p>' if st == 'On hold' else ''
     body += f'<article class="panel seo-event">{hold}<p class="lead-d">{esc(describe(x))}</p>{dl}<p class="seo-actions">{links}</p>'
+    notice = (x.get('notes') or '').strip() if x.get('public_note') else ''
+    if notice and not PHONE.search(notice) and len(notice) <= 500:
+        body += f'<p class="seo-note">{esc(notice)}</p>'
     body += '<p class="seo-note">Details come from the organiser&rsquo;s public calendar' + (f' (checked {fmt_date(x["last_checked"], False)})' if x.get('last_checked') else '') + '. Always confirm dates, entry and venue with the organiser. Save this event in the app to get reminders before entries close.</p></article>'
     news = [s for s in NEWS_EVENTS if x['id'] in (s.get('event_ids') or [])]
     if news:
